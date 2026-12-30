@@ -1,1 +1,38 @@
-# cafecito-2026-rewind
+# Cafecito 2026 Rewind
+
+[![CI](https://github.com/bertcafecito/cafecito-2026-rewind/actions/workflows/ci.yml/badge.svg)](https://github.com/bertcafecito/cafecito-2026-rewind/actions/workflows/ci.yml)
+
+A personal digital time capsule of code, coffee, community and curiosity, built for the [DEV New Year Challenge](https://dev.to/challenges/new-year-2026-12-30).
+
+**Website:** [Cafecito 2026 Rewind](https://bertcafecito.github.io/cafecito-2026-rewind/) (requires GitHub Pages deployment).
+
+## Stack
+Hugo 0.147.9, HTML, CSS, native JavaScript/Web Components when needed, and Python 3.12 for future data collection. No frontend framework or mandatory backend.
+
+## Getting started
+Open in VS Code Dev Containers (Docker required), or install the versions specified in `.hugo-version` and `.python-version`. On Linux, `bash scripts/install-hugo.sh` installs the pinned Hugo binary to `~/.local/bin`; add that directory to PATH.
+
+```sh
+python -m venv .venv
+hugo server --bind 0.0.0.0
+```
+
+Open http://localhost:1313/cafecito-2026-rewind/ (or the URL printed by Hugo).
+
+Build and validate:
+```sh
+hugo --gc --minify --panicOnWarning
+python -m unittest discover -s tests -v
+```
+
+## Deployment
+In repository Settings → Pages select **GitHub Actions** as the source. CI validates pull requests and main; the independent Deploy Pages workflow builds and publishes main. Generated output is not committed. Configure branch protection to require the CI `validate` check and a pull request; do not require another human's approval for a solo project.
+
+## Roadmap
+See [planned releases](docs/ROADMAP.md). Phase 1 is the foundation only; no real statistics are available yet.
+
+## AI assistance
+ChatGPT assisted with planning and initial implementation. The project is intended as an individual, owner-directed entry; the owner should review and verify code and personal content before submission. Further AI assistance and third-party sources will be disclosed as appropriate.
+
+## License
+MIT. Personal archive content is not a license to redistribute private data.

@@ -1,0 +1,4 @@
+name = 'Rewind'
+license = 'MIT'
+description = 'A lightweight, static-first theme for annual archives.'
+min_version = '0.147.9'
