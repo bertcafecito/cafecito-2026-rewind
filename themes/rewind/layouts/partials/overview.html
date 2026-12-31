@@ -1,0 +1,18 @@
+<section class="section" aria-labelledby="activity">
+  <div class="section-heading"><h2 id="activity">Public GitHub activity</h2><a class="text-link" href="{{ "2026/numbers/" | relURL }}">Year in numbers →</a></div>
+  {{ partial "activity-stats.html" . }}
+  {{ partial "snapshot-note.html" . }}
+</section>
+<section class="section" aria-labelledby="projects">
+  <div class="section-heading"><h2 id="projects">Selected projects</h2><a class="text-link" href="{{ "2026/projects/" | relURL }}">All projects →</a></div>
+  {{ $projects := site.GetPage "/2026/projects" }}
+  {{ partial "project-grid.html" (dict "pages" (first 3 $projects.Pages.ByWeight) "heading" "h3") }}
+</section>
+<section class="section" aria-labelledby="milestones-heading">
+  <div class="section-heading"><h2 id="milestones-heading">Selected milestones</h2><a class="text-link" href="{{ "2026/timeline/" | relURL }}">Full timeline →</a></div>
+  {{ partial "timeline.html" (dict "limit" 5) }}
+</section>
+<section class="section section-links" aria-label="More to explore">
+  <a href="{{ "2026/lessons/" | relURL }}"><strong>Lessons &amp; reflections</strong><span>Technical takeaways from the work →</span></a>
+  <a href="{{ "2026/about/" | relURL }}"><strong>About the archive</strong><span>Methodology, source and disclosure →</span></a>
+</section>

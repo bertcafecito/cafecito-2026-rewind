@@ -1,11 +1,10 @@
 {{ define "main" }}
-<section class="article">
-  <p class="eyebrow">Cafecito Rewind</p>
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-  {{ if eq .Section "2026" }}{{ partial "archive-data.html" . }}{{ end }}
-  {{ with .Pages }}
-  <ul class="page-list">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
-  {{ end }}
-</section>
+{{ partial "page-heading.html" . }}
+{{ if eq .Params.archive_view "overview" }}
+  {{ partial "overview.html" . }}
+{{ else if eq .Params.archive_view "projects" }}
+  <section class="section" aria-label="Featured projects">{{ partial "project-grid.html" (dict "pages" .Pages.ByWeight "heading" "h2") }}</section>
+{{ else }}
+  <ul class="page-list">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+{{ end }}
 {{ end }}

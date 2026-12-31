@@ -1,0 +1,4 @@
+<div class="project-grid">
+  {{ $heading := .heading }}
+  {{ range .pages }}{{ partial "project-card.html" (dict "project" . "heading" $heading) }}{{ end }}
+</div>

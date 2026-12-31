@@ -1,0 +1,13 @@
+{{ $archive := index site.Data "2026" }}
+<ol class="milestones">
+  {{ range first .limit $archive.milestones.milestones }}
+  <li>
+    <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
+    <div class="milestone-content">
+      <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+      <p>{{ .description }}</p>
+      <p class="category">{{ replace .category "-" " " | title }}</p>
+    </div>
+  </li>
+  {{ end }}
+</ol>
