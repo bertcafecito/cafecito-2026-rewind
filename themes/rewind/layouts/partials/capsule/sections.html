@@ -2,7 +2,7 @@
 <section class="capsule-reflection" aria-labelledby="capsule-{{ .id }}">
   <h2 id="capsule-{{ .id }}">{{ .title }}</h2>
   {{ range .entries }}
-    <article><h3>{{ .title }}</h3><p class="capsule-body">{{ .body }}</p></article>
+    <article><h3>{{ .title }}</h3>{{ partial "capsule/body.html" .body }}</article>
   {{ else }}
     <p class="capsule-pending">Not yet published.</p>
   {{ end }}
