@@ -1,4 +1,10 @@
 # Changelog
+## 0.5.1
+- Publish seven Bert-approved personal stories: five reflections, a future-self letter, and a 2027 outlook.
+- Add three favorite things and preserve the approved writing in the existing printable archive and Markdown/JSON keepsakes.
+- Preserve long-form paragraph breaks and readable line lengths in the time capsule and print layout.
+- Disclose AI-assisted drafting and editing, link related public project sources, and keep private notes and drafts out of the repository.
+
 ## 0.5.0
 - Add a digital time capsule using verified public milestones and a separate approval-only editorial data contract.
 - Add filterable memory cards, a native expandable future-self letter, reflection and favorites sections, and a 2027 outlook.
