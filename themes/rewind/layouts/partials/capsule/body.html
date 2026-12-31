@@ -1,0 +1,4 @@
+{{/* Render plain-text paragraphs as semantic HTML so Hugo minification preserves their boundaries. */}}
+{{ range split . "\n\n" }}
+  <p class="capsule-body">{{ . }}</p>
+{{ end }}
