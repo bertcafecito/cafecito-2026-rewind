@@ -10,6 +10,8 @@
 | v0.6.0 | Production readiness: accessibility, SEO, browser/audit CI, navigation, asset budgets and year-end refresh procedure |
 | v0.6.1 | Cafecito Reimagined: five-page redesign, six recap graphics, story reading pages and readability |
 | v0.7.0 | Meet the 2026 Barista: Gemini, source-linked chat, operating hours and budget controls |
+| v0.7.1 | Responsible AI and coffee shop experience; About redesign and security tests |
+| v0.7.2 | Follow-up hardening based on live testing: safe question aliases, provider diagnostics and accessibility refinements |
 | v0.8.0 | Optional Snowflake |
 | v0.9.0 | Optional Solana verification |
 | v1.0.0 | Final DEV submission |
@@ -38,3 +40,15 @@ This is an editorial/content-only release between the time capsule and productio
 ## v0.7.0 — Meet the 2026 Barista
 
 See [architecture, security and manual deployment](BARISTA.md). The phase is complete only after a live, source-linked response has been verified by Bert.
+
+## v0.7.1 — Responsible AI and coffee shop experience
+
+- Strict allowlisted complete questions; reviewed technical fact selection rather than model-written answers. Public personal prose stays on the archive, outside the AI catalog.
+- Show storefront signs and authoritative visitor cooldown/allowance; hide ordering whenever service is unavailable.
+- After Bert reviews and merges: manually deploy the Worker with live enabled, verify the policy version and check a valid project question plus privacy, unrelated, mixed-topic, injection and follow-up refusals. Do not exhaust the shared quota or test real private information.
+
+## v0.7.2 — Follow-up recommendations (not part of v0.7.1)
+
+- Expand reviewed aliases only where real testing demonstrates safe archive questions are rejected. Do not reopen arbitrary free-form model output.
+- Add privacy-safe provider failure categories, operational readiness checks and a repeatable synthetic post-deployment smoke checklist; no prompt or conversation logging.
+- Refine mobile sign layout and keyboard focus based on actual visitor feedback, and maintain an explicit reviewed catalog as year-end data changes.

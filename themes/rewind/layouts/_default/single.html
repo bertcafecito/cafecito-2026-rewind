@@ -3,6 +3,8 @@
   {{ partial "journal/redirect.html" . }}
 {{ else if eq .Params.archive_view "barista" }}
   {{ partial "barista/page.html" . }}
+{{ else if eq .Params.archive_view "about" }}
+  {{ partial "about/page.html" . }}
 {{ else if .Params.story_section }}
   {{ partial "journal/story.html" . }}
 {{ else if eq .Params.archive_view "lessons" }}

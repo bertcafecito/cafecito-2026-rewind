@@ -16,7 +16,10 @@ export const suggestions = [
     "What projects did Bert build in 2026?",
     "What was Bert's most active coding month?",
     "What did Bert learn about software engineering?",
-    "What are Bert's goals for 2027?"
+    "What are Bert's goals for 2027?",
+    "What programming languages did Bert use in 2026?",
+    "What were Bert's milestones in 2026?",
+    "How was Cafecito 2026 Rewind built?"
 ];
 
 /** Parse positive integer configuration, keeping a conservative ceiling. */

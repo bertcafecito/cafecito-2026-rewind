@@ -29,7 +29,9 @@
 <meta name="twitter:image" content="{{ "images/coffee-workspace.webp" | absURL }}">
 <meta name="twitter:image:alt" content="Illustrative espresso, notebook and laptop workspace.">
 {{ if and (ne .Kind "404") (ne .Params.archive_view "redirect") }}{{ partial "structured-data.html" . }}{{ end }}
-{{ $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/main.css") (resources.Get "css/components.css") (resources.Get "css/pages.css") (resources.Get "css/interactive.css") (resources.Get "css/capsule.css") (resources.Get "css/journal.css") (resources.Get "css/barista.css") }}
+{{ $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/main.css") (resources.Get "css/components.css") (resources.Get "css/pages.css") (resources.Get "css/interactive.css") (resources.Get "css/capsule.css") (resources.Get "css/journal.css") }}
+{{ if eq .Params.archive_view "barista" }}{{ $styles = $styles | append (resources.Get "css/barista.css") }}{{ end }}
+{{ if eq .Params.archive_view "about" }}{{ $styles = $styles | append (resources.Get "css/about.css") }}{{ end }}
 {{ $css := $styles | resources.Concat "css/rewind.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 

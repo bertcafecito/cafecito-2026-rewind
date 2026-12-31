@@ -41,6 +41,15 @@ export class BaristaLedger {
         this.sql.exec("INSERT OR REPLACE INTO counters VALUES (?, ?, ?, ?)", id, count, last, special);
     }
 
+    /** Report only this visitor's remaining allowance and server cooldown, never identifiers. */
+    visitorStatus(current, policy, now) {
+        return {
+            visitorRemaining: Math.max(0, policy.visitor - current.count),
+            cooldownUntil: current.last && current.last + 60000 > now
+                ? new Date(current.last + 60000).toISOString() : null
+        };
+    }
+
     /** Expose only internal status and atomic reserve operations. */
     async fetch(request) {
         const path = new URL(request.url).pathname;
@@ -51,17 +60,22 @@ export class BaristaLedger {
         const result = this.storage.transactionSync(() => {
             this.reset(day);
             const total = this.counter("total").count;
-            if (path === "/status") return { remaining: Math.max(0, policy.daily - total) };
+            if (path === "/status") {
+                const visitor = /^[a-f0-9]{64}$/.test(body.visitor) ? this.counter(body.visitor) : null;
+                return { remaining: Math.max(0, policy.daily - total),
+                    ...(visitor ? this.visitorStatus(visitor, policy, now) : {}) };
+            }
             if (path !== "/reserve" || !/^[a-f0-9]{64}$/.test(body.visitor)) return { state: "unavailable" };
             const current = this.counter(body.visitor);
             const minute = this.counter("minute");
             const minuteCount = minute.last === Math.floor(now / 60000) ? minute.count : 0;
             const state = reserve(current, { now, menu: body.menu, policy, total, minuteCount });
-            if (state !== "allowed") return { state };
+            if (state !== "allowed") return { state, ...this.visitorStatus(current, policy, now) };
             this.write("total", total + 1, now, 0);
             this.write("minute", minuteCount + 1, Math.floor(now / 60000), 0);
             this.write(body.visitor, current.count + 1, now, current.special + (body.menu === "special" ? 1 : 0));
-            return { state, remaining: policy.daily - total - 1 };
+            return { state, remaining: policy.daily - total - 1,
+                ...this.visitorStatus({ count: current.count + 1, last: now }, policy, now) };
         });
         return Response.json(result);
     }

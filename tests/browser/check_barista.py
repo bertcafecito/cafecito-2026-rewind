@@ -10,7 +10,7 @@ from browser_fixture import ROOT, chromium_options, fixture_url, launch_fixture
 def check_chat(browser, base_url, width):
     """Exercise source-linked answers, menu, follow-up history, breaks and fallback."""
     page = browser.new_page(viewport={"width": width, "height": 900})
-    state = {"state": "open", "remaining": 50}
+    state = {"policyVersion": "archive-only-v1", "state": "open", "remaining": 50, "visitorRemaining": 5}
     orders = []
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -39,14 +39,22 @@ def check_chat(browser, base_url, width):
         barista.dataset.endpoint = 'https://barista.test';
         barista.connectedCallback();
     }""")
+    # An old Worker can be live while Pages has the new UI; don't enable it.
+    state.pop("policyVersion")
+    page.locator("rewind-barista").evaluate("element => element.refresh()")
+    expect(page.locator("rewind-barista form")).not_to_be_visible()
+    state["policyVersion"] = "archive-only-v1"
+    page.locator("rewind-barista").evaluate("element => element.refresh()")
     expect(page.get_by_role("status")).to_contain_text("Open for business")
+    expect(page.locator(".barista-sign-label")).to_have_text("OPEN")
+    expect(page.locator(".barista-allowance")).to_contain_text("5 live coffees")
     page.get_by_role("button", name="What projects did Bert build in 2026?").click()
     page.get_by_role("radio", name="Cappuccino").check()
     page.get_by_role("button", name="Ask the barista").click()
     expect(page.locator(".barista-message").last).to_contain_text("Bert built Oreo Flavors.")
     expect(page.locator(".barista-message").last.get_by_role("link", name="Oreo Flavors")).to_have_attribute("href", "https://github.com/cafecitosoftware/oreo-flavors")
     assert orders[0]["menu"] == "cappuccino"
-    question = page.get_by_label("Your question")
+    question = page.get_by_label("Your archive question")
     question.fill("What about that project?")
     page.get_by_role("button", name="Ask the barista").click()
     expect(page.locator(".barista-message")).to_have_count(4)
@@ -56,15 +64,30 @@ def check_chat(browser, base_url, width):
     state.update({"state": "break", "nextOpening": "2027-01-01T16:00:00Z"})
     page.locator("rewind-barista").evaluate("element => element.refresh()")
     expect(page.get_by_role("status")).to_contain_text("On break")
-    expect(page.get_by_role("button", name="Ask the barista")).to_be_disabled()
+    expect(page.locator(".barista-sign-label")).to_have_text("ON BREAK")
+    expect(page.locator("rewind-barista form")).not_to_be_visible()
+    for status, label in (("closed", "CLOSED"), ("unavailable", "OFFLINE"), ("visitor-limit", "OUT OF COFFEES")):
+        state.update({"state": status})
+        page.locator("rewind-barista").evaluate("element => element.refresh()")
+        expect(page.locator(".barista-sign-label")).to_have_text(label)
+        expect(page.locator("rewind-barista form")).not_to_be_visible()
     state.update({"state": "sold-out", "nextOpening": None})
     page.locator("rewind-barista").evaluate("element => element.refresh()")
     expect(page.get_by_role("status")).to_contain_text("out of beans")
+    expect(page.locator(".barista-sign-label")).to_have_text("SOLD OUT")
+    expect(page.locator("rewind-barista form")).not_to_be_visible()
     assert len(orders) == 2
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     # Audit actual open UI even though production CI has no live endpoint.
     state.update({"state": "open"})
     page.locator("rewind-barista").evaluate("element => element.refresh()")
+    expect(page.locator("rewind-barista form")).to_be_visible()
+    page.locator("rewind-barista").evaluate("element => element.displayStatus({state:'open', visitorRemaining:4, cooldownUntil:new Date(Date.now()+60000).toISOString()})")
+    expect(page.get_by_role("button", name="Ask the barista in", exact=False)).to_be_disabled()
+    question.fill("A draft question")
+    page.locator("rewind-barista").evaluate("element => element.displayStatus({state:'open', visitorRemaining:4})")
+    expect(question).to_have_value("A draft question")
+    expect(page.get_by_role("button", name="Ask the barista", exact=True)).to_be_enabled()
     page.add_script_tag(path=str(ROOT / "node_modules/axe-core/axe.min.js"))
     violations = page.evaluate("async () => (await axe.run({runOnly: {type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations")
     assert not violations, json.dumps(violations)
