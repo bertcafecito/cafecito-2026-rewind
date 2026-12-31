@@ -3,7 +3,7 @@
 {{ if eq .Params.archive_view "overview" }}
   {{ partial "overview.html" . }}
 {{ else if eq .Params.archive_view "projects" }}
-  <section class="section" aria-label="Featured projects">{{ partial "project-grid.html" (dict "pages" .Pages.ByWeight "heading" "h2") }}</section>
+  <section class="section" aria-label="Featured projects"><rewind-project-explorer>{{ partial "project-grid.html" (dict "pages" .Pages.ByWeight "heading" "h2") }}</rewind-project-explorer></section>
 {{ else }}
   <ul class="page-list">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
 {{ end }}

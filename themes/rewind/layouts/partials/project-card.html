@@ -1,5 +1,5 @@
-<article class="project-card">
-  {{ $project := .project }}
+{{ $project := .project }}
+<article class="project-card" data-project data-category="{{ $project.Params.category }}" data-description="{{ $project.Description }}">
   <p class="category">{{ $project.Params.category }}</p>
   {{ if eq .heading "h2" }}<h2 class="project-title"><a href="{{ $project.RelPermalink }}">{{ $project.Title }} <span aria-hidden="true">↗</span></a></h2>{{ else }}<h3 class="project-title"><a href="{{ $project.RelPermalink }}">{{ $project.Title }} <span aria-hidden="true">↗</span></a></h3>{{ end }}
   <p>{{ $project.Description }}</p>

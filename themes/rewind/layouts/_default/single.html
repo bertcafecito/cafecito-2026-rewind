@@ -9,7 +9,7 @@
   {{ partial "page-heading.html" . }}
   <section class="section" aria-labelledby="timeline-heading">
     <h2 id="timeline-heading">Selected milestones</h2>
-    {{ partial "timeline.html" (dict "limit" (len (index site.Data "2026").milestones.milestones)) }}
+    <rewind-timeline-filter>{{ partial "timeline.html" (dict "limit" (len (index site.Data "2026").milestones.milestones) "interactive" true) }}</rewind-timeline-filter>
   </section>
 {{ else }}
   <article class="article"><header class="page-heading"><a class="breadcrumb" href="{{ "2026/" | relURL }}">2026 archive</a><h1>{{ .Title }}</h1></header><div class="prose">{{ .Content }}</div></article>

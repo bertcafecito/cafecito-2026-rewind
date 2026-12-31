@@ -1,0 +1,101 @@
+/* Custom elements stay in the normal document flow before JavaScript upgrades them. */
+rewind-activity-chart,
+rewind-language-chart,
+rewind-repository-chart,
+rewind-project-explorer,
+rewind-timeline-filter {
+    display: block;
+    min-width: 0;
+}
+
+/* A grid or flex declaration must not override the browser's hidden state. */
+[hidden] { display: none !important; }
+
+.chart-enhancement,
+.filter-enhancement {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin: 0 0 1.25rem;
+    padding: clamp(0.9rem, 2vw, 1.4rem);
+}
+
+.enhancement-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.8rem;
+}
+
+.filter-field {
+    display: grid;
+    gap: 0.3rem;
+    flex: 1 1 10rem;
+    max-width: 20rem;
+    min-width: 0;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.search-field { flex-basis: 16rem; max-width: none; }
+
+.filter-field input,
+.filter-field select,
+.filter-button {
+    min-width: 0;
+    min-height: 2.75rem;
+    font: 1rem var(--body-font);
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--muted);
+    border-radius: 0.35rem;
+    padding: 0.55rem 0.65rem;
+}
+
+.filter-button {
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.filter-button:hover { background: var(--dark); color: white; }
+.enhancement-status { color: var(--muted); font-size: 0.9rem; margin: 0.9rem 0 0; }
+
+.bar-list {
+    display: grid;
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    gap: 0.65rem;
+}
+
+.bar-row {
+    display: grid;
+    grid-template-columns: minmax(6rem, 15rem) minmax(2.5rem, 1fr) minmax(2.5rem, 5.5rem);
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.bar-label { overflow-wrap: anywhere; color: var(--ink); }
+.bar-track {
+    height: 0.9rem;
+    border-radius: 0.2rem;
+    background: #e9dccb;
+    overflow: hidden;
+}
+.bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: inherit;
+}
+.bar-value { text-align: end; font-variant-numeric: tabular-nums; font-weight: 650; }
+.milestone-content summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; font-weight: 650; }
+
+@media (max-width: 700px) {
+    .filter-field { max-width: none; flex-basis: 100%; }
+    .bar-row { grid-template-columns: minmax(4.3rem, 7rem) minmax(1rem, 1fr) minmax(2.5rem, 4.25rem); gap: 0.45rem; font-size: 0.8rem; }
+    .bar-track { height: 0.75rem; }
+}
