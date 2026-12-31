@@ -1,0 +1,23 @@
+{{/* Compute recap facts from the validated snapshot; never duplicate source totals. */}}
+{{ $archive := index site.Data "2026" }}
+{{ $github := $archive.github }}
+{{ $quarters := slice }}
+{{ range $index, $label := slice "January – March" "April – June" "July – September" "October – December" }}
+  {{ $count := 0 }}
+  {{ range $github.monthly }}
+    {{ $month := int (time.Format "1" (printf "%s-01" .month)) }}
+    {{ if eq (div (sub $month 1) 3) $index }}{{ $count = add $count .commits }}{{ end }}
+  {{ end }}
+  {{ $percent := 0.0 }}
+  {{ if gt $github.totals.commits 0 }}{{ $percent = mul 100 (div (float $count) (float $github.totals.commits)) }}{{ end }}
+  {{ $quarters = $quarters | append (dict "label" $label "count" $count "percent" $percent) }}
+{{ end }}
+{{ $languages := slice }}
+{{ $bytes := 0 }}
+{{ range $name, $value := $github.language_bytes }}{{ $bytes = add $bytes $value }}{{ end }}
+{{ range $name, $value := $github.language_bytes }}
+  {{ $percent := 0.0 }}
+  {{ if gt $bytes 0 }}{{ $percent = mul 100 (div (float $value) (float $bytes)) }}{{ end }}
+  {{ $languages = $languages | append (dict "name" $name "bytes" $value "percent" $percent) }}
+{{ end }}
+{{ return (dict "github" $github "quarters" $quarters "peakQuarter" (index (sort $quarters "count" "desc") 0) "months" (sort $github.monthly "commits" "desc") "repos" (sort $archive.repositories.repositories "commits" "desc") "languages" (sort $languages "bytes" "desc") "bytes" $bytes "metadata" $archive.metadata) }}

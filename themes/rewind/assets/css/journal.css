@@ -1,0 +1,87 @@
+/* Recap and journal: the same editorial palette, with larger data labels. */
+.recap-hero, .recap-dark, .recap-paper, .journal-feature {
+  padding: clamp(1.4rem, 4vw, 3.5rem);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+.recap-hero, .recap-dark, .journal-feature, .journal-lead {
+  background: #39271f; color: #fffaf2;
+}
+.recap-hero { display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: 2rem; }
+.recap-hero h2 { font-size: clamp(1.7rem, 3vw, 2.8rem); }
+.recap-mega { font-size: clamp(4rem, 14vw, 9rem); line-height: 1; font-weight: 800; letter-spacing: -.075em; color: #f9c786; margin: .3rem 0; }
+.recap-subtitle, .recap-lead { font-size: 1.25rem; font-weight: 650; margin: 0 0 1.5rem; }
+.recap-orbit { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid #eab477; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 13%, #eab477 13% 14%, transparent 14% 20%); }
+.recap-orbit span { color: #39271f; background: #f9c786; border-radius: 50%; display: grid; place-items: center; width: 48%; aspect-ratio: 1; font-size: clamp(1rem, 3vw, 2rem); font-weight: 800; }
+.award-grid, .season-grid, .journal-grid, .universe-grid, .dna-legend { display: grid; gap: 1rem; }
+.award-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.award-card, .journal-card { border: 1px solid var(--line); padding: 1.5rem; border-radius: .75rem; overflow-wrap: anywhere; background: var(--surface); }
+.award-card:nth-child(2) { background: #f4d9b5; }
+.award-card:nth-child(3) { background: #e4e7d2; }
+.award-card h3 { font: 600 clamp(1.35rem, 2.5vw, 2rem)/1.15 var(--heading-font); }
+.award-symbol { font-size: 2rem; display: block; margin-bottom: .75rem; }
+.recap-dark a, .recap-hero a, .journal-feature a, .journal-lead a { color: #fbd29e; }
+.recap-dark :focus-visible, .recap-hero :focus-visible, .journal-lead :focus-visible, .journal-feature :focus-visible { outline-color: #fbd29e; }
+.recap-note, [data-recap-scope] { font-size: .95rem; line-height: 1.6; margin-top: 1rem; }
+.recap-dark .recap-note { color: #f3e3d1; }
+.season-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.5rem 0; }
+.season { color: #35251c; background: #f8e8d1; padding: 1.25rem; border-radius: .75rem; }
+.season-2 { background: #dfebd9; } .season-3 { background: #f6d3a0; } .season-4 { background: #f0bca8; }
+.season h3 { font-size: 1rem; }
+.season strong { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.2; }
+.season p { margin: .35rem 0 1rem; }
+.season-track { height: .75rem; background: #fff9ef; border: 1px solid #917560; border-radius: .5rem; overflow: hidden; }
+.season-track span { height: 100%; display: block; background: #71402d; }
+.recap-paper { background: #fffaf2; border: 1px solid var(--line); }
+.dna-ribbon { display: flex; min-height: 3rem; overflow: hidden; border-radius: .5rem; margin: 1rem 0 1.5rem; background: #eee3d7; }
+.dna-ribbon span { flex-basis: 0; min-width: 0; }
+.dna-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; list-style: none; }
+.dna-legend li { display: grid; grid-template-columns: 1rem minmax(0, 1fr) auto; align-items: center; gap: .65rem; border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
+.dna-legend i { width: 1rem; height: 1rem; border-radius: .2rem; }
+.dna-color-0 { background: #d08b3e; } .dna-color-1 { background: #849c6b; }
+.dna-color-2 { background: #9e5d48; } .dna-color-3 { background: #c9b7d9; }
+.dna-color-4 { background: #5f98a6; } .dna-color-5 { background: #e7b8a6; }
+.dna-color-6 { background: #b2b55c; } .dna-color-7 { background: #d1aa82; }
+.dna-color-8 { background: #7792a7; } .dna-color-9 { background: #e8d59a; }
+.universe-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin: 1.5rem 0; }
+.universe-grid li { text-align: center; min-width: 0; padding: .5rem; border: 1px solid #9d7865; border-radius: .65rem; }
+.bubble-space { width: min(100%, 7rem); aspect-ratio: 1; margin-inline: auto; display: grid; place-items: center; }
+.universe-bubble { display: block; aspect-ratio: 1; border-radius: 50%; }
+.universe-grid a { display: block; overflow-wrap: anywhere; line-height: 1.35; font-size: .95rem; margin-bottom: .4rem; }
+.universe-value { font-size: 1.3rem; }
+rewind-project-universe .filter-field { max-width: 18rem; }
+rewind-project-universe .filter-field span { color: #fffaf2; }
+rewind-recap-export { display: block; }
+.recap-export { font: 650 .95rem/1.3 var(--body-font); padding: .7rem 1rem; border: 1px solid currentColor; border-radius: .4rem; color: #75301e; background: #fffaf2; cursor: pointer; }
+.recap-dark .recap-export, .recap-hero .recap-export { color: #39271f; background: #f9c786; }
+.recap-download-status { display: block; margin-top: .35rem; font-size: .95rem; }
+.journey-section .timeline { margin-top: 1.5rem; }
+.journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.journal-lead { background: #39271f; color: #fffaf2; grid-column: 1 / -1; }
+.journal-lead h3 { font: 500 clamp(1.8rem, 4vw, 3rem)/1.15 var(--heading-font); }
+.journal-card h3 { line-height: 1.25; }
+.journal-feature .category { color: #fbd29e; }
+.journal-feature .button { color: #39271f; background: #f9c786; }
+.story-reading { max-width: 48rem; margin-inline: auto; }
+.story-prose { font-size: 1.12rem; line-height: 1.85; }
+.story-prose p { margin-bottom: 1.5rem; }
+.story-next { display: grid; gap: .6rem; border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 2rem; }
+.data-table summary { cursor: pointer; font-weight: 650; padding: .65rem 0; }
+.nav-links a, .category, .snapshot-note, .bar-label, .bar-value, .bar-row, .enhancement-status, .filter-field, .capsule-nav a { font-size: .95rem; }
+.data-table, .data-table th, .data-table td { font-size: .95rem; }
+.page-heading h1, .hero h1, .section-heading h2, .brand { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .recap-hero { grid-template-columns: 1fr; }
+  .recap-orbit { max-width: 12rem; width: 60%; justify-self: center; }
+  .award-grid, .universe-grid, .season-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .award-grid, .journal-grid, .dna-legend { grid-template-columns: 1fr; }
+  .season { padding: .8rem; }
+  .recap-hero, .recap-dark, .recap-paper { padding: 1.1rem; }
+  .recap-mega { font-size: clamp(3rem, 22vw, 7rem); }
+}
+@media print { .story-next, rewind-recap-export { display: none; } }
+.nav-home-active { color: var(--accent) !important; text-decoration: underline !important; text-decoration-thickness: 2px !important; }
+rewind-project-universe { display: block; min-width: 0; }
+.recap-hero, .recap-dark, .recap-paper, .journal-feature { margin-block: 1.25rem; }

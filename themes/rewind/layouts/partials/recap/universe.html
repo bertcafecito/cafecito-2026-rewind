@@ -1,0 +1,20 @@
+<section class="section recap-dark" data-recap-title="My project universe" aria-labelledby="universe-heading">
+  <h2 id="universe-heading">My project universe</h2>
+  <p class="recap-lead">The repositories that shaped my year.</p>
+  <rewind-project-universe>
+    {{ $largest := 0 }}
+    {{ with index .repos 0 }}{{ $largest = .commits }}{{ end }}
+    <ul class="universe-grid" aria-label="Repository commits">
+      {{ range $index, $repo := .repos }}
+        {{ $size := 0.0 }}
+        {{ if gt $largest 0 }}{{ $size = mul 100 (math.Sqrt (div (float .commits) (float $largest))) }}{{ end }}
+        <li data-universe-row data-label="{{ .name }}" data-commits="{{ .commits }}" data-pull_requests="{{ .pull_requests }}" data-releases="{{ len .releases }}" data-recap-row data-value="{{ .commits }} commits">
+          <div class="bubble-space" aria-hidden="true"><span class="universe-bubble dna-color-{{ mod $index 10 }}" style="width:{{ printf "%.3f" $size | safeCSS }}%"></span></div>
+          <a href="{{ .url }}">{{ index (split .name "/") 1 }}</a><strong class="universe-value">{{ .commits }}</strong>
+        </li>
+      {{ end }}
+    </ul>
+  </rewind-project-universe>
+  <p class="recap-note" data-recap-scope>Circle area represents the selected count; zero counts have no circle. Repository commits can overlap. Snapshot cutoff: {{ .metadata.window_end_exclusive }}.</p>
+  {{ partial "recap/export.html" "project-universe" }}
+</section>

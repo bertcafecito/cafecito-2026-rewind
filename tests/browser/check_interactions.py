@@ -24,6 +24,16 @@ def navigate(page, slug):
     expect(page.locator("main")).to_be_focused()
 
 
+def check_pngs(page, expected):
+    """Download each recap and verify the PNG signature."""
+    buttons = page.get_by_role("button", name="Download recap PNG")
+    expect(buttons).to_have_count(expected)
+    for button in buttons.all():
+        with page.expect_download() as download:
+            button.click()
+        assert Path(download.value.path()).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+
 def check_numbers(page, snapshot):
     """Switch chart metrics, check exact values, and exercise top-five language sorting."""
     navigate(page, "2026/numbers/")
@@ -33,15 +43,17 @@ def check_numbers(page, snapshot):
     expect(activity.get_by_role("status")).to_contain_text(str(snapshot["totals"]["pull_requests"]) + " total")
     activity.get_by_label("Activity metric").select_option("releases")
     expect(activity.get_by_role("status")).to_contain_text(str(snapshot["totals"]["releases"]) + " total")
-    repository = page.locator("rewind-repository-chart")
-    repository.get_by_label("Repository metric").select_option("pull_requests")
-    expect(repository.locator(".bar-row")).to_have_count(snapshot["totals"]["repositories"])
-    expect(repository.get_by_role("status")).not_to_contain_text(" total")
-    language = page.locator("rewind-language-chart")
-    language.get_by_label("Languages shown").select_option("5")
-    expect(language.locator(".bar-row")).to_have_count(min(5, len(snapshot["language_bytes"])))
-    language.get_by_label("Languages shown").select_option("all")
-    expect(language.locator(".bar-row")).to_have_count(len(snapshot["language_bytes"]))
+    universe = page.locator("rewind-project-universe")
+    universe.get_by_label("Universe metric").select_option("pull_requests")
+    expect(universe.locator("[data-universe-row]")).to_have_count(snapshot["totals"]["repositories"])
+    for row in universe.locator("[data-universe-row]").all():
+        expect(row.locator(".universe-value")).to_have_text(row.get_attribute("data-pull_requests"))
+    universe.get_by_label("Universe metric").select_option("releases")
+    assert page.locator(".dna-legend li").count() == len(snapshot["language_bytes"])
+    expect(activity.locator("details")).not_to_have_attribute("open", "")
+    activity.locator("summary").click()
+    expect(activity.locator("table")).to_be_visible()
+    check_pngs(page, 3)
     expect(page.locator("table")).to_have_count(3)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -68,7 +80,7 @@ def check_projects(page):
 
 def check_timeline(page, milestones):
     """Filter by month and category, verify details state and reset."""
-    navigate(page, "2026/timeline/")
+    navigate(page, "2026/projects/")
     timeline = page.locator("rewind-timeline-filter")
     expect(timeline.locator("[data-milestone]:visible")).to_have_count(len(milestones))
     selected = milestones[0]
@@ -84,27 +96,16 @@ def check_timeline(page, milestones):
     expect(timeline.locator("[data-milestone]:visible details[open]")).to_have_count(expected)
     timeline.get_by_role("button", name="Reset filters").click()
     expect(timeline.locator("[data-milestone]:visible")).to_have_count(len(milestones))
+    check_pngs(page, 1)
 
 
 def check_capsule(page, memories):
     """Exercise memory filters, complete downloads, letter details, and unfiltered print."""
-    navigate(page, "2026/time-capsule/")
-    page.get_by_role("navigation", name="Time capsule sections").get_by_role("link", name="Reflections").click()
+    navigate(page, "2026/lessons/")
+    page.get_by_role("navigation", name="Journal sections").get_by_role("link", name="Personal stories").click()
     assert page.evaluate("location.hash") == "#capsule-reflections"
-    explorer = page.locator("rewind-memory-explorer")
-    total = explorer.locator("[data-memory]").count()
-    expect(explorer.get_by_role("status")).to_contain_text(f"{total} of {total}")
-    selected = memories[0]
-    month = selected["date"][:7]
-    explorer.get_by_label("Memory month").select_option(month)
-    explorer.get_by_label("Memory category").select_option(selected["category"])
-    expected = explorer.locator(f'[data-memory][data-date^="{month}"][data-category="{selected["category"]}"]').count()
-    expect(explorer.locator("[data-memory]:visible")).to_have_count(expected)
-    categories = {item["category"] for item in memories}
-    missing = categories - {item["category"] for item in memories if item["date"].startswith(month)}
-    if missing:
-        explorer.get_by_label("Memory category").select_option(sorted(missing)[0])
-        expect(explorer.get_by_role("status")).to_contain_text("No matching memories")
+    total = len(memories)
+    assert page.locator(".journal-card a.text-link").count() >= 6
     with page.expect_download() as download:
         page.get_by_role("link", name="Download JSON").click()
     export = json.loads(Path(download.value.path()).read_text())
@@ -116,9 +117,6 @@ def check_capsule(page, memories):
     expect(page.locator(".capsule-print .print-memory:visible")).to_have_count(total)
     expect(page.locator(".capsule-screen")).not_to_be_visible()
     page.emulate_media(media="screen")
-    explorer.get_by_role("button", name="Reset memory filters").click()
-    expect(explorer.locator("[data-memory]:visible")).to_have_count(total)
-    expect(explorer.get_by_label("Memory month")).to_be_focused()
     page.locator(".capsule-envelope summary").click()
     expect(page.locator(".capsule-envelope")).to_have_attribute("open", "")
     expect(page.locator(".letter-paper")).to_be_visible()
@@ -138,10 +136,10 @@ def check_fallback(browser, milestones, memories):
     navigate(page, "2026/projects/")
     expect(page.locator("[data-project]")).to_have_count(5)
     expect(page.locator(".filter-enhancement")).to_have_count(0)
-    navigate(page, "2026/timeline/")
+    navigate(page, "2026/projects/")
     expect(page.locator("[data-milestone] details[open]")).to_have_count(len(milestones))
-    navigate(page, "2026/time-capsule/")
-    expect(page.locator("[data-memory]")).to_have_count(len(memories))
+    navigate(page, "2026/lessons/")
+    expect(page.locator(".journal-card").first).to_be_visible()
     expect(page.locator(".filter-enhancement")).to_have_count(0)
     expect(page.get_by_role("link", name="Download Markdown")).to_be_visible()
     expect(page.get_by_role("link", name="Download JSON")).to_be_visible()
@@ -160,10 +158,13 @@ def main():
         global ORIGIN
         ORIGIN = f"http://127.0.0.1:{server.server_port}"
         browser = playwright.chromium.launch(**chromium_options())
-        for width in (1440, 390, 320):
+        for width in (1440, 720, 390, 320):
             page = browser.new_page(viewport={"width": width, "height": 900})
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
+            navigate(page, "")
+            check_pngs(page, 2)
+            navigate(page, "2026/about/")
             check_numbers(page, snapshot)
             check_projects(page)
             check_timeline(page, milestones)
@@ -171,7 +172,7 @@ def main():
             assert not errors, errors
             print(f"{width}px: chart, project, timeline and time capsule interactions passed.")
             if os.getenv("REWIND_SCREENSHOTS"):
-                navigate(page, "2026/time-capsule/")
+                navigate(page, "2026/lessons/")
                 page.screenshot(path=f"/tmp/rewind-v5-capsule-{width}.png", full_page=True)
                 navigate(page, "2026/numbers/")
                 page.screenshot(path=f"/tmp/rewind-v4-numbers-{width}.png", full_page=True)

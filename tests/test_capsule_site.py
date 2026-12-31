@@ -19,7 +19,7 @@ class CapsuleSiteTests(unittest.TestCase):
         """Read the committed data and the corresponding generated outputs."""
         self.editorial = json.loads((DATA / "time_capsule.json").read_text())
         self.milestones = json.loads((DATA / "milestones.json").read_text())["milestones"]
-        self.html = (PUBLIC / "2026/time-capsule/index.html").read_text()
+        self.html = (PUBLIC / "2026/lessons/index.html").read_text()
         self.export = json.loads((PUBLIC / f"{DOWNLOAD}.json").read_text())
         self.markdown = (PUBLIC / f"{DOWNLOAD}.md").read_text()
 
@@ -37,7 +37,6 @@ class CapsuleSiteTests(unittest.TestCase):
         )
         self.assertEqual(self.export["year"], 2026)
         self.assertEqual(self.export["memories"], sorted(expected, key=lambda item: item["date"]))
-        self.assertEqual(self.html.count("data-memory"), len(expected))
         for item in expected:
             self.assertIn(escape(item["title"]), self.html)
             self.assertIn(item["title"], self.markdown)
@@ -63,7 +62,7 @@ class CapsuleSiteTests(unittest.TestCase):
 
     def test_static_controls_and_print_content_exist(self):
         """Native letter, complete print view and static downloads are available without scripts."""
-        self.assertIn("<rewind-memory-explorer>", self.html)
+        self.assertIn("journal-grid", self.html)
         self.assertIn("capsule-envelope", self.html)
         self.assertIn("capsule-print", self.html)
         self.assertEqual(self.html.count(" download>"), 2)
@@ -95,7 +94,7 @@ class CapsuleEditorialBuildTests(unittest.TestCase):
             subprocess.run(["hugo", "--source", str(site), "--gc", "--minify", "--panicOnWarning"],
                            check=True, capture_output=True, text=True)
             output = site / "public"
-            html = (output / "2026/time-capsule/index.html").read_text()
+            html = (output / "2026/lessons/index.html").read_text()
             exported = json.loads((output / f"{DOWNLOAD}.json").read_text())
             markdown = (output / f"{DOWNLOAD}.md").read_text()
             self.assertEqual(exported["letter"]["body"], approved["body"])

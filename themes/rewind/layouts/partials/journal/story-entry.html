@@ -1,0 +1,9 @@
+{{/* Match a page by its approved title and section. A missing entry is never reconstructed. */}}
+{{ $editorial := (index site.Data "2026").time_capsule }}
+{{ $entry := dict }}
+{{ if eq .Params.story_section "letter" }}
+  {{ with $editorial.letter }}{{ if and .approved (eq .title $.Title) }}{{ $entry = . }}{{ end }}{{ end }}
+{{ else }}
+  {{ range index $editorial .Params.story_section }}{{ if and .approved (eq .title $.Title) }}{{ $entry = . }}{{ end }}{{ end }}
+{{ end }}
+{{ return $entry }}

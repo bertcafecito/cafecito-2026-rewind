@@ -1,0 +1,29 @@
+{{ $capsule := partial "capsule/data.html" . }}
+{{ $json := resources.FromString "downloads/cafecito-2026-time-capsule.json" (printf "%s\n" (jsonify (dict "indent" "  ") $capsule)) }}
+{{ $markdown := resources.FromString "downloads/cafecito-2026-time-capsule.md" (partial "capsule/markdown.txt" $capsule | string) }}
+<header class="page-heading"><h1>Beyond the code.</h1><p class="page-intro">What 2026 taught me about technology, work and life.</p></header>
+<div class="capsule">
+  <div class="capsule-screen">
+    <nav class="capsule-nav" aria-label="Journal sections"><a href="#capsule-reflections">Personal stories</a><a href="#technical-lessons">Technical lessons</a><a href="#capsule-favorites">Favorite things</a><a href="#capsule-outlook">2027 outlook</a><a href="#capsule-letter-heading">Future-self letter</a><a href="#capsule-downloads-heading">Downloads</a></nav>
+    {{ partial "journal/stories.html" $capsule }}
+    <section class="section prose" aria-label="Technical lessons">
+      {{ .Content }}
+      <p><a href="{{ "2026/lessons/stories/software-engineering/" | relURL }}">Read Growing as a Software Engineer</a> · <a href="{{ "2026/lessons/stories/building-for-fun/" | relURL }}">Read Building Something for the Fun of It</a> · <a href="{{ "2026/lessons/stories/community/" | relURL }}">Read Giving Back to My Community</a></p>
+    </section>
+    {{ $personal := where $capsule.memories "source" "Bert-approved personal memory" }}
+    {{ if $personal }}<section class="section" aria-labelledby="capsule-memories-heading"><h2 id="capsule-memories-heading">Personal memories</h2><div class="memory-grid">{{ range $personal }}{{ partial "capsule/memory-card.html" . }}{{ end }}</div></section>{{ end }}
+    <section class="section capsule-letter" aria-labelledby="capsule-letter-heading">
+      <h2 id="capsule-letter-heading">A letter to my future self</h2>
+      <details class="capsule-envelope"><summary><span class="envelope-mark" aria-hidden="true">✉</span> {{ if $capsule.letter }}Open the letter{{ else }}Letter not yet published{{ end }}</summary>
+        {{ with $capsule.letter }}<div class="letter-paper"><h3>{{ .title }}</h3>{{ partial "capsule/body.html" .body }}{{ with site.GetPage "/2026/story-future-self-letter" }}<a href="{{ .RelPermalink }}">Open reading page →</a>{{ end }}</div>{{ end }}
+      </details>
+    </section>
+    <section class="capsule-keepsake"><div><h2 id="capsule-downloads-heading">Keep a copy of 2026</h2><p>All approved stories and verified milestones, independent of any filters.</p></div><div class="capsule-downloads"><a class="button" href="{{ $markdown.RelPermalink }}" download>Download Markdown</a><a class="button button-outline" href="{{ $json.RelPermalink }}" download>Download JSON</a><rewind-capsule-print></rewind-capsule-print></div></section>
+  </div>
+  <div class="capsule-print">
+    <h2>Moments worth keeping</h2>
+    {{ range $capsule.memories }}<article class="print-memory"><h3>{{ .date }} — {{ .title }}</h3><p>{{ .category }}</p>{{ partial "capsule/body.html" .body }}<p class="print-source">{{ .source }}</p></article>{{ end }}
+    {{ range $capsule.sections }}<section><h2>{{ .title }}</h2>{{ range .entries }}<h3>{{ .title }}</h3>{{ partial "capsule/body.html" .body }}{{ end }}</section>{{ end }}
+    <section><h2>Letter to my future self</h2>{{ with $capsule.letter }}<h3>{{ .title }}</h3>{{ partial "capsule/body.html" .body }}{{ end }}</section>
+  </div>
+</div>

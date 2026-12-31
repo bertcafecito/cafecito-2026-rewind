@@ -1,0 +1,5 @@
+<section class="page-heading">
+  <h1>{{ .Title }}</h1>
+  <p>Find this content in the redesigned archive.</p>
+  <a class="button" href="{{ .Params.redirect_target | relURL }}{{ with .Params.redirect_anchor }}#{{ . }}{{ end }}">Continue to the archive</a>
+</section>

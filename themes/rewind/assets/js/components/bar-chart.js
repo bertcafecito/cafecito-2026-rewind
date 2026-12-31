@@ -51,6 +51,9 @@ export class RewindBarChart extends HTMLElement {
             if (this.limit?.value === "5") rows = rows.slice(0, 5);
             const metricLabel = this.metric.selectedOptions[0].textContent;
             this.renderBars(rows);
+            // Keep the underlying table available without duplicating the visible chart.
+            const details = this.table.closest("details");
+            if (details && !this.tableCollapsed) { details.open = false; this.tableCollapsed = true; }
             const largest = rankRows(rows)[0];
             const total = config.showTotal
                 ? `${rows.reduce((sum, row) => sum + row.value, 0).toLocaleString("en-US")} total; `

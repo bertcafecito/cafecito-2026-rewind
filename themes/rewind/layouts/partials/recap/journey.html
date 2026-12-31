@@ -1,0 +1,8 @@
+{{ $archive := index site.Data "2026" }}
+<section class="section journey-section" id="milestone-journey" data-recap-title="My milestone journey" aria-labelledby="timeline-heading">
+  <div class="section-heading"><h2 id="timeline-heading">My milestone journey</h2><span class="category">{{ len $archive.milestones.milestones }} sourced milestones</span></div>
+  <p class="page-intro">One step at a time — the public milestones behind the projects.</p>
+  <rewind-timeline-filter>{{ partial "timeline.html" (dict "limit" (len $archive.milestones.milestones) "interactive" true) }}</rewind-timeline-filter>
+  <p class="snapshot-note" data-recap-scope>Verified public milestones, not an exhaustive record. Snapshot cutoff: {{ $archive.metadata.window_end_exclusive }}.</p>
+  {{ partial "recap/export.html" "milestone-journey" }}
+</section>

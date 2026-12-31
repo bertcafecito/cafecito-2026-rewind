@@ -10,7 +10,7 @@ from browser_fixture import ROOT, PUBLIC, chromium_options, fixture_url, launch_
 AXE = ROOT / "node_modules/axe-core/axe.min.js"
 REPORT = ROOT / "reports/axe.json"
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
-MOBILE_PAGES = ("", "2026/numbers/", "2026/projects/", "2026/timeline/", "2026/time-capsule/")
+MOBILE_PAGES = ("", "2026/numbers/", "2026/projects/", "2026/lessons/", "2026/about/")
 
 
 def page_slugs():
@@ -19,7 +19,8 @@ def page_slugs():
     for path in sorted(PUBLIC.rglob("*.html")):
         relative = path.relative_to(PUBLIC).as_posix()
         slug = relative.removesuffix("index.html") if relative.endswith("index.html") else relative
-        slugs.append(slug)
+        if slug not in ("2026/", "2026/timeline/", "2026/time-capsule/"):
+            slugs.append(slug)
     return slugs
 
 

@@ -1,10 +1,12 @@
 {{ define "main" }}
-{{ partial "page-heading.html" . }}
-{{ if eq .Params.archive_view "overview" }}
-  {{ partial "overview.html" . }}
+{{ if eq .Params.archive_view "redirect" }}
+  {{ partial "journal/redirect.html" . }}
 {{ else if eq .Params.archive_view "projects" }}
+  {{ partial "page-heading.html" . }}
   <section class="section" aria-label="Featured projects"><rewind-project-explorer>{{ partial "project-grid.html" (dict "pages" .Pages.ByWeight "heading" "h2") }}</rewind-project-explorer></section>
+  {{ partial "recap/journey.html" . }}
 {{ else }}
+  {{ partial "page-heading.html" . }}
   <ul class="page-list">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
 {{ end }}
 {{ end }}

@@ -1,0 +1,15 @@
+<section class="section recap-dark" data-recap-title="My coding seasons" aria-labelledby="seasons-heading">
+  <h2 id="seasons-heading">My coding seasons</h2>
+  <p class="recap-lead">Every year has its seasons.</p>
+  <div class="season-grid">
+    {{ range $index, $quarter := .quarters }}
+      <article class="season season-{{ add $index 1 }}" data-recap-row data-label="{{ .label }}" data-value="{{ .count }} commits · {{ printf "%.1f" .percent }}%">
+        <h3>{{ .label }}</h3><strong>{{ printf "%.1f" .percent }}%</strong><p>{{ .count }} commits</p>
+        <div class="season-track" aria-hidden="true"><span style="width:{{ printf "%.4f" .percent | safeCSS }}%"></span></div>
+      </article>
+    {{ end }}
+  </div>
+  {{ if gt .peakQuarter.count 0 }}<p><strong>{{ .peakQuarter.label }}</strong> was a most active quarter, with {{ .peakQuarter.count }} recorded commits.</p>{{ else }}<p>No commits recorded yet.</p>{{ end }}
+  <p class="recap-note" data-recap-scope>Share of all commits in the scoped snapshot. {{ if not .metadata.complete_year }}Partial-year data. {{ end }}Cutoff: {{ .metadata.window_end_exclusive }}.</p>
+  {{ partial "recap/export.html" "coding-seasons" }}
+</section>

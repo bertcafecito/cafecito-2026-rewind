@@ -6,7 +6,11 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
 <meta name="referrer" content="no-referrer">
-{{ if eq .Kind "404" }}
+{{ if eq .Params.archive_view "redirect" }}
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{{ .Params.redirect_target | absURL }}">
+<meta http-equiv="refresh" content="0; url={{ .Params.redirect_target | relURL }}{{ with .Params.redirect_anchor }}#{{ . }}{{ end }}">
+{{ else if eq .Kind "404" }}
 <meta name="robots" content="noindex, follow">
 {{ else }}
 <link rel="canonical" href="{{ .Permalink }}">
@@ -24,12 +28,12 @@
 <meta name="twitter:description" content="{{ $description }}">
 <meta name="twitter:image" content="{{ "images/coffee-workspace.webp" | absURL }}">
 <meta name="twitter:image:alt" content="Illustrative espresso, notebook and laptop workspace.">
-{{ if ne .Kind "404" }}{{ partial "structured-data.html" . }}{{ end }}
-{{ $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/main.css") (resources.Get "css/components.css") (resources.Get "css/pages.css") (resources.Get "css/interactive.css") (resources.Get "css/capsule.css") }}
+{{ if and (ne .Kind "404") (ne .Params.archive_view "redirect") }}{{ partial "structured-data.html" . }}{{ end }}
+{{ $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/main.css") (resources.Get "css/components.css") (resources.Get "css/pages.css") (resources.Get "css/interactive.css") (resources.Get "css/capsule.css") (resources.Get "css/journal.css") }}
 {{ $css := $styles | resources.Concat "css/rewind.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
-{{ if in (slice "numbers" "projects" "timeline" "time-capsule") .Params.archive_view }}
+{{ if or .IsHome (in (slice "numbers" "projects" "lessons") .Params.archive_view) }}
   {{ $script := resources.Get "js/main.js" | js.Build (dict "format" "esm" "targetPath" "js/rewind.js" "minify" true) | fingerprint }}
   <script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
 {{ end }}

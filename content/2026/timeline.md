@@ -1,6 +1,10 @@
 ---
-title: "Timeline"
-description: "A chronological record of selected, sourced public project milestones from 2026."
-archive_view: timeline
+title: "Project timeline"
+description: "This archive page has moved."
+archive_view: redirect
+redirect_target: "2026/projects/"
+redirect_anchor: "milestone-journey"
+sitemap:
+  disable: true
+outputs: [HTML]
 ---
-A chronological record of the public project milestones captured so far. Repository creation dates are not necessarily launch dates; each entry links to its source.
