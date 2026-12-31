@@ -12,7 +12,9 @@ No private GitHub activity, secrets, commit messages, or email addresses are inc
 
 ## AI assistance
 
-ChatGPT assisted with project planning, implementation, testing, documentation and visual design, including the illustrative coffee workspace image. Project direction and code review are provided by Bert. The editorial release will disclose AI writing assistance where applicable.
+ChatGPT assisted with project planning, implementation, testing, documentation and visual design, including the illustrative coffee workspace image. Project direction and code review are provided by Bert. Bert also approved the following disclosure for the personal stories:
+
+> I used ChatGPT to help organize my own notes, develop drafts, and edit my writing for clarity, structure and grammar. Writing is not my forte, but the experiences, opinions and reflections in this archive are my own. I reviewed and approved the final wording before publication.
 
 ## Source and license
 
