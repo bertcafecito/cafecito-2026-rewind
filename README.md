@@ -7,10 +7,10 @@ A personal digital time capsule of code, coffee, community and curiosity, built 
 **Website:** [Cafecito 2026 Rewind](https://bertcafecito.github.io/cafecito-2026-rewind/) (requires GitHub Pages deployment).
 
 ## Stack
-Hugo 0.147.9, HTML, CSS, native JavaScript/Web Components when needed, and Python 3.12 for data collection. No frontend framework or mandatory backend.
+Hugo 0.147.9, HTML, CSS, native JavaScript/Web Components, Python 3.12 for data collection, and Node.js 22+ for tests. No frontend framework or mandatory backend.
 
 ## Getting started
-Open in VS Code Dev Containers (Docker required), or install the versions specified in `.hugo-version` and `.python-version`. On Linux, `bash scripts/install-hugo.sh` installs the pinned Hugo binary to `~/.local/bin`; add that directory to PATH.
+Open in VS Code Dev Containers (Docker required), or install the versions specified in `.hugo-version`, `.python-version`, and `.node-version`. On Linux, `bash scripts/install-hugo.sh` installs the pinned Hugo binary to `~/.local/bin`; add that directory to PATH.
 
 ```sh
 python -m venv .venv
@@ -26,13 +26,14 @@ Build and validate:
 python scripts/validate_data.py
 hugo --gc --minify --panicOnWarning
 python -m unittest discover -s tests -v
+npm test
 ```
 
 ## Deployment
 In repository Settings → Pages select **GitHub Actions** as the source. CI validates pull requests and main; the independent Deploy Pages workflow builds and publishes main. Generated output is not committed. Configure branch protection to require the CI `validate` check and a pull request; do not require another human's approval for a solo project.
 
 ## Roadmap
-See [planned releases](docs/ROADMAP.md). v0.3.0 presents the validated public snapshot through an editorial home page, project profiles, monthly numbers, chronological milestones, lessons and methodology. Personal stories remain reserved for v0.5.1. See [data sources and refresh instructions](docs/DATA_SOURCES.md).
+See [planned releases](docs/ROADMAP.md). v0.4.0 adds progressively enhanced charts, search and filters to the public archive. The existing static data tables and content remain available without JavaScript. See [interactive components](docs/INTERACTIVITY.md). Personal stories remain reserved for v0.5.1. See [data sources and refresh instructions](docs/DATA_SOURCES.md).
 
 ## AI assistance
 ChatGPT assisted with planning, implementation, testing, documentation, visual design and an illustrative workspace image. The project is intended as an individual, owner-directed entry; the owner should review and verify code and personal content before submission. Further AI assistance and third-party sources will be disclosed as appropriate.

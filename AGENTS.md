@@ -19,6 +19,14 @@ This repository is a solo entry for the DEV New Year Challenge. The owner direct
 - Write readable tests using descriptive test names and small, realistic fixtures. Make errors actionable.
 - When changing existing code, preserve behavior, split overly large modules when helpful, and review the diff for human readability.
 
+## JavaScript development
+- Apply the same human-readable modularity, naming, formatting, and documentation standards as Python.
+- Document each JavaScript function, method, class and custom element with concise JSDoc; describe inputs, return values, side effects and failures where not obvious.
+- Add focused comments for non-obvious logic and decisions. Prefer simple, explicit control flow.
+- Organize native custom elements, data transforms, and shared utilities into focused ES modules. Prefer standard browser APIs; do not introduce a framework or unnecessary dependency.
+- Preserve semantic, server-rendered content and accessibility when JavaScript is disabled or fails. Use native inputs and keyboard-operable controls.
+- Use descriptive, focused tests. Run `npm test` with Node.js 22 or newer in addition to the Python and Hugo checks.
+
 ## Public communication
 - Refer to the project owner as Bert in public GitHub comments, pull requests, issues, and other project communications.
 
@@ -26,3 +34,4 @@ This repository is a solo entry for the DEV New Year Challenge. The owner direct
 - Work in small branches/PRs; preserve unrelated changes.
 - Run `hugo --gc --minify --panicOnWarning` and `python -m unittest discover -s tests -v` before merging.
 - Keep version, changelog and roadmap aligned; do not claim a deployment or release before verification.
+- After merging a PR, provide Bert with the proposed release tag, title, copy-ready notes, and CI/deployment status; note if a documentation-only change does not warrant a separate release.

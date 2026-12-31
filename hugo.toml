@@ -6,5 +6,5 @@ disableKinds = ['taxonomy', 'term']
 
 [params]
   description = 'A personal archive of a year in code, coffee, community and curiosity.'
-  version = '0.3.0'
+  version = '0.4.0'
   repository = 'https://github.com/bertcafecito/cafecito-2026-rewind'

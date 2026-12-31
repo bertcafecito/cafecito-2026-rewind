@@ -1,4 +1,11 @@
 # Changelog
+## 0.4.0
+- Add five native Web Components: monthly activity, language and repository charts, project explorer and timeline filter.
+- Support metric switching, language ranking, project search/category/technology facets, and milestone month/category filtering with expandable details.
+- Keep semantic tables, project cards and open milestone details fully browsable without JavaScript; use Hugo-rendered data as the single source of truth.
+- Add modular ES modules, JSDoc, accessible native controls, Node unit tests and browser interaction checks. No runtime dependency or frontend framework.
+- Update repository guidelines and CI to validate JavaScript.
+
 ## 0.3.0
 - Refresh the site with a coffee-inspired, responsive editorial design and illustrative hero image.
 - Add archive overview, numbers, featured project profiles, sourced timeline, technical takeaways and about/methodology pages.

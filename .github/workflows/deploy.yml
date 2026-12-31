@@ -18,6 +18,11 @@ jobs:
           python-version-file: .python-version
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Run JavaScript unit tests
+        run: npm test
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt
       - name: Validate archive data

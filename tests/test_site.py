@@ -117,6 +117,26 @@ class SiteTests(unittest.TestCase):
                 html = (ROOT / filename).read_text()
                 self.assertIn(f"<dd>{by_url[links[0]]['commits']}</dd>", html)
 
+    def test_static_fallback_and_fingerprinted_module(self):
+        """Verify all enhancements have server-rendered content and a local module asset."""
+        numbers = (ROOT / "2026/numbers/index.html").read_text()
+        for component in ("rewind-activity-chart", "rewind-repository-chart", "rewind-language-chart"):
+            self.assertIn(f"<{component}>", numbers)
+        self.assertEqual(numbers.count("<table>"), 3)
+        self.assertIn("data-metric=commits", numbers.replace('"', ""))
+        projects = (ROOT / "2026/projects/index.html").read_text()
+        self.assertIn("<rewind-project-explorer>", projects)
+        self.assertEqual(projects.count("data-project"), 5)
+        timeline = (ROOT / "2026/timeline/index.html").read_text()
+        self.assertIn("<rewind-timeline-filter>", timeline)
+        self.assertEqual(timeline.count("<details open"), len(json.loads((DATA / "milestones.json").read_text())["milestones"]))
+        for filename in ("2026/numbers/index.html", "2026/projects/index.html", "2026/timeline/index.html"):
+            page = Page()
+            page.feed((ROOT / filename).read_text())
+            scripts = [url for url in page.urls if "/js/rewind." in url]
+            self.assertEqual(len(scripts), 1)
+            self.assertTrue((ROOT / scripts[0].removeprefix(PREFIX)).is_file())
+
     def test_local_links_and_assets(self):
         """Verify internal links and assets resolve under the GitHub Pages project subpath."""
         pages = list(ROOT.rglob("*.html"))
