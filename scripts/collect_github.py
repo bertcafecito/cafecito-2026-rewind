@@ -12,13 +12,20 @@ from github_client import API, GitHub
 from validate_data import validate_snapshot
 
 def fetch_repository_activity(client, repo, user, start, cutoff):
-    """Return authored commits, authored PR dates and published releases in the window."""
+    """Collect one repository's activity within the UTC archive window.
+
+    Return a tuple of commit SHA-to-date mappings, authored pull request dates,
+    and published release records. The start date is inclusive and the cutoff
+    is exclusive. Releases include all publishers in the selected repository."""
     name = repo["full_name"]
 
     def within(date):
+        """Return whether a nonempty timestamp falls inside the archive window."""
         return bool(date) and start <= timestamp(date) < cutoff
 
     path = f"/repos/{name}"
+    # Request the default branch and linked author, then verify both the date and
+    # login locally so the snapshot does not count unlinked or out-of-window commits.
     commits = {}
     for commit in client.pages(path + "/commits", author=user, sha=repo["default_branch"],
                                since=iso(start), until=iso(cutoff)):
@@ -28,6 +35,8 @@ def fetch_repository_activity(client, repo, user, start, cutoff):
     prs = []
     for pr in client.pages(path + "/pulls", state="all", sort="created", direction="desc"):
         date = pr["created_at"]
+        # Pull requests arrive newest first, so older pages cannot contain
+        # activity in the archive window once we reach a pre-year creation date.
         if timestamp(date) < start:
             break
         if within(date) and (pr.get("user") or {}).get("login", "").lower() == user.lower():
@@ -42,16 +51,26 @@ def fetch_repository_activity(client, repo, user, start, cutoff):
 
 
 def collect(client, config, now):
-    """Build the validated-data candidate from scoped repositories."""
+    """Build a candidate snapshot for the configured GitHub profile and year.
+
+    Discover public, non-fork repositories, collect activity from each eligible
+    repository, deduplicate commit SHAs, and aggregate totals by month.
+    Return GitHub totals, repository details, and coverage metadata without
+    writing to disk. The caller is responsible for validation and persistence."""
     user, year = config["username"], config["year"]
     start = datetime(year, 1, 1, tzinfo=timezone.utc)
     end = datetime(year + 1, 1, 1, tzinfo=timezone.utc)
+    # A collection before year-end is partial; a later refresh must never
+    # include activity from the following year.
     cutoff = min(now, end)
     if cutoff <= start:
         raise ValueError("Archive year has not started")
     def within(date):
+        """Return whether a nonempty timestamp falls inside the archive window."""
         return bool(date) and start <= timestamp(date) < cutoff
 
+    # Include elapsed months even when their counts are zero; future months
+    # are omitted so a partial snapshot does not imply a full year's coverage.
     months = {f"{year}-{month:02}": {"commits": 0, "pull_requests": 0, "releases": 0}
               for month in range(1, 13) if datetime(year, month, 1, tzinfo=timezone.utc) < cutoff}
     repos = {r["full_name"]: r for r in client.pages(f"/users/{user}/repos", type="owner")}
@@ -73,6 +92,8 @@ def collect(client, config, now):
             continue
         repo_languages = client.get(path + "/languages")
         languages.update(repo_languages)
+        # A commit can appear in multiple repositories. Count each SHA once in
+        # the annual/monthly totals but preserve each repository's own count.
         for sha, date in commits.items():
             if sha not in seen_commits:
                 months[date[:7]]["commits"] += 1
@@ -97,6 +118,11 @@ def collect(client, config, now):
 
 
 def main():
+    """Run the collection command and save only a validated snapshot.
+
+    Read the archive configuration, use an optional environment token, and
+    combine collected records with existing curated milestones for validation.
+    Return zero on success and one if collection or validation fails."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "data/2026")
     args = parser.parse_args()
@@ -109,6 +135,8 @@ def main():
         args.output.mkdir(parents=True, exist_ok=True)
         for name in ("github", "repositories", "metadata"):
             path = args.output / f"{name}.json"
+            # Write to a sibling temporary file and replace it atomically,
+            # preventing readers from seeing an incomplete JSON file.
             temp = path.with_suffix(".tmp")
             temp.write_text(json.dumps(data[name], indent=2, sort_keys=True) + "\n")
             temp.replace(path)

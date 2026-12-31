@@ -12,6 +12,7 @@ DATE = "2026-02-02T12:00:00Z"
 
 
 def repository(name, **overrides):
+    """Build a realistic repository fixture with optional field overrides."""
     return {"full_name": name, "private": False, "visibility": "public", "fork": False,
             "created_at": DATE, "pushed_at": DATE, "default_branch": "main",
             "html_url": f"https://github.com/{name}", **overrides}
@@ -19,9 +20,11 @@ def repository(name, **overrides):
 
 class FakeClient:
     def __init__(self):
+        """Initialize the recorded endpoint calls for privacy and scope assertions."""
         self.calls = []
 
     def pages(self, path, **params):
+        """Return deterministic paginated fixtures for known endpoints without network access."""
         self.calls.append(path)
         if path.startswith("/users/"):
             return iter([repository("bertcafecito/a"), repository("bertcafecito/b"),
@@ -44,6 +47,7 @@ class FakeClient:
         raise AssertionError(path)
 
     def get(self, path):
+        """Return the language fixture and reject unexpected single-response endpoints."""
         self.calls.append(path)
         if path.endswith("/languages"):
             return {"Python": 123}
@@ -52,6 +56,7 @@ class FakeClient:
 
 class CollectorTests(unittest.TestCase):
     def test_filters_private_forks_and_future_activity_and_deduplicates_commits(self):
+        """Verify public scope, author and date filtering, and cross-repository commit deduplication."""
         client = FakeClient()
         snapshot = collect(client, {"username": "bertcafecito", "year": 2026,
                                     "additional_repositories": []},
@@ -65,6 +70,7 @@ class CollectorTests(unittest.TestCase):
         self.assertFalse(any("secret" in p or "fork" in p for p in client.calls))
 
     def test_year_end_cutoff(self):
+        """Verify a post-year collection stops at the start of the following year."""
         snapshot = collect(FakeClient(), {"username": "bertcafecito", "year": 2026,
                                           "additional_repositories": []},
                            datetime(2027, 1, 2, tzinfo=timezone.utc))
@@ -73,10 +79,12 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(len(snapshot["github"]["monthly"]), 12)
 
     def test_pagination_requests_next_page(self):
+        """Verify a full first page triggers an additional request for the remaining record."""
         client = GitHub()
         calls = []
 
         def get(path, **params):
+            """Simulate a full first page and a short final page while recording requested page numbers."""
             calls.append(params["page"])
             return list(range(100)) if params["page"] == 1 else [100]
 

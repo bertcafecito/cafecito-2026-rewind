@@ -11,11 +11,13 @@ PREFIX = "/cafecito-2026-rewind/"
 
 class Page(HTMLParser):
     def __init__(self):
+        """Initialize an HTML parser that records headings and link or source URLs."""
         super().__init__()
         self.urls = []
         self.h1 = 0
 
     def handle_starttag(self, tag, attrs):
+        """Capture main headings and link or asset references from an opening tag."""
         if tag == "h1":
             self.h1 += 1
         for key, value in attrs:
@@ -25,6 +27,7 @@ class Page(HTMLParser):
 
 class SiteTests(unittest.TestCase):
     def test_required_pages(self):
+        """Verify both required pages exist and each contains exactly one main heading."""
         for name in ("index.html", "2026/index.html"):
             with self.subTest(name=name):
                 path = ROOT / name
@@ -34,12 +37,14 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(page.h1, 1)
 
     def test_archive_contains_snapshot_summary(self):
+        """Verify the rendered archive contains activity, milestones, and coverage information."""
         html = (ROOT / "2026/index.html").read_text()
         self.assertIn("Public GitHub activity", html)
         self.assertIn("Selected milestones", html)
         self.assertIn("exclusive UTC cutoff", html)
 
     def test_local_links_and_assets(self):
+        """Verify internal links and assets resolve under the GitHub Pages project subpath."""
         pages = list(ROOT.rglob("*.html"))
         self.assertTrue(pages)
         for path in pages:
@@ -47,6 +52,7 @@ class SiteTests(unittest.TestCase):
             page.feed(path.read_text())
             for url in page.urls:
                 parsed = urlsplit(url)
+                # Leave external destinations and fragment-only anchors to the browser.
                 if parsed.scheme or parsed.netloc or not parsed.path:
                     continue
                 with self.subTest(page=path, url=url):

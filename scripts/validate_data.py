@@ -12,11 +12,18 @@ NAMES = ("github", "repositories", "metadata", "milestones")
 
 
 def require(condition, message):
+    """Raise a descriptive validation error when an invariant is not satisfied."""
     if not condition:
         raise ValueError(message)
 
 
 def validate_snapshot(data):
+    """Validate the four archive datasets together before they are used.
+
+    Check each file against its JSON Schema, then ensure that the coverage
+    dates, monthly totals, repository counts, language bytes, release links,
+    and milestone dates agree across files. Raise ValueError on invalid data."""
+    # Check file structure and formats before reading values for cross-file checks.
     for name in NAMES:
         schema = json.loads((ROOT / "schemas" / f"{name}.schema.json").read_text())
         validator = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -38,6 +45,7 @@ def validate_snapshot(data):
     require(len({r["name"] for r in rows}) == len(rows) == totals["repositories"], "Repository count mismatch")
     for metric in ("commits", "pull_requests", "releases"):
         require(sum(m[metric] for m in monthly) == totals[metric], f"{metric} monthly mismatch")
+    # Repository counts can overlap; the summary deduplicates commit SHAs.
     require(sum(r["commits"] for r in rows) >= totals["commits"], "Commit deduplication mismatch")
     require(sum(r["pull_requests"] for r in rows) == totals["pull_requests"], "PR count mismatch")
     require(sum(len(r["releases"]) for r in rows) == totals["releases"], "Release count mismatch")
@@ -54,6 +62,7 @@ def validate_snapshot(data):
 
 
 def main():
+    """Read the snapshot directory, validate all files, and exit nonzero on failure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data/2026")
     args = parser.parse_args()

@@ -13,11 +13,14 @@ This repository is a solo entry for the DEV New Year Challenge. The owner direct
 - Write for the next human reader. Prefer clarity and maintainability over clever, terse code.
 - Organize code into small modules with clear responsibilities and explicit interfaces. Keep fetching, transformation, validation, and presentation separate.
 - Prefer small, focused functions, descriptive names, and straightforward control flow. Avoid unnecessary abstraction, deeply nested logic, and duplication.
-- Use consistent formatting, type hints where they improve clarity, and docstrings for non-obvious public interfaces.
-- Explain why decisions were made in comments; avoid comments that merely restate the code.
+- Use consistent formatting and type hints where they improve clarity. Give every Python function and method a concise docstring explaining its purpose; document inputs, return values, side effects, and errors where they are not obvious.
+- Add focused inline or block comments before non-obvious Python logic to explain why it works that way. Avoid comments that merely restate simple code.
 - Keep configuration separate from business logic. Avoid hidden side effects and hard-coded values when configuration is appropriate.
 - Write readable tests using descriptive test names and small, realistic fixtures. Make errors actionable.
 - When changing existing code, preserve behavior, split overly large modules when helpful, and review the diff for human readability.
+
+## Public communication
+- Refer to the project owner as Bert in public GitHub comments, pull requests, issues, and other project communications.
 
 ## Workflow
 - Work in small branches/PRs; preserve unrelated changes.
