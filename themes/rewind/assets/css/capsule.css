@@ -19,9 +19,11 @@ rewind-memory-explorer { display: block; min-width: 0; }
 .memory-card summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; font-weight: 650; }
 .memory-card details p { margin-top: 0.65rem; }
 .capsule-body { white-space: pre-wrap; overflow-wrap: anywhere; }
-.capsule-reflections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.capsule-reflections { display: grid; grid-template-columns: 1fr; gap: 1rem; max-width: 50rem; }
 .capsule-reflection { background: var(--surface); padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere; }
 .capsule-reflection h2 { font-size: 1.5rem; }
+.capsule-reflection article + article { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.5rem; }
+.capsule-reflection .capsule-body, .letter-paper .capsule-body { max-width: 70ch; }
 .capsule-pending { color: var(--muted); }
 .capsule-envelope { max-width: 44rem; background: #e9dccb; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .capsule-envelope summary { cursor: pointer; padding: 1.1rem 1.4rem; font-weight: 650; color: var(--accent-dark); }
@@ -31,7 +33,6 @@ rewind-memory-explorer { display: block; min-width: 0; }
 @media (max-width: 900px) {
     .capsule-keepsake { grid-template-columns: 1fr; }
     .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .capsule-reflections { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
     .memory-grid { grid-template-columns: 1fr; }
