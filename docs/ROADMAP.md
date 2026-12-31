@@ -11,13 +11,12 @@
 | v0.6.1 | Cafecito Reimagined: five-page redesign, six recap graphics, story reading pages and readability |
 | v0.7.0 | Meet the 2026 Barista: Gemini, source-linked chat, operating hours and budget controls |
 | v0.7.1 | Responsible AI and coffee shop experience; About redesign and security tests |
-| v0.7.2 | Deployment credential durability and verified Worker readiness |
-| v0.7.3 | Remaining follow-up hardening: safe question aliases, provider diagnostics and accessibility refinements |
-| v0.8.0 | Optional Snowflake |
-| v0.9.0 | Optional Solana verification |
+| v0.7.2 | Follow-up hardening based on live testing: safe question aliases, provider diagnostics and accessibility refinements |
+| v0.7.3 | Barista storefront redesign and launch polish |
+| v0.8.0 | Optional Snowflake — deferred; not a launch requirement |
 | v1.0.0 | Final DEV submission |
 
-Challenge deadline: January 17, 2027 at 11:59 PM Pacific. Prioritize core archive; integrations must not block submission.
+Challenge deadline: January 17, 2027 at 11:59 PM Pacific. Prioritize core archive; integrations must not block submission. Target public launch December 31, 2026–January 1, 2027 (Eastern time), subject to Bert’s review. Solana integration is out of scope; do not implement it. Snowflake may be revisited separately without delaying the launch.
 
 ## v0.5.1 — Personal Storytelling & AI-Assisted Editorial Review
 
@@ -48,13 +47,20 @@ See [architecture, security and manual deployment](BARISTA.md). The phase is com
 - Show storefront signs and authoritative visitor cooldown/allowance; hide ordering whenever service is unavailable.
 - After Bert reviews and merges: manually deploy the Worker with live enabled, verify the policy version and check a valid project question plus privacy, unrelated, mixed-topic, injection and follow-up refusals. Do not exhaust the shared quota or test real private information.
 
-## v0.7.2 — Credential durability
-
-- Provide the encrypted Gemini binding atomically from a repository Actions secret and validate Worker health after every deployment.
-- Keep normal deployment manual and never call Gemini during readiness checks.
-
-## v0.7.3 — Remaining follow-up recommendations
+## v0.7.2 — Follow-up recommendations (not part of v0.7.1)
 
 - Expand reviewed aliases only where real testing demonstrates safe archive questions are rejected. Do not reopen arbitrary free-form model output.
 - Add privacy-safe provider failure categories, operational readiness checks and a repeatable synthetic post-deployment smoke checklist; no prompt or conversation logging.
 - Refine mobile sign layout and keyboard focus based on actual visitor feedback, and maintain an explicit reviewed catalog as year-end data changes.
+
+## v0.7.3 — Barista Storefront & Launch Polish
+
+**Target:** prepare and review December 31, 2026; publish by January 1, 2027 if approved and checks pass.
+
+- Inspect the deployed page on desktop and mobile; refine it as a cohesive Cafecito storefront with readable typography, hierarchy, spacing, contrast and responsive navigation.
+- Integrate a clear open/closed/break/unavailable sign. Display the ordering form only when ordering is permitted; make suggested questions, answers and archive source links readable and keyboard-accessible.
+- Preserve existing Gemini security, private-information and off-topic refusals, reviewed archive-only facts, rate and spending limits, operating hours, and secure Cloudflare deployment. Do not broaden the agent’s remit.
+- Verify status states, responsive layout, keyboard accessibility, regressions and safe approved/refused questions using synthetic inputs; provide screenshots and a reviewable PR.
+- Prepare the launch checklist: confirm data refresh after year-end, site build, deployment, links and DEV submission materials. Obtain Bert’s approval before merging and supply release title and notes after merge.
+
+**Not in scope:** Solana, mandatory Snowflake, new paid services or additional features that delay publication.
