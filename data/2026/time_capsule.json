@@ -1,8 +1,60 @@
 {
   "year": 2026,
   "memories": [],
-  "reflections": [],
-  "favorites": [],
-  "outlook": [],
-  "letter": null
+  "reflections": [
+    {
+      "title": "My 2026 in Review: An Emotional Roller Coaster",
+      "body": "If I had to describe 2026 in three words, they would be emotional roller coaster. It was a year of trying to understand where I wanted to go professionally while recognizing what really mattered to me personally.\n\nOne of the things I am most proud of is enjoying time with my family and beginning to recognize the need for boundaries between work and personal life. I have not figured out that balance yet. Making time for work, my family and myself was one of the hardest parts of the year. But recognizing the problem is a start.\n\nProfessionally, I felt like I was standing still. The rapid changes in software engineering, especially with AI, made me question where I wanted to take my career. During the final two weeks of the year, something began to change for me. I started embracing AI as a tool not only for engineering, but also for everyday life. I see a lot of benefits, even though it can still be intimidating. I want to use it responsibly, especially when it comes to the access and permissions I give these tools.\n\nAs a partner, I am learning to listen more and lean on the person beside me. As a dad, I am trying to be the best father I can be. As a technologist, I sometimes felt lost this year, but I am going into 2027 with the hope of finding a direction that feels right for me.\n\nI don't have everything figured out. What matters is that I keep learning, keep trying and make time for the people and things that matter.",
+      "approved": true
+    },
+    {
+      "title": "Growing as a Software Engineer",
+      "body": "One of my biggest technical lessons in 2026 was learning how to use AI as part of the development process. I am starting to see my role as a software engineer differently. I used to think of coding primarily as a craft, almost like being an artist. With AI, I think we are also becoming conductors.\n\nBeing a conductor doesn't mean giving up on understanding code. It means knowing what you want to build, breaking the work down, setting standards and making sure the code an agent produces is readable and maintainable. I still need to understand the code. I still need to make decisions about architecture, testing and best practices. AI can also help me learn, but I have to be willing to question what it produces.\n\nLeading a team during stressful periods has taught me another important lesson: focus on what we can accomplish in a healthy amount of time and what will actually deliver value. Trying to do everything at once isn't sustainable.\n\nMy work on Cafecito Software and the Oreo Flavors project gave me an opportunity to practice these ideas. Building something simple and fun taught me a lot about guiding AI toward readable code rather than just getting something working as fast as possible.\n\nIn 2027, I want to be more intentional about how I spend my time. I want to time-box tasks, focus on the work at hand and stop taking on more than I can reasonably finish. Technology is changing, and I need to adapt with it. But I don't want to lose the engineering fundamentals that make the work worth doing.",
+      "approved": true
+    },
+    {
+      "title": "Building Something for the Fun of It",
+      "body": "My partner and I enjoy trying limited-edition Oreo flavors. At some point, we started wondering how many different flavors we had tried and whether we could keep track of them. So I decided to build something that would do exactly that.\n\nThat's how the Oreo Flavors project started. It is a simple project, which is part of why I like it so much. It came from something we enjoy together, not from a complicated problem at work. I get to combine a personal interest with software development, and I get to share it with other people.\n\nThe project also became a place for me to experiment with AI-assisted development. One of the biggest lessons was not to let AI go crazy with coding. Instead, break the work into milestones, give it clear instructions, review what it produces and keep the code understandable. My project management background has been useful here, even on a small side project.\n\nI shared the dataset on Kaggle because I am curious to see what other people might do with it. I would love to see a community contribute more flavors, improve the dataset and discover new ways to use it.\n\nI honestly don't know exactly where this project will go. That's okay. It started because I wanted to track cookies with my family, and it is still something I enjoy. Not every project needs to solve a big problem. Sometimes it is enough to build something that makes your own life a little more fun.",
+      "approved": true
+    },
+    {
+      "title": "Giving Back to My Community",
+      "body": "I started working on the Bayonne Community Portal for a simple reason: I wanted one place to find events happening in my town.\n\nInformation about local events is spread across different sources, and I wanted an easier way to discover things I could attend. Building the portal and an event scraper was my way of trying to solve that problem. If it helps me find things to do, I hope it can help other people in the community too.\n\nThe project has also taught me that trying to make everything perfect can get in the way of finishing something useful. I am not completely happy with the current state of the code. I want to refactor it using what I have learned about AI-assisted development, readable modules and working in smaller milestones.\n\nIn the future, I would like to see local businesses and community members find enough value in the portal that they want to support it. One idea I am exploring is allowing businesses to sponsor the project or have their events included for a small fee. That is an idea for the future, not something I have established yet.\n\nFor now, I want to focus on making the portal useful, finishing what I started and making it easier to maintain. My goal is to build something practical for my community, starting with a problem I experienced myself.",
+      "approved": true
+    },
+    {
+      "title": "Life Beyond the Keyboard",
+      "body": "Some of the happiest moments of my year were simply spending time with my family. When I think about 2026, I want to remember the trip to LEGOLAND, celebrating Nochebuena on December 24 and our pizza and movie nights together. Those are the kinds of moments I want to keep making.\n\nI also enjoyed reading for fun. One of my favorite discoveries was the Dungeon Crawler Carl series. I read the first five books in two months.\n\nI am still trying to figure out routines that work for me. One thing I have learned is that my personal time is a treasure, and it is limited. I want to worry about work during work hours and make better use of the time I have outside of them. That includes spending time with my family, but also making time for myself and for the hobbies I enjoy.\n\nIn the coming year, I want to take better care of my body and mind. I want to make time for exercise, hobbies and the things that help me recharge. I don't want my life to revolve around work or the next project I need to finish.\n\nThere is always something else to do. But when I look back, the small moments with the people I love are the ones I want to hold on to.",
+      "approved": true
+    }
+  ],
+  "favorites": [
+    {
+      "title": "A favorite family tradition",
+      "body": "Pizza and movie nights with my family.",
+      "approved": true
+    },
+    {
+      "title": "A favorite reading discovery",
+      "body": "Dungeon Crawler Carl. I read the first five books in two months.",
+      "approved": true
+    },
+    {
+      "title": "A favorite family memory",
+      "body": "Our trip to LEGOLAND and celebrating Nochebuena together.",
+      "approved": true
+    }
+  ],
+  "outlook": [
+    {
+      "title": "Looking Ahead to 2027",
+      "body": "For 2027, I want to be more intentional about my professional growth and the way I spend my time.\n\nAs a technologist, I want to earn a few AWS certifications and continue learning how to use AI responsibly and effectively in software engineering. I also want to keep developing and improving my open-source projects. One goal I have for Oreo Flavors is to reach 50 GitHub stars. I would also like to make progress on the Bayonne community projects and finish something people can actually use.\n\nFor Cafecito Software, I want to start turning my ideas into real opportunities. I would like to run a workshop or two and find a paying client for the business. These are goals I can work toward one step at a time.\n\nOn the personal side, I want to set limits on the time I devote to work and projects. I want to schedule time for the people I love, exercise, hobbies and other things that bring me joy. If I keep telling myself I will get to them when I have time, I might never get around to them. I need to make the time.\n\nThe biggest measure of success for 2027 isn't going to be a particular certification, the number of stars on a repository or how much I accomplish at work. I want to be happy, and I want to get better at letting stress roll off my shoulders.\n\nThat is what I am working toward.",
+      "approved": true
+    }
+  ],
+  "letter": {
+    "title": "A Letter to My Future Self",
+    "body": "Dear future me,\n\nWhen you look back at 2026, remember that it was a good year. Focus on the good you built and the moments you enjoyed. Don't spend all your time focusing on the things that went wrong or tearing yourself down over them.\n\nI hope you are proud of yourself for slowing down a little. Enjoying a moment is just as important as accomplishing something. I hope you have gotten better at letting go of the worries you can't control and making time for the things you can.\n\nDon't forget the people who matter to you. Keep enjoying the things you love, and keep sharing them with your friends and family. Make time for your brother and the relationships that are important to you.\n\nAs you continue building things, remember that you need to try and sometimes fail. Failure is part of learning. When you start something, set a finish line. You don't need to make every project perfect or keep adding more to it before you can call it done.\n\nI hope you are still curious. I hope you are still building things that make you happy. Most of all, I hope you have found a way to enjoy life without always worrying about what comes next.\n\nKeep trying.\n\nBert",
+    "approved": true
+  }
 }

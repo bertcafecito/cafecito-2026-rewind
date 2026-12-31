@@ -82,7 +82,7 @@ class CapsuleEditorialBuildTests(unittest.TestCase):
                 shutil.copytree(ROOT / name, site / name)
             shutil.copy2(ROOT / "hugo.toml", site / "hugo.toml")
             data_path = site / "data/2026/time_capsule.json"
-            approved = {"title": "Synthetic approved title", "body": "Synthetic approved text.", "approved": True}
+            approved = {"title": "Synthetic approved title", "body": "Synthetic approved text.\n\nSecond paragraph.", "approved": True}
             unapproved = {"title": "Synthetic draft title", "body": "Synthetic draft marker.", "approved": False}
             data = {"year": 2026,
                     "memories": [{**approved, "date": "2026-05-02", "category": "personal"},
@@ -103,6 +103,10 @@ class CapsuleEditorialBuildTests(unittest.TestCase):
             self.assertEqual(sum(item["source"] == "Bert-approved personal memory"
                                  for item in exported["memories"]), 1)
             self.assertTrue(all(len(section["entries"]) == 1 for section in exported["sections"]))
+            # Separate paragraph elements survive HTML minification in both screen and print views.
+            self.assertIn("<p class=capsule-body>Synthetic approved text.</p>"
+                          "<p class=capsule-body>Second paragraph.</p>", html)
+            self.assertIn(approved["body"], markdown)
+            self.assertEqual(exported["letter"]["body"], approved["body"])
             for text in (html, json.dumps(exported), markdown):
-                self.assertIn(approved["body"], text)
                 self.assertNotIn(unapproved["body"], text)
