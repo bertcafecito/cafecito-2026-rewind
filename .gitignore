@@ -1,4 +1,6 @@
 /public/
+/node_modules/
+/reports/
 /resources/_gen/
 /.hugo_build.lock
 /.venv/

@@ -6,7 +6,7 @@
 <body{{ if eq .Params.archive_view "time-capsule" }} class="time-capsule-page"{{ end }}>
   <a class="skip-link" href="#main">Skip to content</a>
   {{ partial "header.html" . }}
-  <main id="main" class="container">{{ block "main" . }}{{ end }}</main>
+  <main id="main" class="container" tabindex="-1">{{ block "main" . }}{{ end }}</main>
   {{ partial "footer.html" . }}
 </body>
 </html>

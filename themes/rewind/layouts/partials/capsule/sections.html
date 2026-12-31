@@ -1,8 +1,18 @@
 {{ range . }}
+{{ $section := . }}
 <section class="capsule-reflection" aria-labelledby="capsule-{{ .id }}">
-  <h2 id="capsule-{{ .id }}">{{ .title }}</h2>
-  {{ range .entries }}
-    <article><h3>{{ .title }}</h3>{{ partial "capsule/body.html" .body }}</article>
+  <h3 id="capsule-{{ .id }}">{{ .title }}</h3>
+  {{ if and (eq .id "reflections") (gt (len .entries) 1) }}
+    <nav aria-label="Personal stories">
+      <ul class="capsule-story-index">
+        {{ range $index, $entry := .entries }}
+          <li><a href="#story-{{ $section.id }}-{{ $index }}">{{ $entry.title }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+  {{ end }}
+  {{ range $index, $entry := .entries }}
+    <article><h4 id="story-{{ $section.id }}-{{ $index }}">{{ $entry.title }}</h4>{{ partial "capsule/body.html" $entry.body }}</article>
   {{ else }}
     <p class="capsule-pending">Not yet published.</p>
   {{ end }}

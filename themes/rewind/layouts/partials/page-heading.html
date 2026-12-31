@@ -1,5 +1,5 @@
 <header class="page-heading">
-  <a class="breadcrumb" href="{{ "2026/" | relURL }}">2026 archive</a>
+  {{ if ne .RelPermalink ("2026/" | relURL) }}<a class="breadcrumb" href="{{ "2026/" | relURL }}">2026 archive</a>{{ end }}
   <h1>{{ .Title }}</h1>
   <div class="page-intro">{{ .Content }}</div>
 </header>

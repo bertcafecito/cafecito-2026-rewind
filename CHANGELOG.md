@@ -1,4 +1,11 @@
 # Changelog
+## 0.6.0
+- Improve keyboard navigation, project context, story jump links, technical-to-personal navigation, headings and responsive reading.
+- Add structured data, complete social metadata, sitemap discovery, noindex 404 fallback and a privacy-preserving referrer policy.
+- Enforce local asset integrity, size budgets, internal anchors, and metadata checks. Automate browser interactions, axe accessibility audits and Lighthouse reports in CI.
+- Keep workflow credentials read-only and unpersisted, pin development audit tools, and publish CI audit results as artifacts.
+- Add a complete-year validation option and year-end refresh checklist without changing the partial-year source data.
+
 ## 0.5.1
 - Publish seven Bert-approved personal stories: five reflections, a future-self letter, and a 2027 outlook.
 - Add three favorite things and preserve the approved writing in the existing printable archive and Markdown/JSON keepsakes.

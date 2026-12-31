@@ -26,7 +26,7 @@ The public API works without authentication subject to rate limits. For larger c
 
 Alternatively, run **Collect Archive Data** manually under Actions on main. It produces a validated JSON artifact with no write access. Download that artifact, review changes and copy the JSON files to a separate branch, then open a pull request. This avoids bypassing protections and avoids the GitHub Actions token restriction on triggering subsequent PR checks. The site never calls GitHub at runtime.
 
-After the year closes, refresh the snapshot once more to capture the remainder of 2026. Keep a meaningful milestone's source URL and verified date when editing the manually curated dataset.
+After the UTC year closes (January 1, 2027 at 00:00 UTC), refresh the snapshot once more to capture the remainder of 2026. For the final submission, run `python scripts/validate_data.py --require-complete-year` after copying the reviewed candidate files into the repository. A partial snapshot is still valid for development, but this explicit check rejects it for the final archive. Keep a meaningful milestone's source URL and verified date when editing the manually curated dataset.
 
 ## Time capsule
 
