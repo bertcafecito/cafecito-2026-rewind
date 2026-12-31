@@ -4,10 +4,11 @@
       <span class="brand-mark" aria-hidden="true">☕</span> cafecito<span class="brand-secondary"> / rewind</span>
     </a>
     <div class="nav-links">
+      <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} class="nav-home-active"{{ end }}>Home</a>
       {{ $current := . }}
-      {{ range slice (dict "path" "/2026" "label" "Archive") (dict "path" "/2026/numbers" "label" "Numbers") (dict "path" "/2026/projects" "label" "Projects") (dict "path" "/2026/timeline" "label" "Timeline") (dict "path" "/2026/time-capsule" "label" "Time capsule") (dict "path" "/2026/lessons" "label" "Lessons") (dict "path" "/2026/about" "label" "About") }}
+      {{ range slice (dict "path" "/2026/numbers" "label" "Numbers") (dict "path" "/2026/projects" "label" "Projects") (dict "path" "/2026/lessons" "label" "Lessons") (dict "path" "/2026/about" "label" "About") }}
         {{ $destination := site.GetPage .path }}
-        <a href="{{ $destination.RelPermalink }}"{{ if eq $current.RelPermalink $destination.RelPermalink }} aria-current="page"{{ else if and (eq .path "/2026/projects") $current.Params.repo }} aria-current="location"{{ end }}>{{ .label }}</a>
+        <a href="{{ $destination.RelPermalink }}"{{ if eq $current.RelPermalink $destination.RelPermalink }} aria-current="page"{{ else if or (and (eq .path "/2026/projects") $current.Params.repo) (and (eq .path "/2026/lessons") $current.Params.story_section) }} aria-current="location"{{ end }}>{{ .label }}</a>
       {{ end }}
     </div>
   </nav>

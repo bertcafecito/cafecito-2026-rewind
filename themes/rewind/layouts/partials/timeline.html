@@ -2,7 +2,7 @@
 <ol class="milestones">
   {{ $interactive := .interactive }}
   {{ range first .limit $archive.milestones.milestones }}
-  <li data-milestone data-date="{{ .date }}" data-category="{{ .category }}">
+  <li data-recap-row data-label="{{ .date }}" data-value="{{ .title }}" data-milestone data-date="{{ .date }}" data-category="{{ .category }}">
     <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
     <div class="milestone-content">
       <h3><a href="{{ .url }}">{{ .title }}</a></h3>

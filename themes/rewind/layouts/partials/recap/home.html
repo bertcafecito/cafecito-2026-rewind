@@ -1,0 +1,27 @@
+{{ $data := partial "recap/data.html" . }}
+<section class="section recap-hero" data-recap-title="My year in one number" aria-labelledby="one-number">
+  <div>
+    <h2 id="one-number">My year in one number</h2>
+    <p class="recap-mega" data-recap-row data-label="Unique public commits" data-value="{{ $data.github.totals.commits }}">{{ lang.FormatNumber 0 $data.github.totals.commits }}</p>
+    <p class="recap-subtitle">Unique public GitHub commits in the archive</p>
+    <p data-recap-scope>{{ if not $data.metadata.complete_year }}Partial-year snapshot · {{ end }}Exclusive cutoff: {{ $data.metadata.window_end_exclusive }}</p>
+    {{ partial "recap/export.html" "year-in-one-number" }}
+  </div>
+  <div class="recap-orbit" aria-hidden="true"><span>2026</span></div>
+</section>
+<section class="section" data-recap-title="My developer awards" aria-labelledby="awards-heading">
+  <div class="section-heading"><h2 id="awards-heading">My developer awards</h2><a class="text-link" href="{{ "2026/numbers/" | relURL }}">Explore the numbers →</a></div>
+  <div class="award-grid">
+    {{ with index $data.repos 0 }}{{ if gt .commits 0 }}
+      <article class="award-card" data-recap-row data-label="Project MVP" data-value="{{ .name }} · {{ .commits }} repository commits"><span class="award-symbol" aria-hidden="true">🏆</span><p class="category">Project MVP</p><h3>{{ index (split .name "/") 1 }}</h3><p>{{ .commits }} repository commits</p></article>
+    {{ end }}{{ end }}
+    {{ with index $data.months 0 }}{{ if gt .commits 0 }}
+      <article class="award-card" data-recap-row data-label="Peak month" data-value="{{ time.Format "January" (printf "%s-01" .month) }} · {{ .commits }} commits"><span class="award-symbol" aria-hidden="true">🔥</span><p class="category">Peak month</p><h3>{{ time.Format "January" (printf "%s-01" .month) }}</h3><p>{{ .commits }} unique commits</p></article>
+    {{ end }}{{ end }}
+    {{ with index $data.languages 0 }}{{ if gt .bytes 0 }}
+      <article class="award-card" data-recap-row data-label="Top language" data-value="{{ .name }} · {{ printf "%.1f" .percent }}% of language bytes"><span class="award-symbol" aria-hidden="true">✦</span><p class="category">Top language</p><h3>{{ .name }}</h3><p>{{ printf "%.1f" .percent }}% of repository language bytes</p></article>
+    {{ end }}{{ end }}
+  </div>
+  <p class="snapshot-note" data-recap-scope>Personal highlights, not external awards. {{ if not $data.metadata.complete_year }}Partial-year snapshot. {{ end }}Cutoff: {{ $data.metadata.window_end_exclusive }}.</p>
+  {{ partial "recap/export.html" "developer-awards" }}
+</section>

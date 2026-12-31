@@ -1,0 +1,12 @@
+<section class="section recap-paper" data-recap-title="My coding DNA" aria-labelledby="dna-heading">
+  <h2 id="dna-heading">My coding DNA</h2>
+  {{ with index .languages 0 }}<p class="recap-lead">{{ .name }} leads the snapshot <strong>{{ printf "%.1f" .percent }}%</strong></p>{{ end }}
+  <div class="dna-ribbon" aria-hidden="true">
+    {{ range $index, $language := .languages }}<span class="dna-color-{{ mod $index 10 }}" style="flex-grow:{{ .bytes | safeCSS }}"></span>{{ end }}
+  </div>
+  <ul class="dna-legend">
+    {{ range $index, $language := .languages }}<li data-recap-row data-label="{{ .name }}" data-value="{{ printf "%.1f" .percent }}% · {{ .bytes }} bytes"><i aria-hidden="true" class="dna-color-{{ mod $index 10 }}"></i><span>{{ .name }}</span><strong>{{ printf "%.1f" .percent }}%</strong></li>{{ end }}
+  </ul>
+  <p class="recap-note" data-recap-scope>Composition of {{ lang.FormatNumber 0 .bytes }} repository language bytes, not code written in 2026. Snapshot: {{ .metadata.collected_at }}.</p>
+  {{ partial "recap/export.html" "coding-dna" }}
+</section>

@@ -1,20 +1,17 @@
 {{ define "main" }}
-{{ if .Params.repo }}
+{{ if eq .Params.archive_view "redirect" }}
+  {{ partial "journal/redirect.html" . }}
+{{ else if .Params.story_section }}
+  {{ partial "journal/story.html" . }}
+{{ else if eq .Params.archive_view "lessons" }}
+  {{ partial "journal/page.html" . }}
+{{ else if .Params.repo }}
   <header class="page-heading"><a class="breadcrumb" href="{{ "2026/projects/" | relURL }}">Projects</a><h1>{{ .Title }}</h1><p class="page-intro">{{ .Description }}</p></header>
   {{ partial "project-detail.html" . }}
 {{ else if eq .Params.archive_view "numbers" }}
   {{ partial "page-heading.html" . }}
   {{ partial "numbers.html" . }}
-{{ else if eq .Params.archive_view "time-capsule" }}
-  {{ partial "page-heading.html" . }}
-  {{ partial "capsule/page.html" . }}
-{{ else if eq .Params.archive_view "timeline" }}
-  {{ partial "page-heading.html" . }}
-  <section class="section" aria-labelledby="timeline-heading">
-    <h2 id="timeline-heading">Selected milestones</h2>
-    <rewind-timeline-filter>{{ partial "timeline.html" (dict "limit" (len (index site.Data "2026").milestones.milestones) "interactive" true) }}</rewind-timeline-filter>
-  </section>
 {{ else }}
-  <article class="article"><header class="page-heading"><a class="breadcrumb" href="{{ "2026/" | relURL }}">2026 archive</a><h1>{{ .Title }}</h1></header><div class="prose">{{ .Content }}</div></article>
+  <article class="article"><header class="page-heading"><a class="breadcrumb" href="{{ site.Home.RelPermalink }}">Home</a><h1>{{ .Title }}</h1></header><div class="prose">{{ .Content }}</div></article>
 {{ end }}
 {{ end }}

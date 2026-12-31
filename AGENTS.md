@@ -27,6 +27,10 @@ This repository is a solo entry for the DEV New Year Challenge. The owner direct
 - Preserve semantic, server-rendered content and accessibility when JavaScript is disabled or fails. Use native inputs and keyboard-operable controls.
 - Use descriptive, focused tests. Run `npm test` with Node.js 22 or newer in addition to the Python and Hugo checks.
 
+## Visual accessibility
+- Make chart labels and interactive text readable at small viewport widths; use exact values and visible labels, not color alone. Aim for WCAG AA contrast and keyboard operation.
+- Provide expandable source tables instead of duplicating every chart; test mobile reflow and preserve no-JavaScript access.
+
 ## Public communication
 - Refer to the project owner as Bert in public GitHub comments, pull requests, issues, and other project communications.
 

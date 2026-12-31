@@ -1,0 +1,14 @@
+{{ $entry := partial "journal/story-entry.html" . }}
+<article class="story-reading">
+  <header class="page-heading"><a class="breadcrumb" href="{{ "2026/lessons/" | relURL }}">← All lessons</a>
+    <h1>{{ .Title }}</h1>
+    {{ with $entry }}<p class="snapshot-note">Bert Cafecito · {{ math.Ceil (div (float (len (split .body " "))) 220.0) | int }} min read</p>{{ end }}
+  </header>
+  {{ with $entry }}<div class="prose story-prose">{{ partial "capsule/body.html" .body }}</div>{{ else }}<p>This story has not been approved for publication.</p>{{ end }}
+  <nav class="story-next" aria-label="More personal stories">
+    {{ $current := . }}
+    {{ range (where site.RegularPages "Params.story_section" "ne" nil).ByWeight }}
+      {{ if ne .RelPermalink $current.RelPermalink }}{{ with partial "journal/story-entry.html" . }}{{ else }}{{ continue }}{{ end }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    {{ end }}
+  </nav>
+</article>

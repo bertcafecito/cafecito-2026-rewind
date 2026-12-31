@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 from browser_fixture import ROOT, fixture_url, launch_fixture
 
 REPORTS = ROOT / "reports"
-PAGES = {"home": "", "numbers": "2026/numbers/", "time-capsule": "2026/time-capsule/"}
+PAGES = {"home": "", "numbers": "2026/numbers/", "lessons": "2026/lessons/", "projects": "2026/projects/"}
 TARGETS = {"performance": 95, "accessibility": 100, "best-practices": 100, "seo": 100}
 
 

@@ -1,6 +1,10 @@
 ---
 title: "The 2026 archive"
-description: "Explore the projects, public activity, milestones and technical lessons behind 2026."
-archive_view: overview
+description: "This archive page has moved."
+archive_view: redirect
+redirect_target: ""
+redirect_anchor: ""
+sitemap:
+  disable: true
+outputs: [HTML]
 ---
-Explore the work behind the year, from open-source experiments to community-focused software.

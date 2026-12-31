@@ -1,4 +1,10 @@
 # Changelog
+## 0.6.1
+- Redesign the archive around Home, Numbers, Projects, Lessons and About. Redirect legacy archive, timeline and time capsule routes.
+- Add six recap cards with local PNG downloads, a metric-switchable project universe, coding seasons and coding DNA. Remove duplicate chart presentations while preserving expandable source tables.
+- Combine project exploration and milestone filters; organize approved personal stories into a journal and standalone reading pages with the existing keepsake exports.
+- Improve contrast, responsive layout and readable labels; extend browser and static checks.
+
 ## 0.6.0
 - Improve keyboard navigation, project context, story jump links, technical-to-personal navigation, headings and responsive reading.
 - Add structured data, complete social metadata, sitemap discovery, noindex 404 fallback and a privacy-preserving referrer policy.

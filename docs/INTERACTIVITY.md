@@ -1,13 +1,14 @@
 # Interactive archive
 
-The browser uses native custom elements and ES modules, bundled and fingerprinted by Hugo. No client-side framework, chart package, external request, or runtime backend is required. The bundle loads only on the Numbers, Projects, Timeline and Time Capsule pages.
+The browser uses native custom elements and ES modules, bundled and fingerprinted by Hugo. No client-side framework, chart package, external request, or runtime backend is required. The bundle loads only on the Home, Numbers, Projects and Lessons pages.
 
-- Charts read numeric values from the rendered HTML tables, using machine-readable data attributes. No second snapshot is maintained.
+- Monthly charts read numeric values from the rendered HTML table. The recap graphics use the same validated snapshot. Source tables are expandable rather than displayed beside duplicate charts.
 - The project explorer filters existing cards by text, category and technology.
-- The time capsule filters existing memory cards by month and category. Its native letter and build-generated downloads work without JavaScript.
-- The timeline filters existing milestone entries by month and category and can expand/collapse visible details.
+- The Lessons journal retains its native letter and build-generated keepsake downloads without JavaScript.
+- The milestone journey in Projects filters existing milestone entries by month and category and can expand/collapse visible details.
 - JavaScript controls are created only when a component initializes. With scripts disabled or unavailable, the tables, all project cards and open milestone details remain.
 - Charts show exact values visually; the underlying semantic tables expose the same values to assistive technology. Native labeled inputs and buttons support the keyboard, and status updates announce filter results.
+- Six recap PNGs are generated locally in the browser. The universe export reflects the selected metric, and the journey export includes every milestone regardless of filters.
 - Repository counts may overlap and language bytes are a snapshot, not code authored during 2026. No new annual data is fabricated.
 
 ## Test

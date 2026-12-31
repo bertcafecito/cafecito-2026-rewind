@@ -11,13 +11,18 @@ PREFIX = "/cafecito-2026-rewind/"
 DATA = Path(__file__).resolve().parents[1] / "data/2026"
 REQUIRED_PAGES = (
     "index.html",
-    "2026/index.html",
     "2026/numbers/index.html",
     "2026/projects/index.html",
-    "2026/timeline/index.html",
-    "2026/time-capsule/index.html",
     "2026/lessons/index.html",
     "2026/about/index.html",
+    "2026/lessons/stories/2027-outlook/index.html",
+    "2026/lessons/stories/building-for-fun/index.html",
+    "2026/lessons/stories/community/index.html",
+    "2026/lessons/stories/future-self-letter/index.html",
+    "2026/lessons/stories/life-beyond-keyboard/index.html",
+    "2026/lessons/stories/software-engineering/index.html",
+    "2026/lessons/stories/year-in-review/index.html",
+
     "2026/projects/oreo-flavors/index.html",
     "2026/projects/bayonne-community-portal/index.html",
     "2026/projects/cafecito-software/index.html",
@@ -68,22 +73,28 @@ class SiteTests(unittest.TestCase):
 
     def test_archive_contains_snapshot_summary(self):
         """Verify the rendered archive contains activity, milestones, and coverage information."""
-        html = (ROOT / "2026/index.html").read_text()
-        self.assertIn("Public GitHub activity", html)
-        self.assertIn("Selected milestones", html)
-        self.assertIn("exclusive UTC cutoff", html)
+        html = (ROOT / "index.html").read_text()
+        self.assertIn("My year in one number", html)
+        self.assertIn("My developer awards", html)
+        self.assertIn("Exclusive cutoff", html)
+        for slug, target in (("2026/", PREFIX), ("2026/timeline/", PREFIX + "2026/projects/#milestone-journey"), ("2026/time-capsule/", PREFIX + "2026/lessons/")):
+            redirect = (ROOT / slug / "index.html").read_text()
+            self.assertIn("noindex", redirect)
+            self.assertIn("url=" + target, redirect)
 
     def test_public_snapshot_drives_rendered_statistics(self):
         """Verify the home and numbers pages reflect the committed data, not hard-coded totals."""
         snapshot = json.loads((DATA / "github.json").read_text())
         milestones = json.loads((DATA / "milestones.json").read_text())["milestones"]
-        for filename in ("index.html", "2026/numbers/index.html"):
+        home = (ROOT / "index.html").read_text()
+        self.assertIn(f">{snapshot['totals']['commits']}</p>", home)
+        for filename in ("2026/numbers/index.html",):
             with self.subTest(page=filename):
                 html = (ROOT / filename).read_text()
                 for key in ("commits", "pull_requests", "repositories"):
                     self.assertIn(f"<dd>{snapshot['totals'][key]}</dd>", html)
                 self.assertIn(f"<dd>{len(milestones)}</dd>", html)
-        timeline = (ROOT / "2026/timeline/index.html").read_text()
+        timeline = (ROOT / "2026/projects/index.html").read_text()
         for milestone in milestones:
             self.assertIn(f'datetime={milestone["date"]}', timeline.replace('"', ""))
             self.assertIn(milestone["url"], timeline)
@@ -121,17 +132,17 @@ class SiteTests(unittest.TestCase):
     def test_static_fallback_and_fingerprinted_module(self):
         """Verify all enhancements have server-rendered content and a local module asset."""
         numbers = (ROOT / "2026/numbers/index.html").read_text()
-        for component in ("rewind-activity-chart", "rewind-repository-chart", "rewind-language-chart"):
+        for component in ("rewind-activity-chart", "rewind-project-universe"):
             self.assertIn(f"<{component}>", numbers)
         self.assertEqual(numbers.count("<table>"), 3)
         self.assertIn("data-metric=commits", numbers.replace('"', ""))
         projects = (ROOT / "2026/projects/index.html").read_text()
         self.assertIn("<rewind-project-explorer>", projects)
         self.assertEqual(projects.count("data-project"), 5)
-        timeline = (ROOT / "2026/timeline/index.html").read_text()
+        timeline = (ROOT / "2026/projects/index.html").read_text()
         self.assertIn("<rewind-timeline-filter>", timeline)
         self.assertEqual(timeline.count("<details open"), len(json.loads((DATA / "milestones.json").read_text())["milestones"]))
-        for filename in ("2026/numbers/index.html", "2026/projects/index.html", "2026/timeline/index.html"):
+        for filename in ("index.html", "2026/numbers/index.html", "2026/projects/index.html", "2026/lessons/index.html"):
             page = Page()
             page.feed((ROOT / filename).read_text())
             scripts = [url for url in page.urls if "/js/rewind." in url]

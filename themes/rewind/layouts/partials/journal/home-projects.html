@@ -1,0 +1,8 @@
+<section class="section" aria-labelledby="projects">
+  <div class="section-heading"><h2 id="projects">What I built</h2><a class="text-link" href="{{ "2026/projects/" | relURL }}">All projects →</a></div>
+  {{ $projects := site.GetPage "/2026/projects" }}
+  {{ partial "project-grid.html" (dict "pages" (first 3 $projects.Pages.ByWeight) "heading" "h3") }}
+</section>
+<section class="section journal-feature">
+  <div><p class="category">Beyond the code</p><h2>An emotional roller coaster.</h2><p>My personal reflections on 2026, the people and experiences that matter, and the year ahead.</p><a class="button" href="{{ "2026/lessons/" | relURL }}">Read my lessons →</a></div>
+</section>

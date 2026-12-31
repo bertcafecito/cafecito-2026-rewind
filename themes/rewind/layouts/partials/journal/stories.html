@@ -1,0 +1,16 @@
+{{ $capsule := . }}
+{{ range $section := .sections }}
+<section class="section" aria-labelledby="capsule-{{ .id }}">
+  <h2 id="capsule-{{ .id }}">{{ if eq .id "reflections" }}What I learned{{ else }}{{ .title }}{{ end }}</h2>
+  <div class="journal-grid">
+    {{ range $index, $entry := .entries }}
+      {{ $page := index (where (where site.RegularPages "Params.story_section" $section.id) "Title" .title) 0 }}
+      <article class="journal-card{{ if and (eq $section.id "reflections") (eq $index 0) }} journal-lead{{ end }}" id="story-{{ $section.id }}-{{ $index }}">
+        <h3>{{ if $page }}<a href="{{ $page.RelPermalink }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+        {{ if $page }}<p>{{ index (split .body "\n\n") 0 }}</p><a class="text-link" href="{{ $page.RelPermalink }}" aria-label="Read the story: {{ .title }}">Read the story →</a>
+        {{ else }}{{ partial "capsule/body.html" .body }}{{ end }}
+      </article>
+    {{ else }}<p>No published entries yet.</p>{{ end }}
+  </div>
+</section>
+{{ end }}

@@ -8,6 +8,7 @@
 | v0.5.0 | Reflections and time capsule |
 | v0.5.1 | Personal storytelling: Bert outlines, writes, and edits stories with AI assistance |
 | v0.6.0 | Production readiness: accessibility, SEO, browser/audit CI, navigation, asset budgets and year-end refresh procedure |
+| v0.6.1 | Cafecito Reimagined: five-page redesign, six recap graphics, story reading pages and readability |
 | v0.7.0 | Optional Google Gemini |
 | v0.8.0 | Optional Snowflake |
 | v0.9.0 | Optional Solana verification |
