@@ -27,3 +27,7 @@ The public API works without authentication subject to rate limits. For larger c
 Alternatively, run **Collect Archive Data** manually under Actions on main. It produces a validated JSON artifact with no write access. Download that artifact, review changes and copy the JSON files to a separate branch, then open a pull request. This avoids bypassing protections and avoids the GitHub Actions token restriction on triggering subsequent PR checks. The site never calls GitHub at runtime.
 
 After the year closes, refresh the snapshot once more to capture the remainder of 2026. Keep a meaningful milestone's source URL and verified date when editing the manually curated dataset.
+
+## Time capsule
+
+The separate `data/2026/time_capsule.json` editorial dataset is validated by `schemas/time_capsule.schema.json`. It contains only Bert-approved content; the GitHub collector never writes it. The time capsule combines it with existing sourced milestones at build time, including static JSON and Markdown downloads. See [time capsule content and privacy](TIME_CAPSULE.md).

@@ -1,0 +1,27 @@
+{{/* Combine the validated sources once for rendering and both static export formats. */}}
+{{ $archive := index site.Data "2026" }}
+{{ $editorial := $archive.time_capsule }}
+{{ $memories := slice }}
+{{ range $archive.milestones.milestones }}
+  {{ $memories = $memories | append (dict "date" .date "category" .category "title" .title "body" .description "source" .url) }}
+{{ end }}
+{{ range $editorial.memories }}
+  {{ if .approved }}
+    {{ $memories = $memories | append (dict "date" .date "category" .category "title" .title "body" .body "source" "Bert-approved personal memory") }}
+  {{ end }}
+{{ end }}
+{{ $sections := slice }}
+{{ range slice (dict "label" "Lessons & reflections" "key" "reflections") (dict "label" "Favorite things" "key" "favorites") (dict "label" "Looking ahead to 2027" "key" "outlook") }}
+  {{ $entries := slice }}
+  {{ range index $editorial .key }}
+    {{ if .approved }}
+      {{ $entries = $entries | append (dict "title" .title "body" .body) }}
+    {{ end }}
+  {{ end }}
+  {{ $sections = $sections | append (dict "title" .label "entries" $entries "id" .key) }}
+{{ end }}
+{{ $letter := index (dict) "letter" }}
+{{ with $editorial.letter }}
+  {{ if .approved }}{{ $letter = dict "title" .title "body" .body }}{{ end }}
+{{ end }}
+{{ return (dict "year" $archive.time_capsule.year "memories" (sort $memories "date" "asc") "sections" $sections "letter" $letter) }}

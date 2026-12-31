@@ -7,6 +7,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 from archive_time import ROOT, timestamp
+from validate_capsule import validate_capsule
 
 NAMES = ("github", "repositories", "metadata", "milestones")
 
@@ -68,6 +69,7 @@ def main():
     args = parser.parse_args()
     try:
         validate_snapshot({name: json.loads((args.data / f"{name}.json").read_text()) for name in NAMES})
+        validate_capsule(json.loads((args.data / "time_capsule.json").read_text()))
     except (ValueError, OSError) as error:
         parser.exit(1, f"Data validation failed: {error}\n")
     print("Archive data validated")

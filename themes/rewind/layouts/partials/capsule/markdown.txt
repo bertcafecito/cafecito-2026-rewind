@@ -1,0 +1,32 @@
+# Cafecito {{ .year }} Time Capsule
+
+Public archive by Bert Cafecito.
+
+## Memories
+{{ range .memories }}
+### {{ .date }} — {{ .title }}
+
+Category: {{ .category }}
+
+{{ .body }}
+
+Source: {{ .source }}
+{{ end }}
+{{ range .sections }}
+## {{ .title }}
+{{ range .entries }}
+### {{ .title }}
+
+{{ .body }}
+{{ else }}
+Not yet published.
+{{ end }}
+{{ end }}
+## Letter to my future self
+{{ with .letter }}
+### {{ .title }}
+
+{{ .body }}
+{{ else }}
+Not yet published.
+{{ end }}

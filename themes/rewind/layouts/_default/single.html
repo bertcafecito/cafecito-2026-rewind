@@ -5,6 +5,9 @@
 {{ else if eq .Params.archive_view "numbers" }}
   {{ partial "page-heading.html" . }}
   {{ partial "numbers.html" . }}
+{{ else if eq .Params.archive_view "time-capsule" }}
+  {{ partial "page-heading.html" . }}
+  {{ partial "capsule/page.html" . }}
 {{ else if eq .Params.archive_view "timeline" }}
   {{ partial "page-heading.html" . }}
   <section class="section" aria-labelledby="timeline-heading">

@@ -1,0 +1,53 @@
+/* The capsule uses the archive palette and a static keepsake layout. */
+.capsule { padding-bottom: 2rem; }
+.capsule-keepsake { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; background: var(--dark); color: var(--surface); padding: clamp(1.2rem, 4vw, 2rem); margin-top: 1.6rem; border-radius: var(--radius); }
+.capsule-keepsake h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin-bottom: 0.4rem; }
+.capsule-keepsake p { color: #eadbc9; margin: 0; max-width: 42ch; }
+.capsule-downloads { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; max-width: 26rem; }
+.capsule-downloads .button { background: var(--surface); border-color: var(--surface); color: var(--ink); font-size: 0.9rem; }
+.capsule-downloads .button:hover { background: #eadbc9; color: var(--ink); }
+.capsule-downloads .button-outline { background: transparent; color: var(--surface); }
+.capsule-downloads .button-outline:hover { color: var(--ink); }
+.capsule-downloads .filter-button { margin: 0; }
+.capsule-keepsake :focus-visible { outline-color: var(--surface); }
+rewind-memory-explorer { display: block; min-width: 0; }
+.memory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.memory-card { padding: 1.2rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--caramel); border-radius: var(--radius); overflow-wrap: anywhere; }
+.memory-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 0.8rem; justify-content: space-between; margin-bottom: 1rem; }
+.memory-meta time, .memory-source { color: var(--muted); font-size: 0.85rem; }
+.memory-card h3 { font: 500 1.45rem/1.2 var(--heading-font); }
+.memory-card summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; font-weight: 650; }
+.memory-card details p { margin-top: 0.65rem; }
+.capsule-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.capsule-reflections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.capsule-reflection { background: var(--surface); padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); overflow-wrap: anywhere; }
+.capsule-reflection h2 { font-size: 1.5rem; }
+.capsule-pending { color: var(--muted); }
+.capsule-envelope { max-width: 44rem; background: #e9dccb; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.capsule-envelope summary { cursor: pointer; padding: 1.1rem 1.4rem; font-weight: 650; color: var(--accent-dark); }
+.envelope-mark { font-size: 1.5rem; margin-inline: 0.4rem 0.7rem; vertical-align: middle; }
+.letter-paper { background: var(--surface); padding: 1.25rem 1.4rem; margin: 0 0.7rem 0.7rem; border: 1px solid var(--line); }
+.capsule-print { display: none; }
+@media (max-width: 900px) {
+    .capsule-keepsake { grid-template-columns: 1fr; }
+    .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .capsule-reflections { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .memory-grid { grid-template-columns: 1fr; }
+    .capsule-downloads { flex-direction: column; align-items: stretch; }
+    .capsule-downloads .button, .capsule-downloads .filter-button { width: 100%; }
+}
+@media print {
+    .time-capsule-page { background: white; color: black; }
+    .time-capsule-page .site-header, .time-capsule-page .footer, .time-capsule-page .skip-link,
+    .time-capsule-page .breadcrumb, .capsule-screen { display: none !important; }
+    .time-capsule-page .container { width: 100%; max-width: none; }
+    .time-capsule-page .page-heading { padding: 0 0 1rem; }
+    .time-capsule-page .page-heading h1 { font-size: 28pt; }
+    .capsule-print { display: block; }
+    .capsule-print h2 { font-size: 18pt; margin: 1rem 0 0.5rem; break-after: avoid; }
+    .capsule-print h3 { font-size: 12pt; break-after: avoid; }
+    .print-memory { border-bottom: 1px solid #999; margin-bottom: 0.7rem; break-inside: avoid; }
+    .print-source { overflow-wrap: anywhere; font-size: 9pt; }
+}

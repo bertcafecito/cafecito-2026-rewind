@@ -1,4 +1,4 @@
-import { matchesMilestone, uniqueOptions } from "../utils/data-utils.js";
+import { categoryOptions, matchesMilestone, monthOptions } from "../utils/data-utils.js";
 import { actionButton, labeledSelect, liveStatus, makeElement, showMatches } from "../utils/dom-utils.js";
 
 /** Filter sourced milestone entries and expand or collapse visible details. */
@@ -12,21 +12,8 @@ export class RewindTimelineFilter extends HTMLElement {
         }));
         if (!this.entries.length) return;
 
-        const months = uniqueOptions(this.entries.map(entry => entry.info.date.slice(0, 7)));
-        const month = labeledSelect("Month", [
-            { label: "All months", value: "" },
-            ...months.map(value => ({
-                label: new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" })
-                    .format(new Date(`${value}-01T00:00:00Z`)),
-                value
-            }))
-        ]);
-        const category = labeledSelect("Category", [
-            { label: "All categories", value: "" },
-            ...uniqueOptions(this.entries.map(entry => entry.info.category)).map(value => ({
-                label: value.replaceAll("-", " "), value
-            }))
-        ]);
+        const month = labeledSelect("Month", monthOptions(this.entries.map(entry => entry.info.date)));
+        const category = labeledSelect("Category", categoryOptions(this.entries.map(entry => entry.info.category)));
         this.month = month.input;
         this.category = category.input;
         const reset = actionButton("Reset filters");

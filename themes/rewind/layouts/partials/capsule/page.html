@@ -1,0 +1,54 @@
+{{ $capsule := partial "capsule/data.html" . }}
+{{ $json := resources.FromString "downloads/cafecito-2026-time-capsule.json" (printf "%s\n" (jsonify (dict "indent" "  ") $capsule)) }}
+{{ $markdown := resources.FromString "downloads/cafecito-2026-time-capsule.md" (partial "capsule/markdown.txt" $capsule | string) }}
+<div class="capsule">
+  <div class="capsule-screen">
+    <div class="capsule-keepsake">
+      <div>
+        <h2>Keep a copy of 2026</h2>
+        <p>Take the published memories with you. Both downloads include every memory, not just your current filters.</p>
+      </div>
+      <div class="capsule-downloads">
+        <a class="button" href="{{ $markdown.RelPermalink }}" download>Download Markdown</a>
+        <a class="button button-outline" href="{{ $json.RelPermalink }}" download>Download JSON</a>
+        <rewind-capsule-print></rewind-capsule-print>
+      </div>
+    </div>
+    <section class="section capsule-memories" aria-labelledby="capsule-memories-heading">
+      <div class="section-heading"><h2 id="capsule-memories-heading">Moments worth keeping</h2><span class="memory-source">{{ len $capsule.memories }} preserved memories</span></div>
+      <rewind-memory-explorer>
+        <div class="memory-grid">
+          {{ range $capsule.memories }}{{ partial "capsule/memory-card.html" . }}{{ else }}<p>No published memories yet.</p>{{ end }}
+        </div>
+      </rewind-memory-explorer>
+    </section>
+    <section class="section capsule-editorial" aria-labelledby="capsule-editorial-heading">
+      <h2 id="capsule-editorial-heading">Beyond the numbers</h2>
+      {{ if not $capsule.letter }}<p class="capsule-pending">Personal writing will appear here once Bert has reviewed and approved it for publication.</p>{{ end }}
+      <div class="capsule-reflections">{{ partial "capsule/sections.html" $capsule.sections }}</div>
+    </section>
+    <section class="section capsule-letter" aria-labelledby="capsule-letter-heading">
+      <h2 id="capsule-letter-heading">Letter to my future self</h2>
+      <details class="capsule-envelope">
+        <summary><span class="envelope-mark" aria-hidden="true">✉</span><span>{{ if $capsule.letter }}Open the letter{{ else }}Letter not yet published{{ end }}</span></summary>
+        {{ with $capsule.letter }}
+          <div class="letter-paper"><h3>{{ .title }}</h3><p class="capsule-body">{{ .body }}</p></div>
+        {{ else }}
+          <p class="letter-paper">Bert's letter will be added after the editorial review.</p>
+        {{ end }}
+      </details>
+    </section>
+    <p class="snapshot-note">Only verified public highlights and Bert-approved personal writing are included. <a href="{{ "2026/about/" | relURL }}">About the archive</a>.</p>
+  </div>
+  {{/* Separate print content ensures every memory and the letter print even when filtered or collapsed. */}}
+  <div class="capsule-print">
+    <h2>Moments worth keeping</h2>
+    {{ range $capsule.memories }}
+      <article class="print-memory"><h3>{{ .date }} — {{ .title }}</h3><p>{{ .category }}</p><p class="capsule-body">{{ .body }}</p><p class="print-source">{{ .source }}</p></article>
+    {{ end }}
+    {{ range $capsule.sections }}
+      <section><h2>{{ .title }}</h2>{{ range .entries }}<h3>{{ .title }}</h3><p class="capsule-body">{{ .body }}</p>{{ else }}<p>Not yet published.</p>{{ end }}</section>
+    {{ end }}
+    <section><h2>Letter to my future self</h2>{{ with $capsule.letter }}<h3>{{ .title }}</h3><p class="capsule-body">{{ .body }}</p>{{ else }}<p>Not yet published.</p>{{ end }}</section>
+  </div>
+</div>

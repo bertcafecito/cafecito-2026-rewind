@@ -8,7 +8,7 @@ Cafecito 2026 Rewind is Bert Cafecito's personal year-in-review project, explori
 
 The archive uses a version-controlled GitHub REST API snapshot of selected public, non-fork repositories, plus manually curated and sourced milestones. The cutoff is UTC; the coverage and limitations appear in [Year in numbers](../numbers/) and the [data methodology](https://github.com/bertcafecito/cafecito-2026-rewind/blob/main/docs/DATA_SOURCES.md).
 
-No private GitHub activity, secrets, commit messages, or email addresses are included. Personal stories are subject to Bert's review before publication.
+No private GitHub activity, secrets, commit messages, or email addresses are included. Personal stories are subject to Bert's review before publication. The time capsule downloads include the same public content shown on its page; unpublished drafts are never committed.
 
 ## AI assistance
 
