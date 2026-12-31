@@ -86,6 +86,20 @@ test("bounded input, rotating visitor identifier and public-only cache keys", as
     assert.equal(cacheKey({ question: "my private question", menu: "espresso", history: [] }, "version", "model"), null);
 });
 
+test("health only reports credential readiness and live mode, never the key", async () => {
+    const req = () => new Request("https://worker.example/api/health");
+    const key = "synthetic-key-never-returned";
+    const working = await worker.fetch(req(), { BARISTA_ENABLED: "true", GEMINI_API_KEY: key });
+    const text = await working.text();
+    assert.ok(!text.includes(key));
+    assert.deepEqual(JSON.parse(text), { state: "healthy", deploymentCheck: "credential-binding-v1",
+        credentialsReady: true, liveEnabled: true });
+    const disabled = await worker.fetch(req(), { BARISTA_ENABLED: "false", GEMINI_API_KEY: key });
+    assert.equal((await disabled.json()).liveEnabled, false);
+    const missing = await worker.fetch(req(), { BARISTA_ENABLED: "true" });
+    assert.equal((await missing.json()).credentialsReady, false);
+});
+
 test("Worker fails closed without credentials; rejects disallowed origins and unknown paths", async () => {
     const req = (path, origin = "https://bertcafecito.github.io", method = "GET") => new Request("https://worker.example" + path, { method, headers: { Origin: origin } });
     const disabled = await worker.fetch(req("/api/status"), { BARISTA_ENABLED: "false" });

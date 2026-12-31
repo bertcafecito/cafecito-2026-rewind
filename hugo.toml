@@ -7,6 +7,6 @@ enableRobotsTXT = true
 
 [params]
   description = 'A personal archive of a year in code, coffee, community and curiosity.'
-  version = '0.7.1'
+  version = '0.7.2'
   baristaendpoint = ''
   repository = 'https://github.com/bertcafecito/cafecito-2026-rewind'

@@ -3,6 +3,9 @@ main = "src/worker.js"
 compatibility_date = "2026-12-30"
 workers_dev = true
 
+[secrets]
+required = ["GEMINI_API_KEY"]
+
 [vars]
 BARISTA_ENABLED = "false"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
