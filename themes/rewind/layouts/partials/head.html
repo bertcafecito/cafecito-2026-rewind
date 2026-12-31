@@ -5,14 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
+<meta name="referrer" content="no-referrer">
+{{ if eq .Kind "404" }}
+<meta name="robots" content="noindex, follow">
+{{ else }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{ end }}
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:image" content="{{ "images/coffee-workspace.webp" | absURL }}">
 <meta property="og:image:alt" content="Illustrative editorial photograph of espresso, a notebook and a laptop on a wooden desk.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="800">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ "images/coffee-workspace.webp" | absURL }}">
+<meta name="twitter:image:alt" content="Illustrative espresso, notebook and laptop workspace.">
+{{ if ne .Kind "404" }}{{ partial "structured-data.html" . }}{{ end }}
 {{ $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/main.css") (resources.Get "css/components.css") (resources.Get "css/pages.css") (resources.Get "css/interactive.css") (resources.Get "css/capsule.css") }}
 {{ $css := $styles | resources.Concat "css/rewind.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

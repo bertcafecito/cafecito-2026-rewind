@@ -7,7 +7,7 @@
 | v0.4.0 | Progressive enhancement, native Web Components, charts |
 | v0.5.0 | Reflections and time capsule |
 | v0.5.1 | Personal storytelling: Bert outlines, writes, and edits stories with AI assistance |
-| v0.6.0 | Production readiness |
+| v0.6.0 | Production readiness: accessibility, SEO, browser/audit CI, navigation, asset budgets and year-end refresh procedure |
 | v0.7.0 | Optional Google Gemini |
 | v0.8.0 | Optional Snowflake |
 | v0.9.0 | Optional Solana verification |
@@ -26,3 +26,10 @@ This is an editorial/content-only release between the time capsule and productio
 - Publish only Bert-approved stories, run existing validation and site checks, and submit a content-only PR for review before merging.
 
 **Exit criteria:** Bert has approved all final stories and their publication; the archive renders the stories correctly, preserves personal voice and privacy, and includes an accurate AI disclosure.
+
+## v0.6.0 — Production readiness
+
+- Ship a standalone static archive with keyboard and mobile browser coverage, accessible navigation, social metadata, structured data, a missing-page fallback and internal link/asset validation.
+- Run browser interaction tests and axe WCAG-tagged audits as part of CI. Record mobile Lighthouse scores for representative pages; scores are review targets rather than unstable build gates.
+- Preserve approved personal prose and avoid runtime dependencies, third-party requests and stored workflow credentials.
+- Review [production checks and limitations](PRODUCTION_READINESS.md). The current snapshot is partial; collect again after the UTC year closes. The final submission must pass the explicit complete-year data check.

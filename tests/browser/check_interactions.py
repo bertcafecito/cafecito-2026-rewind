@@ -1,35 +1,14 @@
-"""Optional real-browser interaction and progressive enhancement regression checks."""
+"""Real-browser interaction and progressive enhancement regression checks."""
 import json
 import os
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from tempfile import TemporaryDirectory
-from threading import Thread
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
-ROOT = Path(__file__).resolve().parents[2]
-PUBLIC = ROOT / "public"
-PREFIX = "/cafecito-2026-rewind/"
+from browser_fixture import ROOT, PUBLIC, PREFIX, chromium_options, launch_fixture
+
 ORIGIN = ""
-
-
-class QuietFixtureHandler(SimpleHTTPRequestHandler):
-    """Serve local static build artifacts without logging every request."""
-
-    def log_message(self, format, *args):
-        """Suppress routine fixture request logs."""
-
-
-def launch_fixture(directory):
-    """Start a loopback-only static server; expose the real Pages project subpath."""
-    (Path(directory) / PREFIX.strip("/")).symlink_to(PUBLIC, target_is_directory=True)
-    handler = partial(QuietFixtureHandler, directory=directory)
-    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    thread = Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    return server
 
 
 def navigate(page, slug):
@@ -38,6 +17,11 @@ def navigate(page, slug):
     assert response.status == 200, slug
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), slug
     expect(page.locator("h1")).to_have_count(1)
+    # The skip link must move keyboard focus rather than only scroll the viewport.
+    page.keyboard.press("Tab")
+    expect(page.locator(".skip-link")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(page.locator("main")).to_be_focused()
 
 
 def check_numbers(page, snapshot):
@@ -105,6 +89,8 @@ def check_timeline(page, milestones):
 def check_capsule(page, memories):
     """Exercise memory filters, complete downloads, letter details, and unfiltered print."""
     navigate(page, "2026/time-capsule/")
+    page.get_by_role("navigation", name="Time capsule sections").get_by_role("link", name="Reflections").click()
+    assert page.evaluate("location.hash") == "#capsule-reflections"
     explorer = page.locator("rewind-memory-explorer")
     total = explorer.locator("[data-memory]").count()
     expect(explorer.get_by_role("status")).to_contain_text(f"{total} of {total}")
@@ -173,12 +159,7 @@ def main():
         server = launch_fixture(fixture)
         global ORIGIN
         ORIGIN = f"http://127.0.0.1:{server.server_port}"
-        executable = os.getenv("CHROMIUM_EXECUTABLE")
-        launch = {"args": ["--no-sandbox", "--disable-gpu", "--disable-software-rasterizer",
-                           "--disable-webgl", "--no-zygote"]}
-        if executable:
-            launch["executable_path"] = executable
-        browser = playwright.chromium.launch(**launch)
+        browser = playwright.chromium.launch(**chromium_options())
         for width in (1440, 390, 320):
             page = browser.new_page(viewport={"width": width, "height": 900})
             errors = []

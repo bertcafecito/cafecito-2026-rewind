@@ -18,12 +18,13 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def validate_snapshot(data):
+def validate_snapshot(data, *, require_complete_year=False):
     """Validate the four archive datasets together before they are used.
 
     Check each file against its JSON Schema, then ensure that the coverage
     dates, monthly totals, repository counts, language bytes, release links,
-    and milestone dates agree across files. Raise ValueError on invalid data."""
+    and milestone dates agree across files. Optionally require the full UTC
+    year for a final release. Raise ValueError on invalid or incomplete data."""
     # Check file structure and formats before reading values for cross-file checks.
     for name in NAMES:
         schema = json.loads((ROOT / "schemas" / f"{name}.schema.json").read_text())
@@ -40,6 +41,8 @@ def validate_snapshot(data):
     year_end = datetime(year + 1, 1, 1, tzinfo=timezone.utc)
     require(start == datetime(year, 1, 1, tzinfo=timezone.utc) and start < end <= year_end, "Invalid archive window")
     require(end == min(collected, year_end) and meta["complete_year"] == (collected >= year_end), "Invalid cutoff metadata")
+    if require_complete_year:
+        require(meta["complete_year"], "Final archive requires a complete-year snapshot; refresh after the UTC cutoff")
     expected = [f"{year}-{m:02}" for m in range(1, 13)
                 if datetime(year, m, 1, tzinfo=timezone.utc) < end]
     require([row["month"] for row in monthly] == expected, "Month coverage must match cutoff")
@@ -66,9 +69,12 @@ def main():
     """Read the snapshot directory, validate all files, and exit nonzero on failure."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data/2026")
+    parser.add_argument("--require-complete-year", action="store_true",
+                        help="Reject a partial-year snapshot for the final archive")
     args = parser.parse_args()
     try:
-        validate_snapshot({name: json.loads((args.data / f"{name}.json").read_text()) for name in NAMES})
+        snapshot = {name: json.loads((args.data / f"{name}.json").read_text()) for name in NAMES}
+        validate_snapshot(snapshot, require_complete_year=args.require_complete_year)
         validate_capsule(json.loads((args.data / "time_capsule.json").read_text()))
     except (ValueError, OSError) as error:
         parser.exit(1, f"Data validation failed: {error}\n")

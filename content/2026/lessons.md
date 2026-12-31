@@ -3,7 +3,7 @@ title: "Lessons & reflections"
 description: "Technical takeaways from the documented design of the archived projects."
 archive_view: lessons
 ---
-These technical takeaways are grounded in the projects' public designs and documentation. Personal reflections and first-person stories will be written and reviewed by Bert during the dedicated editorial phase.
+These technical takeaways are grounded in the projects' public designs and documentation. Read the [personal reflections in the time capsule](../time-capsule/#capsule-reflections) for the stories behind the work.
 
 ## Keep data and presentation separate
 

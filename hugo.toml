@@ -3,8 +3,9 @@ languageCode = 'en-us'
 title = 'Cafecito 2026 Rewind'
 theme = 'rewind'
 disableKinds = ['taxonomy', 'term']
+enableRobotsTXT = true
 
 [params]
   description = 'A personal archive of a year in code, coffee, community and curiosity.'
-  version = '0.5.1'
+  version = '0.6.0'
   repository = 'https://github.com/bertcafecito/cafecito-2026-rewind'

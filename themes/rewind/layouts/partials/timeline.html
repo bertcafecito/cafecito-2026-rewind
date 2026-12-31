@@ -6,7 +6,7 @@
     <time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
     <div class="milestone-content">
       <h3><a href="{{ .url }}">{{ .title }}</a></h3>
-      {{ if $interactive }}<details open><summary>Milestone details</summary>{{ end }}
+      {{ if $interactive }}<details open><summary aria-label="Milestone details: {{ .title }}">Milestone details</summary>{{ end }}
       <p>{{ .description }}</p>
       <p class="category">{{ replace .category "-" " " | title }}</p>
       {{ if $interactive }}</details>{{ end }}

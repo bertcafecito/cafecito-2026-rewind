@@ -1,0 +1,2 @@
+# Development/CI only; never installed into the deployed static site.
+playwright==1.62.0

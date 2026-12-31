@@ -3,9 +3,17 @@
 {{ $markdown := resources.FromString "downloads/cafecito-2026-time-capsule.md" (partial "capsule/markdown.txt" $capsule | string) }}
 <div class="capsule">
   <div class="capsule-screen">
+    <nav class="capsule-nav" aria-label="Time capsule sections">
+      <a href="#capsule-memories-heading">Memories</a>
+      <a href="#capsule-reflections">Reflections</a>
+      <a href="#capsule-favorites">Favorite things</a>
+      <a href="#capsule-outlook">2027 outlook</a>
+      <a href="#capsule-letter-heading">Future-self letter</a>
+      <a href="#capsule-downloads-heading">Downloads</a>
+    </nav>
     <div class="capsule-keepsake">
       <div>
-        <h2>Keep a copy of 2026</h2>
+        <h2 id="capsule-downloads-heading">Keep a copy of 2026</h2>
         <p>Take the published memories with you. Both downloads include every memory, not just your current filters.</p>
       </div>
       <div class="capsule-downloads">
