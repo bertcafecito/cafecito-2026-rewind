@@ -3,6 +3,7 @@
   <p class="eyebrow">Cafecito Rewind</p>
   <h1>{{ .Title }}</h1>
   {{ .Content }}
+  {{ if eq .Section "2026" }}{{ partial "archive-data.html" . }}{{ end }}
   {{ with .Pages }}
   <ul class="page-list">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
   {{ end }}

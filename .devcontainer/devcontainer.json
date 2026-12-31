@@ -2,7 +2,7 @@
   "name": "Cafecito 2026 Rewind",
   "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
   "remoteUser": "vscode",
-  "postCreateCommand": "bash scripts/install-hugo.sh && python -m venv .venv",
+  "postCreateCommand": "bash scripts/install-hugo.sh && python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
   "remoteEnv": {"PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"},
   "forwardPorts": [1313],
   "customizations": {

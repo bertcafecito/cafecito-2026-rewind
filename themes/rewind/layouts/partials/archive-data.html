@@ -1,0 +1,23 @@
+{{ $archive := index site.Data "2026" }}
+{{ $github := $archive.github }}
+{{ $meta := $archive.metadata }}
+<section class="archive-data" aria-labelledby="activity">
+  <h2 id="activity">Public GitHub activity</h2>
+  <p class="snapshot-note">Snapshot through {{ time.Format "Jan 2, 2006 15:04 MST" $meta.window_end_exclusive }} (exclusive UTC cutoff). {{ if not $meta.complete_year }}The year is still in progress at this snapshot.{{ end }}</p>
+  <dl class="activity-grid">
+    <div><dt>Linked-author commits</dt><dd>{{ $github.totals.commits }}</dd></div>
+    <div><dt>Pull requests opened</dt><dd>{{ $github.totals.pull_requests }}</dd></div>
+    <div><dt>Public repositories in scope</dt><dd>{{ $github.totals.repositories }}</dd></div>
+    <div><dt>Published releases in scope</dt><dd>{{ $github.totals.releases }}</dd></div>
+  </dl>
+  <p class="snapshot-note">Selected public non-fork repositories only. Commits are counted on default branches; releases include all publishers in scope. Not a complete GitHub contribution history. <a href="https://github.com/bertcafecito/cafecito-2026-rewind/blob/main/docs/DATA_SOURCES.md">Data coverage and methodology</a>.</p>
+  <h2>Selected milestones</h2>
+  <ol class="milestones">
+    {{ range $archive.milestones.milestones }}
+    <li><time datetime="{{ .date }}">{{ time.Format "Jan 2, 2006" .date }}</time>
+      <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+      <p>{{ .description }}</p>
+    </li>
+    {{ end }}
+  </ol>
+</section>

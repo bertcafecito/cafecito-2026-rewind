@@ -34,3 +34,14 @@ h2{font-size:clamp(1.9rem,4vw,2.8rem)}
 .article{max-width:45rem;min-height:55vh;padding:4rem 0}
 .article h1{font-size:clamp(2.8rem,7vw,5rem)}
 @media(max-width:700px){.hero{grid-template-columns:1fr;gap:2rem}.year-mark{min-height:17rem}.topics{grid-template-columns:1fr}.container{width:calc(100% - 2rem)}.nav-links{gap:1rem}}
+.archive-data{margin-top:2.5rem}
+.activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0}
+.activity-grid>div{border-top:2px solid var(--accent);padding:1rem 0}
+.activity-grid dt{color:var(--muted);font-size:.9rem}
+.activity-grid dd{font-size:2.3rem;font-weight:700;line-height:1.2;margin:.25rem 0}
+.snapshot-note{font-size:.85rem;color:var(--muted)}
+.milestones{padding:0;list-style:none}
+.milestones li{padding:1rem 0;border-top:1px solid var(--line)}
+.milestones time{color:var(--muted);font-size:.8rem}
+.milestones h3{margin:.3rem 0}
+.milestones p{margin:.3rem 0}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "year": {
+      "const": 2026
+    },
+    "username": {
+      "const": "bertcafecito"
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "commits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pull_requests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "releases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "repositories": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "commits",
+        "pull_requests",
+        "releases",
+        "repositories"
+      ],
+      "additionalProperties": false
+    },
+    "monthly": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "pattern": "^2026-(0[1-9]|1[0-2])$"
+          },
+          "commits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pull_requests": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "releases": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "month",
+          "commits",
+          "pull_requests",
+          "releases"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "language_bytes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "required": [
+    "year",
+    "username",
+    "totals",
+    "monthly",
+    "language_bytes"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "year": {
+      "const": 2026
+    },
+    "source": {
+      "const": "https://api.github.com"
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_end_exclusive": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "complete_year": {
+      "type": "boolean"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "year",
+    "source",
+    "collected_at",
+    "window_start",
+    "window_end_exclusive",
+    "complete_year",
+    "scope"
+  ],
+  "additionalProperties": false
+}
