@@ -1,4 +1,9 @@
 # Changelog
+## 0.7.3
+- Redesign the Barista as a responsive storefront with a readable status sign, coffee counter, hours and static self-service menu.
+- Improve chat, keyboard focus and countdown resilience while preserving archive-only scope and server-authoritative limits.
+- Add screenshots and status, privacy and failure regression tests to the launch checks.
+
 ## 0.7.2
 - Supply GEMINI_API_KEY as an encrypted Worker secret on every manual deployment, using a repository Actions secret and temporary JSON file.
 - Require the binding and verify the active Worker health reports the requested live mode and credential presence; no Gemini generation in deployment checks.

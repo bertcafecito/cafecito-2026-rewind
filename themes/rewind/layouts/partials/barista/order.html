@@ -1,0 +1,31 @@
+<div class="barista-sign" data-state="unavailable" role="status" tabindex="-1">
+  <strong class="barista-sign-label">OFFLINE</strong>
+  <span class="barista-status">Live service is not connected yet. Explore the archive below.</span>
+</div>
+<p class="barista-countdown" aria-live="off"></p>
+<p class="barista-allowance" hidden></p>
+<div class="barista-chat" role="log" aria-label="Conversation" aria-live="polite"></div>
+<form class="barista-form" hidden>
+  <fieldset>
+    <legend>Choose your coffee</legend>
+    <div class="barista-menu">
+      <label><input type="radio" name="coffee" value="espresso" checked> <strong>Espresso</strong><span>Quick answer</span></label>
+      <label><input type="radio" name="coffee" value="cappuccino"> <strong>Cappuccino</strong><span>A deeper explanation</span></label>
+      <label><input type="radio" name="coffee" value="special"> <strong>Cafecito Special</strong><span>One per visitor daily</span></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Start a conversation</legend>
+    <div class="barista-suggestions">
+      {{ range slice "What projects did Bert build in 2026?" "What was Bert's most active coding month?" "What did Bert learn about software engineering?" "What are Bert's goals for 2027?" "What programming languages did Bert use in 2026?" "What were Bert's milestones in 2026?" "How was Cafecito 2026 Rewind built?" }}
+      <button type="button" class="barista-suggestion">{{ . }}</button>{{ end }}
+    </div>
+  </fieldset>
+  <div class="barista-composer">
+    <label for="barista-question">Your archive question</label>
+    <textarea id="barista-question" required maxlength="500" rows="3" placeholder="Ask about Bert's 2026…" aria-describedby="barista-privacy"></textarea>
+    <p id="barista-privacy">Archive questions only. Gemini selects from reviewed technical facts; raw questions and personal stories are not sent to Gemini. Please do not enter private information.</p>
+    <p class="barista-cooldown" aria-live="off"></p>
+    <div class="barista-actions"><button type="submit" class="button">Ask the barista</button><button type="button" class="barista-clear">Clear conversation</button></div>
+  </div>
+</form>

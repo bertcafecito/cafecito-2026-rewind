@@ -29,6 +29,14 @@ The Worker is disabled by default (`BARISTA_ENABLED=false`). It fails closed if 
 
 Emergency shutdown: redeploy with enable_live unchecked. If GitHub credentials are unavailable, set `BARISTA_ENABLED=false` in the Worker dashboard and deploy that change. The static website is unaffected. PR CI never accesses provider credentials.
 
+## v0.7.3 launch smoke checklist
+
+- Verify the Pages deployment succeeded and the Barista header, storefront sign, schedule, links and text are readable at desktop and mobile widths. The static archive remains available when ordering is hidden.
+- Confirm the Worker reports the expected policy (`archive-only-v1`) and credential readiness. Do not regenerate or disclose the key. The storefront release changes no Worker runtime code; if v0.7.2 is already deployed, no Worker redeployment is required.
+- During an open window, ask one supported project question and inspect its cited archive sources. Then test synthetic privacy, mixed-topic, prompt-injection and unrelated questions and verify they are declined without sending raw questions to Gemini. Do not enter genuine private information or intentionally exhaust quota.
+- For other states use the mocked browser test: old policy, offline, closed, break, cooldown, visitor limit, sold out, and recovery after opening. Confirm keyboard focus, hidden ordering, and no horizontal overflow. The test saves desktop/mobile screenshots to `reports/` for CI review; these use synthetic answers only.
+- Keep the existing catalog and exact-match aliases unchanged until verified visitor feedback justifies a narrowly scoped change. Provider errors remain generic; no new prompt, credential or conversation logging is added.
+
 ## Developer validation
 
 Run `npm run test:barista`, `npm test`, `hugo --gc --minify --panicOnWarning`, and `python -m unittest discover -s tests -v`. The build requires no provider credentials. Test real Worker deployment only when explicitly configured and authorized.
