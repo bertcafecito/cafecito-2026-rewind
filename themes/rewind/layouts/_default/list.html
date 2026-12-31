@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="article">
+  <p class="eyebrow">Cafecito Rewind</p>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ with .Pages }}
+  <ul class="page-list">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+  {{ end }}
+</section>
+{{ end }}

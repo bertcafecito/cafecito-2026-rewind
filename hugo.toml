@@ -1,0 +1,10 @@
+baseURL = 'https://bertcafecito.github.io/cafecito-2026-rewind/'
+languageCode = 'en-us'
+title = 'Cafecito 2026 Rewind'
+theme = 'rewind'
+disableKinds = ['taxonomy', 'term']
+
+[params]
+  description = 'A personal archive of a year in code, coffee, community and curiosity.'
+  version = '0.1.0'
+  repository = 'https://github.com/bertcafecito/cafecito-2026-rewind'

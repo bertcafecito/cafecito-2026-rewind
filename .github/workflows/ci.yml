@@ -1,0 +1,22 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: Install Hugo
+        run: bash scripts/install-hugo.sh "$RUNNER_TEMP/hugo-bin" && echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+      - name: Build archive
+        run: hugo --gc --minify --panicOnWarning
+      - name: Test generated pages
+        run: python -m unittest discover -s tests -v
