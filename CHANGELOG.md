@@ -1,4 +1,10 @@
 # Changelog
+## 0.7.1
+- Add storefront signs, hide ordering during closures, display server cooldown and remaining allowance.
+- Restrict AI to complete allowlisted archive questions and reviewed technical facts; Gemini selects IDs rather than returning visitor-visible prose. Raw questions, history and personal prose are never sent.
+- Redesign About and document the responsible AI exercise.
+- Add negative tests for unrelated and personal questions, prompt manipulation and unsafe model output.
+
 ## 0.7.0
 - Add the 2026 Barista, a native AI archive guide with a coffee menu, status, hours and source-linked answers.
 - Add a Cloudflare Worker, Google Gemini integration, deterministic public knowledge generation and retrieval.

@@ -1,0 +1,33 @@
+<header class="about-hero">
+  <div>
+    <h1>More than a year in review.</h1>
+    <p class="page-intro">A personal archive of code, coffee, curiosity and community — and an exercise in building a focused, responsible AI experience.</p>
+    <div class="about-links">
+      <a class="button" href="{{ "2026/barista/" | relURL }}">Meet the Barista</a>
+      <a class="button" href="{{ site.Params.repository }}">Explore the source</a>
+    </div>
+  </div>
+  <img src="{{ "images/coffee-workspace.webp" | relURL }}" width="1200" height="800" alt="Illustrative photograph of espresso, a notebook and a laptop on a wooden desk.">
+</header>
+<section class="section" aria-labelledby="about-architecture">
+  <h2 id="about-architecture">How the archive works</h2>
+  <div class="about-stack">
+    <article class="about-card"><h3>Collect</h3><p>Python validates a versioned snapshot of public GitHub activity and sourced milestones.</p><a href="{{ "2026/numbers/" | relURL }}">Explore the data</a></article>
+    <article class="about-card"><h3>Present</h3><p>Hugo and native web components turn the snapshot into an accessible, static-first experience.</p><a href="{{ "2026/projects/" | relURL }}">Explore the projects</a></article>
+    <article class="about-card"><h3>Guide</h3><p>A Cloudflare Worker uses Google Gemini to select from reviewed archive facts — not general-purpose chat.</p><a href="{{ "2026/barista/" | relURL }}">Visit the coffee shop</a></article>
+  </div>
+</section>
+<section class="section about-learning" aria-labelledby="about-learning">
+  <h2 id="about-learning">The exercise: building a responsible AI guide</h2>
+  <p class="page-intro">Building the Barista was a practical exercise in connecting a static archive to a controlled AI service, without making the archive depend on it.</p>
+  <div class="about-stack">
+    <article class="about-card"><h3>Deploy securely</h3><p>Configure Google Gemini credentials separately from the Cloudflare deployment token, use scoped access, and verify the Worker and GitHub Pages deployments.</p></article>
+    <article class="about-card"><h3>Debug with evidence</h3><p>Distinguish an origin restriction from a successful but unavailable API response; verify the active secret and live-mode setting before testing a real question.</p></article>
+    <article class="about-card"><h3>Design boundaries</h3><p>Use operating hours, atomic quotas, a restricted question menu and reviewed evidence. A good archive guide should know when not to answer.</p></article>
+  </div>
+  <p class="about-takeaway">The lesson: responsible AI is about the boundaries, evidence and user experience as much as the model itself.</p>
+</section>
+<section class="section" aria-labelledby="about-method">
+  <h2 id="about-method">Methodology, privacy and transparency</h2>
+  <div class="about-method prose">{{ .Content }}</div>
+</section>

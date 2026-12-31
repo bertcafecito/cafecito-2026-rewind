@@ -1,5 +1,10 @@
 import { makeElement } from "../utils/dom-utils.js";
 
+const signs = {
+    open: "OPEN", break: "ON BREAK", closed: "CLOSED", "sold-out": "SOLD OUT",
+    "visitor-limit": "OUT OF COFFEES", unavailable: "OFFLINE"
+};
+
 const messages = {
     open: "Open for business — coffee is brewing!",
     break: "On break — even baristas need a little coffee time.",
@@ -10,7 +15,8 @@ const messages = {
     "slow-down": "Let your coffee cool for a minute before ordering again.",
     busy: "The counter is busy. Try again in a minute.",
     unavailable: "The barista is temporarily unavailable. The archive is still open.",
-    invalid: "Please ask a question of 500 characters or fewer."
+    invalid: "Please ask a question of 500 characters or fewer.",
+    refused: "That is outside the 2026 archive menu."
 };
 
 /** Render a chat message using text nodes and verified HTTPS source links. */
@@ -47,6 +53,10 @@ export class RewindBarista extends HTMLElement {
         this.log = this.querySelector("[role=log]");
         this.question = this.querySelector("textarea");
         this.statusText = this.querySelector(".barista-status");
+        this.sign = this.querySelector(".barista-sign");
+        this.signLabel = this.querySelector(".barista-sign-label");
+        this.allowance = this.querySelector(".barista-allowance");
+        this.cooldown = this.querySelector(".barista-cooldown");
         this.countdown = this.querySelector(".barista-countdown");
         this.submit = this.form.querySelector("[type=submit]");
         this.form.addEventListener("submit", event => {
@@ -86,31 +96,52 @@ export class RewindBarista extends HTMLElement {
         this.statusText.textContent = messages[state] || messages.unavailable;
         this.open = state === "open";
         this.nextOpening = result.nextOpening;
-        this.form.hidden = false;
-        this.submit.disabled = !this.open || this.pending;
+        this.sign.dataset.state = signs[state] ? state : "unavailable";
+        this.signLabel.textContent = signs[state] || signs.unavailable;
+        if (!this.open && this.form.contains(document.activeElement)) this.sign.focus();
+        this.form.hidden = !this.open;
+        this.allowance.hidden = !this.open || !Number.isInteger(result.visitorRemaining);
+        this.allowance.textContent = this.allowance.hidden ? "" : `${result.visitorRemaining} live coffees remaining today (cached and local answers are free).`;
+        this.cooldownUntil = result.cooldownUntil;
+        this.updateOrderControls();
         this.updateCountdown();
     }
 
     /** Refresh availability without requesting Gemini. */
     async refresh() {
         if (this.pending) return;
-        try { this.displayStatus(await this.request("/api/status")); }
+        try {
+            const result = await this.request("/api/status");
+            // Pages can deploy before the Worker; do not offer chat against an older policy.
+            this.displayStatus(result.policyVersion === "archive-only-v1" ? result : { state: "unavailable" });
+        }
         catch { this.displayStatus({ state: "unavailable" }); }
+    }
+
+    /** The server provides the cooldown deadline; the UI cannot grant an order. */
+    updateOrderControls() {
+        const seconds = Math.max(0, Math.ceil((Date.parse(this.cooldownUntil) - Date.now()) / 1000)) || 0;
+        this.submit.disabled = !this.open || this.pending || seconds > 0;
+        this.submit.textContent = seconds ? `Ask the barista in ${seconds}s` : "Ask the barista";
+        this.cooldown.textContent = seconds ? "Let your coffee cool before ordering again." : "";
     }
 
     /** Countdown is visual only; the server remains the time authority. */
     updateCountdown() {
+        this.updateOrderControls();
         if (!this.nextOpening) { this.countdown.textContent = ""; return; }
         const seconds = Math.max(0, Math.ceil((Date.parse(this.nextOpening) - Date.now()) / 1000));
         const hours = Math.floor(seconds / 3600);
         const minutes = Math.floor(seconds % 3600 / 60);
-        this.countdown.textContent = `Next service in ${hours}h ${minutes}m ${seconds % 60}s (Eastern Time).`;
+        const opening = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York",
+            weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(this.nextOpening));
+        this.countdown.textContent = `Next service: ${opening} Eastern · ${hours}h ${minutes}m ${seconds % 60}s.`;
     }
 
     /** Submit one order, preserving a bounded in-memory question history. */
     async ask() {
         const question = this.question.value.trim();
-        if (!question || !this.open || this.pending) return;
+        if (!question || !this.open || this.pending || this.submit.disabled) return;
         const coffee = new FormData(this.form).get("coffee");
         this.pending = true;
         this.submit.disabled = true;
@@ -123,11 +154,13 @@ export class RewindBarista extends HTMLElement {
                 method: "POST", headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ question, menu: coffee, history: this.history.slice(-3) })
             });
-            if (result.state === "answered") {
-                addMessage(this.log, "2026 Barista · Gemini-assisted", result.answer, result.sources);
-                this.history = [...this.history, question].slice(-3);
+            if (["answered", "refused", "local"].includes(result.state)) {
+                addMessage(this.log, result.state === "answered" ? "2026 Barista · Gemini-assisted" : "2026 Barista",
+                    result.answer, result.sources);
+                if (result.state === "answered") this.history = [...this.history, question].slice(-3);
             } else {
                 addMessage(this.log, "2026 Barista", messages[result.state] || messages.unavailable);
+                if (result.state === "slow-down" && !this.question.value) this.question.value = question;
             }
         } catch {
             addMessage(this.log, "2026 Barista", messages.unavailable);
@@ -135,7 +168,7 @@ export class RewindBarista extends HTMLElement {
             this.pending = false;
             this.querySelector(".barista-clear").disabled = false;
             await this.refresh();
-            this.question.focus();
+            if (this.open && !this.question.value) this.question.focus();
         }
     }
 }

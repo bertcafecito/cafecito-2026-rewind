@@ -1,4 +1,4 @@
-"""Build a source-linked knowledge base from public, approved archive records."""
+"""Build a small, reviewable public fact catalog for the archive subject expert."""
 import hashlib
 import json
 from pathlib import Path
@@ -25,47 +25,69 @@ def markdown(path: Path) -> tuple[dict, str]:
 
 
 def build_knowledge() -> dict:
-    """Include only published archive facts and explicitly approved editorial text."""
+    """Include reviewed technical summaries and numeric facts, never personal prose."""
     documents = []
 
-    def add(identifier: str, title: str, url: str, text: str) -> None:
-        """Add one stable citation record to the knowledge base."""
-        documents.append({"id": identifier, "title": title, "url": url, "text": text})
+    def add(identifier: str, topic: str, title: str, url: str, text: str) -> None:
+        """Add a stable, display-ready public technical fact."""
+        documents.append({"id": identifier, "topic": topic, "title": title, "url": url, "text": text})
 
     github = read_json("github.json")
     metadata = read_json("metadata.json")
-    scope = f"Archive cutoff (exclusive): {metadata['window_end_exclusive']}. Complete year: {metadata['complete_year']}. {metadata['scope']}"
+    scope = f"Public GitHub snapshot through {metadata['window_end_exclusive']} (exclusive). Complete year: {metadata['complete_year']}."
     numbers = BASE + "2026/numbers/"
-    add("totals", "Public GitHub activity", numbers,
-        f"{scope}\nTotals: {json.dumps(github['totals'])}. Monthly counts: {json.dumps(github['monthly'])}")
-    add("languages", "Coding DNA", numbers,
-        f"{scope}\nRepository language bytes (not code written in 2026): {json.dumps(github['language_bytes'])}")
-    for repository in read_json("repositories.json")["repositories"]:
-        add("repository:" + repository["name"], repository["name"], repository["url"],
-            f"{scope}\nRepository counts may overlap. {json.dumps(repository, ensure_ascii=False)}")
-    for path in sorted((ROOT / "content/2026/projects").glob("*.md")):
-        if path.name == "_index.md":
-            continue
-        fields, body = markdown(path)
-        add("project:" + path.stem, fields["title"], BASE + "2026/projects/" + path.stem + "/",
-            f"{fields.get('description', '')}\nTechnologies: {fields.get('technologies', '')}\n{body}")
+    totals = github["totals"]
+    peak = max(github["monthly"], key=lambda month: month["commits"])
+    add("totals", "activity", "Public GitHub activity", numbers,
+        f"The snapshot covers {totals['repositories']} repositories, {totals['commits']} commits, "
+        f"{totals['pull_requests']} pull requests and {totals['releases']} releases. "
+        f"The most active month by commits was {peak['month']} with {peak['commits']} commits. {scope}")
+    ranked = sorted(github["language_bytes"].items(), key=lambda item: -item[1])
+    add("languages", "languages", "Coding DNA", numbers,
+        "Largest repository language totals by bytes: " + ", ".join(f"{name}: {count:,}" for name, count in ranked)
+        + ". These are snapshot language bytes, not code written in 2026. " + scope)
+
+    # Explicitly reviewed technical summaries; do not ingest arbitrary repository metadata,
+    # personal stories, free-form milestones, or future Markdown changes into model output.
+    catalog = [
+        ("project:bayonne-community-portal", "Bayonne Community Portal", "projects/bayonne-community-portal/",
+         "An independent Vue and Vite community portal for discovering public events and resources in Bayonne."),
+        ("project:bayonne-events", "Bayonne Events Scraper", "projects/bayonne-events/",
+         "A Python Scrapy data collector that normalizes public events into a shared JSON contract."),
+        ("project:cafecito-rewind", "Cafecito 2026 Rewind", "projects/cafecito-rewind/",
+         "A static Hugo year-in-review archive with a validated Python data pipeline, native JavaScript and GitHub Pages."),
+        ("project:cafecito-software", "Cafecito Software website", "projects/cafecito-software/",
+         "A static Hugo website for software projects, technical articles and developer resources."),
+        ("project:oreo-flavors", "Oreo Flavors", "projects/oreo-flavors/",
+         "A public collaborative checklist for discovering and tracking Oreo varieties, with community contributions.")
+    ]
+    for identifier, title, path, summary in catalog:
+        add(identifier, "projects", title, BASE + "2026/" + path, summary)
+
+    milestone_titles = {
+        "Bayonne Community Portal repository created",
+        "Oreo Flavors repository created",
+        "Cafecito Software website repository created",
+        "Bayonne events scraper repository created",
+        "Cafecito 2026 Rewind foundation released"
+    }
     for index, item in enumerate(read_json("milestones.json")["milestones"]):
-        add(f"milestone:{index}", item["title"], item["url"], f"{item['date']}: {item['description']}")
-    editorial = read_json("time_capsule.json")
-    stories = {}
-    for path in (ROOT / "content/2026").glob("story-*.md"):
-        fields, _ = markdown(path)
-        stories[fields["title"]] = BASE + fields["url"].lstrip("/")
+        if item["title"] in milestone_titles:
+            add(f"milestone:{index}", "milestones", item["title"], BASE + "2026/projects/",
+                f"{item['date']}: {item['title']}.")
+
     lessons = BASE + "2026/lessons/"
-    for section in ("reflections", "favorites", "outlook", "memories", "letter"):
-        entries = editorial[section]
-        if section == "letter":
-            entries = [entries] if entries else []
-        for index, item in enumerate(entries):
-            if item.get("approved") is True:
-                add(f"{section}:{index}", item["title"], stories.get(item["title"], lessons), item["body"])
-    _, body = markdown(ROOT / "content/2026/lessons.md")
-    add("technical-lessons", "Technical lessons", lessons, body)
+    add("lesson:contracts", "lessons", "Keep data and presentation separate", lessons,
+        "A defined data contract lets a presentation layer change independently of the collector.")
+    add("lesson:contributions", "lessons", "Make projects approachable", lessons,
+        "Clear documentation and small contributions make focused open-source projects easier to participate in.")
+    add("lesson:complexity", "lessons", "Choose tools for the requirements", lessons,
+        "Static site generation suits content-first sites; interactive applications may benefit from a richer frontend.")
+    add("goals:professional", "goals", "Published professional goals for 2027", lessons,
+        "The published professional outlook includes AWS certifications, responsible AI learning and continued open-source development.")
+    add("archive:architecture", "archive", "Archive architecture", BASE + "2026/about/",
+        "The archive uses Python for data collection, Hugo for static pages, native JavaScript for interactions, "
+        "and Google Gemini through a separate Cloudflare Worker. The static archive remains available without AI.")
     version = hashlib.sha256(json.dumps(documents, sort_keys=True).encode()).hexdigest()
     return {"version": version, "scope": scope, "documents": documents}
 
@@ -75,7 +97,7 @@ def main() -> None:
     knowledge = build_knowledge()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(knowledge, ensure_ascii=False, indent=2) + "\n")
-    print(f"Prepared {len(knowledge['documents'])} public citation records.")
+    print(f"Prepared {len(knowledge['documents'])} reviewed technical facts.")
 
 
 if __name__ == "__main__":
