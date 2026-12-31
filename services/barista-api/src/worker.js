@@ -70,7 +70,12 @@ export function createHandler({ clock = () => new Date(), generate = generateAns
             if (origin !== allowed && path !== "/api/health") return reply({ state: "forbidden" }, 403);
             try {
                 if (request.method === "GET") {
-                    if (path === "/api/health") return reply({ state: "healthy" });
+                    if (path === "/api/health") return reply({
+                        state: "healthy",
+                        deploymentCheck: "credential-binding-v1",
+                        credentialsReady: Boolean(env.GEMINI_API_KEY?.trim()),
+                        liveEnabled: env.BARISTA_ENABLED === "true"
+                    });
                     if (path === "/api/status") return reply({ ...await status(env, clock(), request), policyVersion: "archive-only-v1" });
                     if (path === "/api/hours") return reply(hours);
                     if (path === "/api/menu") return reply(menu);

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       enable_live:
-        description: Enable live Gemini after the Gemini key is configured in Cloudflare
+        description: Enable live Gemini (the deployment supplies the encrypted GitHub Actions secret)
         type: boolean
         default: false
 permissions:
@@ -29,12 +29,11 @@ jobs:
       - name: Build knowledge and test backend
         run: npm run test:barista
       - name: Deploy Worker (manual only)
-        working-directory: services/barista-api
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BARISTA_ENDPOINT: ${{ vars.BARISTA_ENDPOINT }}
           WRANGLER_SEND_METRICS: "false"
           ENABLE_LIVE: ${{ inputs.enable_live }}
-        run: |
-          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
-          npx --yes wrangler@4.177.0 deploy --var "BARISTA_ENABLED:$ENABLE_LIVE"
+        run: python scripts/barista/deploy_worker.py

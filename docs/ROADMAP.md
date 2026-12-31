@@ -11,7 +11,8 @@
 | v0.6.1 | Cafecito Reimagined: five-page redesign, six recap graphics, story reading pages and readability |
 | v0.7.0 | Meet the 2026 Barista: Gemini, source-linked chat, operating hours and budget controls |
 | v0.7.1 | Responsible AI and coffee shop experience; About redesign and security tests |
-| v0.7.2 | Follow-up hardening based on live testing: safe question aliases, provider diagnostics and accessibility refinements |
+| v0.7.2 | Deployment credential durability and verified Worker readiness |
+| v0.7.3 | Remaining follow-up hardening: safe question aliases, provider diagnostics and accessibility refinements |
 | v0.8.0 | Optional Snowflake |
 | v0.9.0 | Optional Solana verification |
 | v1.0.0 | Final DEV submission |
@@ -47,7 +48,12 @@ See [architecture, security and manual deployment](BARISTA.md). The phase is com
 - Show storefront signs and authoritative visitor cooldown/allowance; hide ordering whenever service is unavailable.
 - After Bert reviews and merges: manually deploy the Worker with live enabled, verify the policy version and check a valid project question plus privacy, unrelated, mixed-topic, injection and follow-up refusals. Do not exhaust the shared quota or test real private information.
 
-## v0.7.2 — Follow-up recommendations (not part of v0.7.1)
+## v0.7.2 — Credential durability
+
+- Provide the encrypted Gemini binding atomically from a repository Actions secret and validate Worker health after every deployment.
+- Keep normal deployment manual and never call Gemini during readiness checks.
+
+## v0.7.3 — Remaining follow-up recommendations
 
 - Expand reviewed aliases only where real testing demonstrates safe archive questions are rejected. Do not reopen arbitrary free-form model output.
 - Add privacy-safe provider failure categories, operational readiness checks and a repeatable synthetic post-deployment smoke checklist; no prompt or conversation logging.

@@ -1,4 +1,9 @@
 # Changelog
+## 0.7.2
+- Supply GEMINI_API_KEY as an encrypted Worker secret on every manual deployment, using a repository Actions secret and temporary JSON file.
+- Require the binding and verify the active Worker health reports the requested live mode and credential presence; no Gemini generation in deployment checks.
+- Document credential recovery and add regression tests for missing keys, both deployment modes, and runtime readiness.
+
 ## 0.7.1
 - Add storefront signs, hide ordering during closures, display server cooldown and remaining allowance.
 - Restrict AI to complete allowlisted archive questions and reviewed technical facts; Gemini selects IDs rather than returning visitor-visible prose. Raw questions, history and personal prose are never sent.
