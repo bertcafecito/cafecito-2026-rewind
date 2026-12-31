@@ -1,9 +1,14 @@
 <header class="site-header">
   <nav class="container nav" aria-label="Main navigation">
-    <a class="brand" href="{{ site.Home.RelPermalink }}">cafecito<span> / rewind</span></a>
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="Cafecito Rewind home"{{ if .IsHome }} aria-current="page"{{ end }}>
+      <span class="brand-mark" aria-hidden="true">☕</span> cafecito<span class="brand-secondary"> / rewind</span>
+    </a>
     <div class="nav-links">
-      <a href="{{ "2026/" | relURL }}">2026 archive</a>
-      <a href="{{ site.Params.repository }}">Source</a>
+      {{ $current := . }}
+      {{ range slice (dict "path" "/2026" "label" "Archive") (dict "path" "/2026/numbers" "label" "Numbers") (dict "path" "/2026/projects" "label" "Projects") (dict "path" "/2026/timeline" "label" "Timeline") (dict "path" "/2026/lessons" "label" "Lessons") (dict "path" "/2026/about" "label" "About") }}
+        {{ $destination := site.GetPage .path }}
+        <a href="{{ $destination.RelPermalink }}"{{ if eq $current.RelPermalink $destination.RelPermalink }} aria-current="page"{{ end }}>{{ .label }}</a>
+      {{ end }}
     </div>
   </nav>
 </header>

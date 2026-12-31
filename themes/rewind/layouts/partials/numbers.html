@@ -1,0 +1,31 @@
+{{ $archive := index site.Data "2026" }}
+{{ $github := $archive.github }}
+<section class="section" aria-labelledby="activity">
+  <h2 id="activity">Public GitHub activity</h2>
+  {{ partial "activity-stats.html" . }}
+  <p><strong>{{ $github.totals.releases }}</strong> published releases in scope (all publishers).</p>
+  {{ partial "snapshot-note.html" . }}
+</section>
+<section class="section" aria-labelledby="monthly-heading">
+  <h2 id="monthly-heading">Monthly activity</h2>
+  <p class="table-hint">Scroll wide tables horizontally on smaller screens.</p>
+  <div class="table-scroll monthly-table" role="region" aria-label="Monthly activity table" tabindex="0">
+    <table><caption>Recorded months in the snapshot</caption><thead><tr><th scope="col">Month</th><th scope="col">Commits</th><th scope="col">Pull requests</th><th scope="col">Releases</th></tr></thead>
+    <tbody>{{ range $github.monthly }}<tr><th scope="row">{{ time.Format "January" (printf "%s-01" .month) }}</th><td>{{ .commits }}</td><td>{{ .pull_requests }}</td><td>{{ .releases }}</td></tr>{{ end }}</tbody></table>
+  </div>
+</section>
+<section class="section" aria-labelledby="repository-heading">
+  <h2 id="repository-heading">Repositories in scope</h2>
+  <div class="table-scroll repository-table" role="region" aria-label="Repository activity table" tabindex="0">
+  <table><caption>Per-repository counts; commits may overlap across repositories.</caption><thead><tr><th scope="col">Repository</th><th scope="col">Commits</th><th scope="col">Pull requests</th><th scope="col">Releases</th></tr></thead>
+    <tbody>{{ range $archive.repositories.repositories }}<tr><th scope="row"><a href="{{ .url }}">{{ .name }}</a></th><td>{{ .commits }}</td><td>{{ .pull_requests }}</td><td>{{ len .releases }}</td></tr>{{ end }}</tbody></table>
+  </div>
+</section>
+<section class="section" aria-labelledby="languages-heading">
+  <h2 id="languages-heading">Languages in snapshot</h2>
+  <p>GitHub reports current repository language bytes, not code written during the year.</p>
+  <div class="table-scroll" role="region" aria-label="Language breakdown table" tabindex="0">
+  <table><caption>Aggregate bytes across the selected repositories.</caption><thead><tr><th scope="col">Language</th><th scope="col">Bytes</th></tr></thead><tbody>
+    {{ range $language, $bytes := $github.language_bytes }}<tr><th scope="row">{{ $language }}</th><td>{{ lang.FormatNumber 0 $bytes }}</td></tr>{{ end }}
+  </tbody></table></div>
+</section>

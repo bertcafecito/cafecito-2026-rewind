@@ -1,0 +1,32 @@
+/* Page-specific compositions; progressively stack content on smaller screens. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 4rem); padding: clamp(2.5rem, 5vw, 4.3rem) 0; border-bottom: 1px solid var(--line); }
+.hero h1 { font-size: clamp(4.1rem, 8.8vw, 7.35rem); line-height: 0.94; margin: 0.15em 0 0.22em; letter-spacing: -0.065em; }
+.hero h1 em { color: var(--accent); font-weight: 400; }
+.hero-tagline { font-family: var(--heading-font); font-size: clamp(1.25rem, 2.4vw, 1.65rem); font-style: italic; color: var(--accent); }
+.intro { max-width: 38rem; color: var(--muted); font-size: 1.04rem; margin: 1.2rem 0 1.5rem; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem 1.2rem; }
+.hero-image { margin: 0; min-width: 0; }
+.hero-image img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.hero-image figcaption { font-size: 0.75rem; color: var(--muted); text-align: right; margin-top: 0.4rem; }
+.page-heading { padding: 2.9rem 0 1.5rem; border-bottom: 1px solid var(--line); }
+.breadcrumb { display: inline-block; font-size: 0.88rem; font-weight: 650; margin-bottom: 1.2rem; }
+.page-heading h1 { font-size: clamp(2.85rem, 7vw, 5.2rem); margin: 0 0 0.25em; }
+.page-intro { max-width: 47rem; font-size: 1.12rem; color: var(--muted); }
+.page-intro p { margin: 0; }
+.article { padding-bottom: 2rem; min-height: 55vh; }
+.article .prose { padding-top: 1.5rem; }
+.project-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 22rem); gap: 2.3rem; padding: 2rem 0; }
+.project-main .technology-list { margin-bottom: 1.6rem; }
+.project-aside { align-self: start; display: flex; flex-direction: column; gap: 0.65rem; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; background: var(--surface); }
+.project-aside h2 { font-size: 1.55rem; margin: 0.4rem 0; }
+.project-counts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; }
+.project-counts div { border-top: 2px solid var(--caramel); padding-top: 0.6rem; }
+.project-counts dd { margin: 0; font: 500 2rem var(--heading-font); }
+.project-counts dt { font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 760px) {
+  .hero, .project-detail { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero h1 { font-size: clamp(3.6rem, 13vw, 6rem); }
+  .hero-image img { aspect-ratio: 16 / 10; }
+  .page-heading { padding-top: 2rem; }
+  .section { padding: 1.75rem 0; }
+}

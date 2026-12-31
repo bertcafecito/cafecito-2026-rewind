@@ -1,0 +1,8 @@
+{{ $archive := index site.Data "2026" }}
+{{ $totals := $archive.github.totals }}
+<dl class="activity-grid">
+  <div><dt>Unique commits</dt><dd>{{ $totals.commits }}</dd></div>
+  <div><dt>Pull requests opened</dt><dd>{{ $totals.pull_requests }}</dd></div>
+  <div><dt>Public repositories</dt><dd>{{ $totals.repositories }}</dd></div>
+  <div><dt>Selected milestones</dt><dd>{{ len $archive.milestones.milestones }}</dd></div>
+</dl>

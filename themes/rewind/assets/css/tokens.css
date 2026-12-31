@@ -1,0 +1,17 @@
+/* The editorial palette and common design values live here. */
+:root {
+  color-scheme: light;
+  --paper: #f5efe6;
+  --surface: #fffaf2;
+  --ink: #35251c;
+  --muted: #6b5547;
+  --accent: #963f29;
+  --accent-dark: #75301e;
+  --caramel: #b77b3b;
+  --line: #d8c9b9;
+  --dark: #39271f;
+  --heading-font: Georgia, "Times New Roman", serif;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --content-width: 72rem;
+  --radius: 0.5rem;
+}

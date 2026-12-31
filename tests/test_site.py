@@ -1,4 +1,5 @@
 """Check generated HTML and local assets using Python's standard library."""
+import json
 import os
 import unittest
 from html.parser import HTMLParser
@@ -7,6 +8,21 @@ from urllib.parse import urlsplit
 
 ROOT = Path(os.getenv("SITE_OUTPUT", "public"))
 PREFIX = "/cafecito-2026-rewind/"
+DATA = Path(__file__).resolve().parents[1] / "data/2026"
+REQUIRED_PAGES = (
+    "index.html",
+    "2026/index.html",
+    "2026/numbers/index.html",
+    "2026/projects/index.html",
+    "2026/timeline/index.html",
+    "2026/lessons/index.html",
+    "2026/about/index.html",
+    "2026/projects/oreo-flavors/index.html",
+    "2026/projects/bayonne-community-portal/index.html",
+    "2026/projects/cafecito-software/index.html",
+    "2026/projects/bayonne-events/index.html",
+    "2026/projects/cafecito-rewind/index.html",
+)
 
 
 class Page(HTMLParser):
@@ -15,9 +31,22 @@ class Page(HTMLParser):
         super().__init__()
         self.urls = []
         self.h1 = 0
+        self.canonical = []
+        self.current_links = []
+        self.meta = {}
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         """Capture main headings and link or asset references from an opening tag."""
+        attributes = dict(attrs)
+        if tag == "link" and attributes.get("rel") == "canonical":
+            self.canonical.append(attributes.get("href"))
+        if tag == "a" and attributes.get("aria-current") == "page":
+            self.current_links.append(attributes.get("href"))
+        if tag == "meta":
+            self.meta[attributes.get("property") or attributes.get("name")] = attributes.get("content")
+        if tag == "img":
+            self.images.append(attributes)
         if tag == "h1":
             self.h1 += 1
         for key, value in attrs:
@@ -27,8 +56,8 @@ class Page(HTMLParser):
 
 class SiteTests(unittest.TestCase):
     def test_required_pages(self):
-        """Verify both required pages exist and each contains exactly one main heading."""
-        for name in ("index.html", "2026/index.html"):
+        """Verify every archive page exists and contains exactly one main heading."""
+        for name in REQUIRED_PAGES:
             with self.subTest(name=name):
                 path = ROOT / name
                 self.assertTrue(path.is_file(), name)
@@ -42,6 +71,51 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Public GitHub activity", html)
         self.assertIn("Selected milestones", html)
         self.assertIn("exclusive UTC cutoff", html)
+
+    def test_public_snapshot_drives_rendered_statistics(self):
+        """Verify the home and numbers pages reflect the committed data, not hard-coded totals."""
+        snapshot = json.loads((DATA / "github.json").read_text())
+        milestones = json.loads((DATA / "milestones.json").read_text())["milestones"]
+        for filename in ("index.html", "2026/numbers/index.html"):
+            with self.subTest(page=filename):
+                html = (ROOT / filename).read_text()
+                for key in ("commits", "pull_requests", "repositories"):
+                    self.assertIn(f"<dd>{snapshot['totals'][key]}</dd>", html)
+                self.assertIn(f"<dd>{len(milestones)}</dd>", html)
+        timeline = (ROOT / "2026/timeline/index.html").read_text()
+        for milestone in milestones:
+            self.assertIn(f'datetime={milestone["date"]}', timeline.replace('"', ""))
+            self.assertIn(milestone["url"], timeline)
+
+    def test_metadata_and_navigation(self):
+        """Verify the canonical URL, social preview, active navigation, and image descriptions."""
+        for filename in REQUIRED_PAGES:
+            with self.subTest(page=filename):
+                page = Page()
+                page.feed((ROOT / filename).read_text())
+                self.assertEqual(len(page.canonical), 1)
+                self.assertTrue(page.canonical[0].startswith("https://bertcafecito.github.io" + PREFIX))
+                self.assertTrue(page.meta.get("description"))
+                self.assertTrue(page.meta.get("og:image", "").endswith("/images/coffee-workspace.webp"))
+                self.assertTrue(page.meta.get("og:title"))
+                if filename.count("/") <= 2:
+                    self.assertEqual(len(page.current_links), 1)
+                for image in page.images:
+                    self.assertTrue(image.get("alt"), image.get("src"))
+        self.assertTrue((ROOT / "images/coffee-workspace.webp").is_file())
+
+    def test_project_profiles_link_to_scoped_repository_data(self):
+        """Verify each featured project points to a source repository in the snapshot."""
+        repositories = json.loads((DATA / "repositories.json").read_text())["repositories"]
+        by_url = {row["url"]: row for row in repositories}
+        for filename in REQUIRED_PAGES:
+            if filename.startswith("2026/projects/") and filename.count("/") == 3:
+                page = Page()
+                page.feed((ROOT / filename).read_text())
+                links = [url for url in page.urls if url in by_url]
+                self.assertTrue(links, filename)
+                html = (ROOT / filename).read_text()
+                self.assertIn(f"<dd>{by_url[links[0]]['commits']}</dd>", html)
 
     def test_local_links_and_assets(self):
         """Verify internal links and assets resolve under the GitHub Pages project subpath."""

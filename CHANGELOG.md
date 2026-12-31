@@ -1,4 +1,10 @@
 # Changelog
+## 0.3.0
+- Refresh the site with a coffee-inspired, responsive editorial design and illustrative hero image.
+- Add archive overview, numbers, featured project profiles, sourced timeline, technical takeaways and about/methodology pages.
+- Split CSS and Hugo partials into focused, reusable modules; improve navigation, keyboard focus and sharing metadata.
+- Keep statistics linked to the validated snapshot and reserve first-person stories for the v0.5.1 editorial phase.
+
 ## 0.2.0
 - Collect real public GitHub activity using a modular Python REST client and explicit repository scope.
 - Add versioned JSON schemas, cross-file validation, and sourced milestones.

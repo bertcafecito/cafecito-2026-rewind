@@ -1,5 +1,6 @@
 ---
 title: "The 2026 archive"
-description: "Projects, milestones and reflections from 2026."
+description: "Explore the projects, public activity, milestones and technical lessons behind 2026."
+archive_view: overview
 ---
-A first look at the public GitHub activity and selected milestones that shaped my year. More project stories and reflections will arrive in future releases.
+Explore the work behind the year, from open-source experiments to community-focused software.

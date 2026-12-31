@@ -1,6 +1,17 @@
 {{ define "main" }}
-<article class="article">
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
-</article>
+{{ if .Params.repo }}
+  <header class="page-heading"><a class="breadcrumb" href="{{ "2026/projects/" | relURL }}">Projects</a><h1>{{ .Title }}</h1><p class="page-intro">{{ .Description }}</p></header>
+  {{ partial "project-detail.html" . }}
+{{ else if eq .Params.archive_view "numbers" }}
+  {{ partial "page-heading.html" . }}
+  {{ partial "numbers.html" . }}
+{{ else if eq .Params.archive_view "timeline" }}
+  {{ partial "page-heading.html" . }}
+  <section class="section" aria-labelledby="timeline-heading">
+    <h2 id="timeline-heading">Selected milestones</h2>
+    {{ partial "timeline.html" (dict "limit" (len (index site.Data "2026").milestones.milestones)) }}
+  </section>
+{{ else }}
+  <article class="article"><header class="page-heading"><a class="breadcrumb" href="{{ "2026/" | relURL }}">2026 archive</a><h1>{{ .Title }}</h1></header><div class="prose">{{ .Content }}</div></article>
+{{ end }}
 {{ end }}

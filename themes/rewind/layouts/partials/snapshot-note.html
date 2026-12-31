@@ -1,0 +1,2 @@
+{{ $meta := (index site.Data "2026").metadata }}
+<p class="snapshot-note">Snapshot through <time datetime="{{ $meta.window_end_exclusive }}">{{ time.Format "Jan 2, 2006 15:04 MST" $meta.window_end_exclusive }}</time> (exclusive UTC cutoff). {{ if not $meta.complete_year }}Partial-year snapshot. {{ end }}Selected public non-fork repositories only; not a complete GitHub contribution history. <a href="{{ "2026/about/" | relURL }}">Coverage and methodology</a>.</p>

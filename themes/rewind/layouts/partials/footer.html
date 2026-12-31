@@ -1,4 +1,5 @@
 <footer class="container footer">
-  <span>Built by <a href="https://github.com/bertcafecito">Bert Cafecito</a></span>
-  <span>v{{ site.Params.version }} · Open source · <a href="{{ site.Params.repository }}">MIT</a></span>
+  <div><a class="brand" href="{{ site.Home.RelPermalink }}">cafecito<span class="brand-secondary"> / rewind</span></a>
+    <p>Built by <a href="https://github.com/bertcafecito">Bert Cafecito</a> · v{{ site.Params.version }}</p></div>
+  <div class="footer-links"><a href="{{ site.Params.repository }}">Source on GitHub</a><a href="{{ "2026/about/" | relURL }}">About &amp; methodology</a><a href="https://dev.to/challenges/new-year-2026-12-30">DEV Challenge</a></div>
 </footer>
