@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { matchesMilestone, matchesProject, normalizeText, uniqueOptions } from "../../themes/rewind/assets/js/utils/data-utils.js";
+import { categoryOptions, monthOptions, matchesMilestone, matchesProject, normalizeText, uniqueOptions } from "../../themes/rewind/assets/js/utils/data-utils.js";
 
 const project = {
     name: "Bayonne Events",
@@ -39,4 +39,21 @@ test("timeline filters intersect category and month", () => {
     assert.equal(matchesMilestone(milestone, { month: "2026-11" }), false);
     assert.equal(matchesMilestone(milestone, { category: "release" }), false);
     assert.equal(matchesMilestone(milestone, {}), true);
+});
+
+test("month options deduplicate dates and use chronological UTC labels", () => {
+    assert.deepEqual(monthOptions(["2026-12-05", "2026-04-27", "2026-12-03"]), [
+        { label: "All months", value: "" },
+        { label: "April 2026", value: "2026-04" },
+        { label: "December 2026", value: "2026-12" }
+    ]);
+    assert.deepEqual(monthOptions([]), [{ label: "All months", value: "" }]);
+});
+
+test("category options retain filter values while humanizing labels", () => {
+    assert.deepEqual(categoryOptions(["open-source", "community", "open-source"]), [
+        { label: "All categories", value: "" },
+        { label: "community", value: "community" },
+        { label: "open source", value: "open-source" }
+    ]);
 });

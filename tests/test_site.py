@@ -15,6 +15,7 @@ REQUIRED_PAGES = (
     "2026/numbers/index.html",
     "2026/projects/index.html",
     "2026/timeline/index.html",
+    "2026/time-capsule/index.html",
     "2026/lessons/index.html",
     "2026/about/index.html",
     "2026/projects/oreo-flavors/index.html",

@@ -13,11 +13,11 @@
 <meta property="og:image" content="{{ "images/coffee-workspace.webp" | absURL }}">
 <meta property="og:image:alt" content="Illustrative editorial photograph of espresso, a notebook and a laptop on a wooden desk.">
 <meta name="twitter:card" content="summary_large_image">
-{{ $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/main.css") (resources.Get "css/components.css") (resources.Get "css/pages.css") (resources.Get "css/interactive.css") }}
+{{ $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/main.css") (resources.Get "css/components.css") (resources.Get "css/pages.css") (resources.Get "css/interactive.css") (resources.Get "css/capsule.css") }}
 {{ $css := $styles | resources.Concat "css/rewind.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
-{{ if in (slice "numbers" "projects" "timeline") .Params.archive_view }}
+{{ if in (slice "numbers" "projects" "timeline" "time-capsule") .Params.archive_view }}
   {{ $script := resources.Get "js/main.js" | js.Build (dict "format" "esm" "targetPath" "js/rewind.js" "minify" true) | fingerprint }}
   <script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
 {{ end }}

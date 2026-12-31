@@ -1,4 +1,10 @@
 # Changelog
+## 0.5.0
+- Add a digital time capsule using verified public milestones and a separate approval-only editorial data contract.
+- Add filterable memory cards, a native expandable future-self letter, reflection and favorites sections, and a 2027 outlook.
+- Generate JSON and Markdown keepsakes from the same published content at build time; support printing and browsing without JavaScript.
+- Keep unpublished personal stories outside the public repository for the v0.5.1 editorial phase.
+
 ## 0.4.0
 - Add five native Web Components: monthly activity, language and repository charts, project explorer and timeline filter.
 - Support metric switching, language ranking, project search/category/technology facets, and milestone month/category filtering with expandable details.

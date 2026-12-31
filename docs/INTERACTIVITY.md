@@ -1,9 +1,10 @@
 # Interactive archive
 
-The browser uses native custom elements and ES modules, bundled and fingerprinted by Hugo. No client-side framework, chart package, external request, or runtime backend is required. The bundle loads only on the Numbers, Projects and Timeline pages.
+The browser uses native custom elements and ES modules, bundled and fingerprinted by Hugo. No client-side framework, chart package, external request, or runtime backend is required. The bundle loads only on the Numbers, Projects, Timeline and Time Capsule pages.
 
 - Charts read numeric values from the rendered HTML tables, using machine-readable data attributes. No second snapshot is maintained.
 - The project explorer filters existing cards by text, category and technology.
+- The time capsule filters existing memory cards by month and category. Its native letter and build-generated downloads work without JavaScript.
 - The timeline filters existing milestone entries by month and category and can expand/collapse visible details.
 - JavaScript controls are created only when a component initializes. With scripts disabled or unavailable, the tables, all project cards and open milestone details remain.
 - Charts show exact values visually; the underlying semantic tables expose the same values to assistive technology. Native labeled inputs and buttons support the keyboard, and status updates announce filter results.

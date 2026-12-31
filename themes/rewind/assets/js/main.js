@@ -1,3 +1,5 @@
+import { RewindCapsulePrint } from "./components/capsule-print.js";
+import { RewindMemoryExplorer } from "./components/memory-explorer.js";
 import { RewindActivityChart } from "./components/activity-chart.js";
 import { RewindLanguageChart } from "./components/language-chart.js";
 import { RewindProjectExplorer } from "./components/project-explorer.js";
@@ -11,7 +13,9 @@ function registerComponents() {
         ["rewind-language-chart", RewindLanguageChart],
         ["rewind-repository-chart", RewindRepositoryChart],
         ["rewind-project-explorer", RewindProjectExplorer],
-        ["rewind-timeline-filter", RewindTimelineFilter]
+        ["rewind-timeline-filter", RewindTimelineFilter],
+        ["rewind-memory-explorer", RewindMemoryExplorer],
+        ["rewind-capsule-print", RewindCapsulePrint]
     ];
     for (const [name, component] of components) {
         if (!customElements.get(name)) customElements.define(name, component);

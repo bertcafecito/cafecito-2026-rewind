@@ -1,0 +1,11 @@
+{{ range . }}
+<section class="capsule-reflection" aria-labelledby="capsule-{{ .id }}">
+  <h2 id="capsule-{{ .id }}">{{ .title }}</h2>
+  {{ range .entries }}
+    <article><h3>{{ .title }}</h3><p class="capsule-body">{{ .body }}</p></article>
+  {{ else }}
+    <p class="capsule-pending">Not yet published.</p>
+  {{ end }}
+  {{ if eq .id "reflections" }}<a class="text-link capsule-screen-link" href="{{ "2026/lessons/" | relURL }}">Read project lessons →</a>{{ end }}
+</section>
+{{ end }}

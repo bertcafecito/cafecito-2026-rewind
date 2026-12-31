@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["year", "memories", "reflections", "favorites", "outlook", "letter"],
+  "properties": {
+    "year": {"const": 2026},
+    "memories": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/memory"}
+    },
+    "reflections": {"$ref": "#/$defs/entries"},
+    "favorites": {"$ref": "#/$defs/entries"},
+    "outlook": {"$ref": "#/$defs/entries"},
+    "letter": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/entry"}
+      ]
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "body", "approved"],
+      "properties": {
+        "title": {"$ref": "#/$defs/text"},
+        "body": {"$ref": "#/$defs/text"},
+        "approved": {"const": true}
+      }
+    },
+    "entries": {"type": "array", "items": {"$ref": "#/$defs/entry"}},
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "category", "title", "body", "approved"],
+      "properties": {
+        "date": {"type": "string", "format": "date", "pattern": "^2026-"},
+        "category": {"enum": ["community", "open-source", "project", "release", "learning", "writing", "personal", "other"]},
+        "title": {"$ref": "#/$defs/text"},
+        "body": {"$ref": "#/$defs/text"},
+        "approved": {"const": true}
+      }
+    }
+  }
+}
