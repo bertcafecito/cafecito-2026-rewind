@@ -19,3 +19,7 @@ ChatGPT assisted with project planning, implementation, testing, documentation a
 ## Source and license
 
 The source code is available under the MIT license on [GitHub](https://github.com/bertcafecito/cafecito-2026-rewind). Built with Hugo, HTML, CSS and Python. The site works without JavaScript.
+
+## The 2026 Barista
+
+The [Barista](../barista/) uses Google Gemini through a separate Cloudflare Worker, retrieving relevant public archive records before generating responses. Gemini receives the question and up to three earlier questions; answer citations are checked against the retrieved records. AI-generated answers may be inaccurate. Never submit private information; free-tier prompts may be used by Google to improve its products. The archive does not store conversations, and the backend stores only temporary keyed visitor identifiers and usage counters. Common suggested questions may be cached without storing visitor identifiers. The website remains available if the live AI service is closed or unavailable.

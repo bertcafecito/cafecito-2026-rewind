@@ -11,3 +11,9 @@ __pycache__/
 .env.*
 !.env.example
 .DS_Store
+
+# Derived public knowledge base and Cloudflare local credentials.
+/services/barista-api/src/generated/
+/services/barista-api/.wrangler/
+.dev.vars
+.dev.vars.*

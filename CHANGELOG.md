@@ -1,4 +1,10 @@
 # Changelog
+## 0.7.0
+- Add the 2026 Barista, a native AI archive guide with a coffee menu, status, hours and source-linked answers.
+- Add a Cloudflare Worker, Google Gemini integration, deterministic public knowledge generation and retrieval.
+- Enforce server-side opening hours, SQLite usage reservations, bounded input/output, private credentials and an emergency shutoff.
+- Add a manual deployment workflow and preserve the static archive when AI is disabled. Live deployment requires owner configuration and verification.
+
 ## 0.6.1
 - Redesign the archive around Home, Numbers, Projects, Lessons and About. Redirect legacy archive, timeline and time capsule routes.
 - Add six recap cards with local PNG downloads, a metric-switchable project universe, coding seasons and coding DNA. Remove duplicate chart presentations while preserving expandable source tables.
