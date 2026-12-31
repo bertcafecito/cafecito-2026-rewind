@@ -32,7 +32,7 @@
       <details class="capsule-envelope">
         <summary><span class="envelope-mark" aria-hidden="true">✉</span><span>{{ if $capsule.letter }}Open the letter{{ else }}Letter not yet published{{ end }}</span></summary>
         {{ with $capsule.letter }}
-          <div class="letter-paper"><h3>{{ .title }}</h3><p class="capsule-body">{{ .body }}</p></div>
+          <div class="letter-paper"><h3>{{ .title }}</h3>{{ partial "capsule/body.html" .body }}</div>
         {{ else }}
           <p class="letter-paper">Bert's letter will be added after the editorial review.</p>
         {{ end }}
@@ -47,8 +47,8 @@
       <article class="print-memory"><h3>{{ .date }} — {{ .title }}</h3><p>{{ .category }}</p><p class="capsule-body">{{ .body }}</p><p class="print-source">{{ .source }}</p></article>
     {{ end }}
     {{ range $capsule.sections }}
-      <section><h2>{{ .title }}</h2>{{ range .entries }}<h3>{{ .title }}</h3><p class="capsule-body">{{ .body }}</p>{{ else }}<p>Not yet published.</p>{{ end }}</section>
+      <section><h2>{{ .title }}</h2>{{ range .entries }}<h3>{{ .title }}</h3>{{ partial "capsule/body.html" .body }}{{ else }}<p>Not yet published.</p>{{ end }}</section>
     {{ end }}
-    <section><h2>Letter to my future self</h2>{{ with $capsule.letter }}<h3>{{ .title }}</h3><p class="capsule-body">{{ .body }}</p>{{ else }}<p>Not yet published.</p>{{ end }}</section>
+    <section><h2>Letter to my future self</h2>{{ with $capsule.letter }}<h3>{{ .title }}</h3>{{ partial "capsule/body.html" .body }}{{ else }}<p>Not yet published.</p>{{ end }}</section>
   </div>
 </div>
