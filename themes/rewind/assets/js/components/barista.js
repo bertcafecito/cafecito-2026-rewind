@@ -93,11 +93,14 @@ export class RewindBarista extends HTMLElement {
     /** Reflect authoritative backend status; the UI never grants usage. */
     displayStatus(result) {
         const state = result.state;
-        this.statusText.textContent = messages[state] || messages.unavailable;
+        const message = messages[state] || messages.unavailable;
+        const label = signs[state] || signs.unavailable;
+        // Keep the live region stable during routine polling.
+        if (this.statusText.textContent !== message) this.statusText.textContent = message;
+        if (this.signLabel.textContent !== label) this.signLabel.textContent = label;
         this.open = state === "open";
         this.nextOpening = result.nextOpening;
         this.sign.dataset.state = signs[state] ? state : "unavailable";
-        this.signLabel.textContent = signs[state] || signs.unavailable;
         if (!this.open && this.form.contains(document.activeElement)) this.sign.focus();
         this.form.hidden = !this.open;
         this.allowance.hidden = !this.open || !Number.isInteger(result.visitorRemaining);
@@ -122,19 +125,21 @@ export class RewindBarista extends HTMLElement {
     updateOrderControls() {
         const seconds = Math.max(0, Math.ceil((Date.parse(this.cooldownUntil) - Date.now()) / 1000)) || 0;
         this.submit.disabled = !this.open || this.pending || seconds > 0;
-        this.submit.textContent = seconds ? `Ask the barista in ${seconds}s` : "Ask the barista";
+        const submitLabel = seconds ? `Ask the barista in ${seconds}s` : "Ask the barista";
+        if (this.submit.textContent !== submitLabel) this.submit.textContent = submitLabel;
         this.cooldown.textContent = seconds ? "Let your coffee cool before ordering again." : "";
     }
 
     /** Countdown is visual only; the server remains the time authority. */
     updateCountdown() {
         this.updateOrderControls();
-        if (!this.nextOpening) { this.countdown.textContent = ""; return; }
-        const seconds = Math.max(0, Math.ceil((Date.parse(this.nextOpening) - Date.now()) / 1000));
+        const openingTime = Date.parse(this.nextOpening);
+        if (this.open || !Number.isFinite(openingTime)) { this.countdown.textContent = ""; return; }
+        const seconds = Math.max(0, Math.ceil((openingTime - Date.now()) / 1000));
         const hours = Math.floor(seconds / 3600);
         const minutes = Math.floor(seconds % 3600 / 60);
         const opening = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York",
-            weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(this.nextOpening));
+            weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(openingTime));
         this.countdown.textContent = `Next service: ${opening} Eastern · ${hours}h ${minutes}m ${seconds % 60}s.`;
     }
 

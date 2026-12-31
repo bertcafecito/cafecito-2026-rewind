@@ -130,6 +130,21 @@ class ProductionTests(unittest.TestCase):
                     target_page = self.pages[target.relative_to(ROOT).as_posix()]
                     self.assertIn(fragment, target_page.ids, url)
 
+    def test_page_specific_stylesheets_are_isolated(self):
+        """Reuse the same shared stylesheet but load each page-specific bundle only where needed."""
+        sheets = {}
+        for name in ("index.html", "2026/barista/index.html", "2026/about/index.html"):
+            page = ProductionPage()
+            page.feed((ROOT / name).read_text())
+            sheets[name] = [url for kind, url, _ in page.assets if kind == "css"]
+        shared = sheets["index.html"]
+        self.assertEqual(len(shared), 1)
+        for view in ("barista", "about"):
+            styles = sheets[f"2026/{view}/index.html"]
+            self.assertEqual(styles[0], shared[0])
+            self.assertEqual(len(styles), 2)
+            self.assertIn(f"/css/{view}.min.", styles[1])
+
     def test_static_asset_budgets_and_integrity(self):
         """Prevent oversized or external runtime assets and verify fingerprint integrity."""
         for path, page in self.pages.items():

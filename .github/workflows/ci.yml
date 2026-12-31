@@ -55,6 +55,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: production-audits
-          path: reports/*.json
+          path: |
+            reports/*.json
+            reports/barista-*.png
           if-no-files-found: warn
           retention-days: 14

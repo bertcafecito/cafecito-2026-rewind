@@ -1,0 +1,15 @@
+<aside class="barista-hours" aria-labelledby="hours-heading">
+  <h2 id="hours-heading">Coffee shop hours</h2>
+  <p>Daily · Eastern Time</p>
+  <dl class="barista-hours-list">
+    {{ range site.Data.barista.hours.periods }}
+      <div class="{{ if not .open }}barista-hours-break{{ end }}">
+        <dt>{{ .label }}</dt>
+        <dd>{{ printf "%02d:%02d" (div (int .start) 60) (mod (int .start) 60) }}–{{ printf "%02d:%02d" (div (int .end) 60) (mod (int .end) 60) }}</dd>
+      </div>
+    {{ end }}
+    <div class="barista-hours-break"><dt>Outside service hours</dt><dd>Closed</dd></div>
+  </dl>
+  <p class="barista-hours-note">Limited coffees each day protect the project’s free usage allowance. The archive is always open.</p>
+  <a href="{{ "2026/about/" | relURL }}">About the guide and its privacy safeguards</a>
+</aside>

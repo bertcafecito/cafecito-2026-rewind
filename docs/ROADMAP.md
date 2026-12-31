@@ -11,7 +11,7 @@
 | v0.6.1 | Cafecito Reimagined: five-page redesign, six recap graphics, story reading pages and readability |
 | v0.7.0 | Meet the 2026 Barista: Gemini, source-linked chat, operating hours and budget controls |
 | v0.7.1 | Responsible AI and coffee shop experience; About redesign and security tests |
-| v0.7.2 | Follow-up hardening based on live testing: safe question aliases, provider diagnostics and accessibility refinements |
+| v0.7.2 | Deployment credential durability and verified Worker readiness |
 | v0.7.3 | Barista storefront redesign and launch polish |
 | v0.8.0 | Optional Snowflake — deferred; not a launch requirement |
 | v1.0.0 | Final DEV submission |
@@ -47,11 +47,10 @@ See [architecture, security and manual deployment](BARISTA.md). The phase is com
 - Show storefront signs and authoritative visitor cooldown/allowance; hide ordering whenever service is unavailable.
 - After Bert reviews and merges: manually deploy the Worker with live enabled, verify the policy version and check a valid project question plus privacy, unrelated, mixed-topic, injection and follow-up refusals. Do not exhaust the shared quota or test real private information.
 
-## v0.7.2 — Follow-up recommendations (not part of v0.7.1)
+## v0.7.2 — Credential durability
 
-- Expand reviewed aliases only where real testing demonstrates safe archive questions are rejected. Do not reopen arbitrary free-form model output.
-- Add privacy-safe provider failure categories, operational readiness checks and a repeatable synthetic post-deployment smoke checklist; no prompt or conversation logging.
-- Refine mobile sign layout and keyboard focus based on actual visitor feedback, and maintain an explicit reviewed catalog as year-end data changes.
+- Supply the encrypted Gemini key atomically from a repository Actions secret and validate Worker readiness after manual deployment.
+- Do not call Gemini during readiness checks or expose credential values.
 
 ## v0.7.3 — Barista Storefront & Launch Polish
 
@@ -62,5 +61,7 @@ See [architecture, security and manual deployment](BARISTA.md). The phase is com
 - Preserve existing Gemini security, private-information and off-topic refusals, reviewed archive-only facts, rate and spending limits, operating hours, and secure Cloudflare deployment. Do not broaden the agent’s remit.
 - Verify status states, responsive layout, keyboard accessibility, regressions and safe approved/refused questions using synthetic inputs; provide screenshots and a reviewable PR.
 - Prepare the launch checklist: confirm data refresh after year-end, site build, deployment, links and DEV submission materials. Obtain Bert’s approval before merging and supply release title and notes after merge.
+
+Keep the failure response generic and privacy-safe; add synthetic regression tests rather than logging questions or provider payloads. Expand reviewed aliases only when verified visitor feedback warrants them; the existing catalog remains unchanged for launch.
 
 **Not in scope:** Solana, mandatory Snowflake, new paid services or additional features that delay publication.
