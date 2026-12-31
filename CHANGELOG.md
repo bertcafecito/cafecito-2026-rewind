@@ -1,4 +1,11 @@
 # Changelog
+## 0.2.0
+- Collect real public GitHub activity using a modular Python REST client and explicit repository scope.
+- Add versioned JSON schemas, cross-file validation, and sourced milestones.
+- Render a static activity summary with clear snapshot coverage and methodology.
+- Add a read-only manual Actions collection workflow that produces validated artifacts for PR review.
+- Add focused collector, validation, and site tests; document human-readable modular code standards.
+
 ## 0.1.0
 - Establish static Hugo theme, home and 2026 archive placeholder.
 - Pin tool versions, configure dev container and Python project.

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "year": {
+      "const": 2026
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://github\\.com/"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "default_branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commits": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pull_requests": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "releases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "published_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://github\\.com/"
+                },
+                "prerelease": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "tag",
+                "published_at",
+                "url",
+                "prerelease"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "languages": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "required": [
+          "name",
+          "url",
+          "created_at",
+          "default_branch",
+          "commits",
+          "pull_requests",
+          "releases",
+          "languages"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "year",
+    "repositories"
+  ],
+  "additionalProperties": false
+}

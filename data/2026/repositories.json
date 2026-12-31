@@ -1,0 +1,126 @@
+{
+  "repositories": [
+    {
+      "commits": 2,
+      "created_at": "2024-11-24T17:24:27Z",
+      "default_branch": "main",
+      "languages": {},
+      "name": "bertcafecito/bertcafecito",
+      "pull_requests": 0,
+      "releases": [],
+      "url": "https://github.com/bertcafecito/bertcafecito"
+    },
+    {
+      "commits": 2,
+      "created_at": "2026-12-30T19:18:53Z",
+      "default_branch": "main",
+      "languages": {
+        "CSS": 2952,
+        "HTML": 2675,
+        "Python": 1916,
+        "Shell": 832
+      },
+      "name": "bertcafecito/cafecito-2026-rewind",
+      "pull_requests": 1,
+      "releases": [
+        {
+          "prerelease": false,
+          "published_at": "2026-12-31T00:33:20Z",
+          "tag": "v0.1.0",
+          "url": "https://github.com/bertcafecito/cafecito-2026-rewind/releases/tag/v0.1.0"
+        }
+      ],
+      "url": "https://github.com/bertcafecito/cafecito-2026-rewind"
+    },
+    {
+      "commits": 1,
+      "created_at": "2026-12-17T10:28:06Z",
+      "default_branch": "main",
+      "languages": {
+        "Jupyter Notebook": 57812
+      },
+      "name": "bertcafecito/customer-churn-lab",
+      "pull_requests": 0,
+      "releases": [],
+      "url": "https://github.com/bertcafecito/customer-churn-lab"
+    },
+    {
+      "commits": 11,
+      "created_at": "2026-11-06T02:06:13Z",
+      "default_branch": "main",
+      "languages": {
+        "HTML": 24306,
+        "JavaScript": 8626,
+        "Python": 17728,
+        "SCSS": 12867,
+        "Shell": 4978
+      },
+      "name": "cafecitosoftware/cafecito-software-website",
+      "pull_requests": 10,
+      "releases": [],
+      "url": "https://github.com/cafecitosoftware/cafecito-software-website"
+    },
+    {
+      "commits": 2,
+      "created_at": "2026-12-03T21:39:50Z",
+      "default_branch": "main",
+      "languages": {
+        "Dockerfile": 288,
+        "Python": 59273
+      },
+      "name": "cafecitosoftware/nj-bayonne-events",
+      "pull_requests": 2,
+      "releases": [],
+      "url": "https://github.com/cafecitosoftware/nj-bayonne-events"
+    },
+    {
+      "commits": 1,
+      "created_at": "2026-12-05T04:34:42Z",
+      "default_branch": "main",
+      "languages": {
+        "CSS": 4165,
+        "Dockerfile": 770,
+        "Go Template": 2344,
+        "HTML": 12038,
+        "JavaScript": 4186,
+        "Python": 17332,
+        "Shell": 1833
+      },
+      "name": "cafecitosoftware/nj-bayonne-events-web",
+      "pull_requests": 0,
+      "releases": [],
+      "url": "https://github.com/cafecitosoftware/nj-bayonne-events-web"
+    },
+    {
+      "commits": 33,
+      "created_at": "2026-04-27T22:11:28Z",
+      "default_branch": "main",
+      "languages": {
+        "CSS": 2606,
+        "HTML": 2232,
+        "JavaScript": 31233,
+        "Vue": 67306
+      },
+      "name": "cafecitosoftware/nj-bayonne-portal",
+      "pull_requests": 3,
+      "releases": [],
+      "url": "https://github.com/cafecitosoftware/nj-bayonne-portal"
+    },
+    {
+      "commits": 86,
+      "created_at": "2026-09-05T22:39:00Z",
+      "default_branch": "main",
+      "languages": {
+        "CSS": 20403,
+        "HTML": 21368,
+        "JavaScript": 29874,
+        "Python": 98377
+      },
+      "name": "cafecitosoftware/oreo-flavors",
+      "pull_requests": 81,
+      "releases": [],
+      "url": "https://github.com/cafecitosoftware/oreo-flavors"
+    }
+  ],
+  "year": 2026
+}

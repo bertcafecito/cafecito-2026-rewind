@@ -33,6 +33,12 @@ class SiteTests(unittest.TestCase):
                 page.feed(path.read_text())
                 self.assertEqual(page.h1, 1)
 
+    def test_archive_contains_snapshot_summary(self):
+        html = (ROOT / "2026/index.html").read_text()
+        self.assertIn("Public GitHub activity", html)
+        self.assertIn("Selected milestones", html)
+        self.assertIn("exclusive UTC cutoff", html)
+
     def test_local_links_and_assets(self):
         pages = list(ROOT.rglob("*.html"))
         self.assertTrue(pages)

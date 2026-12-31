@@ -1,0 +1,40 @@
+{
+  "year": 2026,
+  "milestones": [
+    {
+      "date": "2026-04-27",
+      "title": "Bayonne Community Portal repository created",
+      "category": "community",
+      "description": "The public repository for the Bayonne community portal was created.",
+      "url": "https://github.com/cafecitosoftware/nj-bayonne-portal"
+    },
+    {
+      "date": "2026-09-05",
+      "title": "Oreo Flavors repository created",
+      "category": "open-source",
+      "description": "A public project to explore and track Oreo flavors began with its repository.",
+      "url": "https://github.com/cafecitosoftware/oreo-flavors"
+    },
+    {
+      "date": "2026-11-06",
+      "title": "Cafecito Software website repository created",
+      "category": "project",
+      "description": "The public website repository was created.",
+      "url": "https://github.com/cafecitosoftware/cafecito-software-website"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Bayonne events scraper repository created",
+      "category": "community",
+      "description": "The public events data project repository was created.",
+      "url": "https://github.com/cafecitosoftware/nj-bayonne-events"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Cafecito 2026 Rewind foundation released",
+      "category": "release",
+      "description": "Version 0.1.0 established the Hugo archive and its CI/CD foundation. Date is America/New_York.",
+      "url": "https://github.com/bertcafecito/cafecito-2026-rewind/releases/tag/v0.1.0"
+    }
+  ]
+}
