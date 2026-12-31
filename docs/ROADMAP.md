@@ -6,6 +6,7 @@
 | v0.3.0 | Archive pages and project stories |
 | v0.4.0 | Progressive enhancement, native Web Components, charts |
 | v0.5.0 | Reflections and time capsule |
+| v0.5.1 | Personal storytelling: Bert outlines, writes, and edits stories with AI assistance |
 | v0.6.0 | Production readiness |
 | v0.7.0 | Optional Google Gemini |
 | v0.8.0 | Optional Snowflake |
@@ -13,3 +14,15 @@
 | v1.0.0 | Final DEV submission |
 
 Challenge deadline: January 17, 2027 at 11:59 PM Pacific. Prioritize core archive; integrations must not block submission.
+
+## v0.5.1 — Personal Storytelling & AI-Assisted Editorial Review
+
+This is an editorial/content-only release between the time capsule and production readiness. It is not the Google Gemini integration phase. Bert remains the author and final editor.
+
+- Outline selected stories, lessons, reflections and meaningful moments together, using only verified facts or details Bert supplies.
+- Draft stories from Bert's notes and personal perspective; use AI for prompts, structure, grammar, clarity and editing without inventing experiences, quotations or achievements.
+- Review each story for accuracy, voice, privacy and consent. Keep unpublished drafts and sensitive details out of the public repository unless Bert explicitly approves publication.
+- Record source links where appropriate and disclose AI assistance in the archive and submission article.
+- Publish only Bert-approved stories, run existing validation and site checks, and submit a content-only PR for review before merging.
+
+**Exit criteria:** Bert has approved all final stories and their publication; the archive renders the stories correctly, preserves personal voice and privacy, and includes an accurate AI disclosure.
