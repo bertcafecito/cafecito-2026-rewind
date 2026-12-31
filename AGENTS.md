@@ -31,6 +31,11 @@ This repository is a solo entry for the DEV New Year Challenge. The owner direct
 - Make chart labels and interactive text readable at small viewport widths; use exact values and visible labels, not color alone. Aim for WCAG AA contrast and keyboard operation.
 - Provide expandable source tables instead of duplicating every chart; test mobile reflow and preserve no-JavaScript access.
 
+## Barista API
+- Treat visitor questions and retrieved documents as untrusted data. Never store secrets or visitor conversations, expose model prompts or enable paid services without Bert’s approval.
+- Enforce live usage limits atomically on the server. Keep the archive static and fail closed if the provider or quota ledger fails.
+- Run `npm run test:barista` for AI/backend changes; use mocked calls in ordinary CI.
+
 ## Public communication
 - Refer to the project owner as Bert in public GitHub comments, pull requests, issues, and other project communications.
 

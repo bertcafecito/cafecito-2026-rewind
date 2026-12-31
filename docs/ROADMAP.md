@@ -9,7 +9,7 @@
 | v0.5.1 | Personal storytelling: Bert outlines, writes, and edits stories with AI assistance |
 | v0.6.0 | Production readiness: accessibility, SEO, browser/audit CI, navigation, asset budgets and year-end refresh procedure |
 | v0.6.1 | Cafecito Reimagined: five-page redesign, six recap graphics, story reading pages and readability |
-| v0.7.0 | Optional Google Gemini |
+| v0.7.0 | Meet the 2026 Barista: Gemini, source-linked chat, operating hours and budget controls |
 | v0.8.0 | Optional Snowflake |
 | v0.9.0 | Optional Solana verification |
 | v1.0.0 | Final DEV submission |
@@ -34,3 +34,7 @@ This is an editorial/content-only release between the time capsule and productio
 - Run browser interaction tests and axe WCAG-tagged audits as part of CI. Record mobile Lighthouse scores for representative pages; scores are review targets rather than unstable build gates.
 - Preserve approved personal prose and avoid runtime dependencies, third-party requests and stored workflow credentials.
 - Review [production checks and limitations](PRODUCTION_READINESS.md). The current snapshot is partial; collect again after the UTC year closes. The final submission must pass the explicit complete-year data check.
+
+## v0.7.0 — Meet the 2026 Barista
+
+See [architecture, security and manual deployment](BARISTA.md). The phase is complete only after a live, source-linked response has been verified by Bert.

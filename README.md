@@ -53,3 +53,7 @@ ChatGPT assisted with planning, implementation, testing, documentation, visual d
 
 ## License
 MIT. Personal archive content is not a license to redistribute private data.
+
+## The 2026 Barista
+
+The optional Google Gemini guide uses a separate, disabled-by-default Worker. See [Barista setup, usage controls, privacy and testing](docs/BARISTA.md). The existing Hugo archive never depends on the API.

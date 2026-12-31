@@ -10,6 +10,7 @@
         {{ $destination := site.GetPage .path }}
         <a href="{{ $destination.RelPermalink }}"{{ if eq $current.RelPermalink $destination.RelPermalink }} aria-current="page"{{ else if or (and (eq .path "/2026/projects") $current.Params.repo) (and (eq .path "/2026/lessons") $current.Params.story_section) }} aria-current="location"{{ end }}>{{ .label }}</a>
       {{ end }}
+      {{ with site.GetPage "/2026/barista" }}<a class="barista-link" href="{{ .RelPermalink }}"{{ if eq $current.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>☕ Barista</a>{{ end }}
     </div>
   </nav>
 </header>

@@ -29,11 +29,16 @@
 <meta name="twitter:image" content="{{ "images/coffee-workspace.webp" | absURL }}">
 <meta name="twitter:image:alt" content="Illustrative espresso, notebook and laptop workspace.">
 {{ if and (ne .Kind "404") (ne .Params.archive_view "redirect") }}{{ partial "structured-data.html" . }}{{ end }}
-{{ $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/main.css") (resources.Get "css/components.css") (resources.Get "css/pages.css") (resources.Get "css/interactive.css") (resources.Get "css/capsule.css") (resources.Get "css/journal.css") }}
+{{ $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/main.css") (resources.Get "css/components.css") (resources.Get "css/pages.css") (resources.Get "css/interactive.css") (resources.Get "css/capsule.css") (resources.Get "css/journal.css") (resources.Get "css/barista.css") }}
 {{ $css := $styles | resources.Concat "css/rewind.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
 {{ if or .IsHome (in (slice "numbers" "projects" "lessons") .Params.archive_view) }}
   {{ $script := resources.Get "js/main.js" | js.Build (dict "format" "esm" "targetPath" "js/rewind.js" "minify" true) | fingerprint }}
+  <script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{ end }}
+
+{{ if eq .Params.archive_view "barista" }}
+  {{ $script := resources.Get "js/components/barista.js" | js.Build (dict "format" "esm" "targetPath" "js/barista.js" "minify" true) | fingerprint }}
   <script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
 {{ end }}

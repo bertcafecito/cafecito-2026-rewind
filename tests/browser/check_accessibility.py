@@ -10,7 +10,7 @@ from browser_fixture import ROOT, PUBLIC, chromium_options, fixture_url, launch_
 AXE = ROOT / "node_modules/axe-core/axe.min.js"
 REPORT = ROOT / "reports/axe.json"
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
-MOBILE_PAGES = ("", "2026/numbers/", "2026/projects/", "2026/lessons/", "2026/about/")
+MOBILE_PAGES = ("", "2026/numbers/", "2026/projects/", "2026/lessons/", "2026/about/", "2026/barista/")
 
 
 def page_slugs():

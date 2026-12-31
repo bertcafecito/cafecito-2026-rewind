@@ -1,0 +1,44 @@
+/* AI coffee counter; preserve readable contrasts and no-JavaScript fallback. */
+.barista-counter { background: #39271f; color: #fffaf2; padding: clamp(1rem, 4vw, 2.5rem); border-radius: 1rem; overflow-wrap: anywhere; }
+.barista-welcome { display: flex; align-items: center; gap: 1.5rem; }
+.barista-label { color: #f9c786; font-weight: 700; margin-bottom: .5rem; }
+.barista-avatar { flex: 0 0 6.5rem; height: 6.5rem; border-radius: 50%; background: #f3d1a4; position: relative; overflow: hidden; color: #39271f; }
+.barista-hat { position: absolute; width: 3.4rem; height: 1.6rem; left: 1.55rem; top: .75rem; border-radius: .8rem .8rem .25rem .25rem; background: #874628; z-index: 2; }
+.barista-face { position: absolute; background: #e5ac79; top: 1.7rem; left: 1.75rem; width: 3rem; height: 3.2rem; border-radius: 45%; text-align: center; line-height: 2.4; font-weight: 900; letter-spacing: .3rem; }
+.barista-apron { position: absolute; left: .9rem; bottom: -.4rem; width: 4.7rem; height: 2.4rem; border-radius: 1rem 1rem 0 0; background: #83523a; color: #fffaf2; text-align: center; }
+.barista-status { background: #f9c786; color: #39271f; padding: .8rem 1rem; font-weight: 700; border-radius: .5rem; margin-top: 1.5rem; }
+.barista-countdown { color: #f5dfc7; }
+.barista-form fieldset { border: 0; padding: 0; margin: 1rem 0; min-width: 0; }
+.barista-form legend { font-weight: 700; margin-bottom: .5rem; }
+.barista-menu, .barista-hours-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .65rem; }
+.barista-menu label { display: block; padding: .7rem; background: #503b2f; border: 1px solid #c09b75; border-radius: .5rem; cursor: pointer; }
+.barista-menu span { display: block; margin-top: .35rem; color: #f9e4cd; }
+.barista-suggestions { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.barista-counter button { cursor: pointer; font: 650 1rem var(--body-font); min-height: 2.75rem; }
+.barista-suggestion, .barista-clear { background: #503b2f; color: #fffaf2; border: 1px solid #c09b75; padding: .5rem .75rem; border-radius: .4rem; text-align: start; }
+.barista-counter button:disabled { opacity: .8; cursor: not-allowed; }
+.barista-form label[for] { display: block; font-weight: 700; }
+.barista-form textarea { width: 100%; min-width: 0; padding: .8rem; border-radius: .5rem; font: 1rem/1.5 var(--body-font); background: #fffaf2; color: #35251c; }
+.barista-form p { color: #f9e4cd; font-size: .95rem; }
+.barista-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.barista-actions .button { background: #f9c786; color: #39271f; border-color: #f9c786; }
+.barista-counter :focus-visible { outline-color: #fff2e1; }
+.barista-chat { display: grid; gap: .75rem; }
+.barista-message { padding: 1rem; border-radius: .6rem; background: #fffaf2; color: #35251c; }
+.barista-message.visitor { background: #503b2f; color: #fffaf2; border: 1px solid #c09b75; margin-left: 1rem; }
+.barista-message p { white-space: pre-wrap; margin: .4rem 0; }
+.barista-message a { color: #75301e; overflow-wrap: anywhere; }
+.barista-message :focus-visible { outline-color: #75301e; }
+.barista-hours-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.barista-hours-grid div { display: grid; gap: .3rem; border: 1px solid var(--line); background: var(--surface); padding: .8rem; border-radius: .5rem; }
+.nav-links .barista-link { color: var(--accent); }
+@media (max-width: 700px) {
+    .barista-welcome { align-items: start; gap: .8rem; }
+    .barista-avatar { flex-basis: 6.5rem; }
+    .barista-menu, .barista-hours-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 450px) {
+    .barista-welcome { flex-direction: column; }
+    .barista-avatar { width: 6.5rem; }
+    .barista-menu, .barista-hours-grid { grid-template-columns: 1fr; }
+}

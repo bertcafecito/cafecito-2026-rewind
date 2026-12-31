@@ -1,0 +1,40 @@
+name: Deploy Barista Worker
+on:
+  workflow_dispatch:
+    inputs:
+      enable_live:
+        description: Enable live Gemini after the Gemini key is configured in Cloudflare
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: barista-api
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Build knowledge and test backend
+        run: npm run test:barista
+      - name: Deploy Worker (manual only)
+        working-directory: services/barista-api
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+          ENABLE_LIVE: ${{ inputs.enable_live }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npx --yes wrangler@4.177.0 deploy --var "BARISTA_ENABLED:$ENABLE_LIVE"

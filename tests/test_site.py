@@ -15,6 +15,7 @@ REQUIRED_PAGES = (
     "2026/projects/index.html",
     "2026/lessons/index.html",
     "2026/about/index.html",
+    "2026/barista/index.html",
     "2026/lessons/stories/2027-outlook/index.html",
     "2026/lessons/stories/building-for-fun/index.html",
     "2026/lessons/stories/community/index.html",
