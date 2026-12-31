@@ -5,7 +5,7 @@ The page at `/2026/time-capsule/` preserves the existing sourced milestones and 
 ## Data contract
 
 - `data/2026/milestones.json` remains the source for public highlights; do not duplicate these records.
-- `data/2026/time_capsule.json` holds only publication-approved editorial content. Its memories, reflections, favorites, outlook and letter are initially empty (the letter is null).
+- `data/2026/time_capsule.json` holds only publication-approved editorial content. It contains Bert-approved reflections, favorite things, a 2027 outlook, and a future-self letter. The editorial memories array remains empty because these stories do not establish additional dated milestones.
 - The JSON Schema requires `approved: true` on every editorial entry. Memories also require a 2026 date and a category. The other entries require a title and plain-text body.
 - The flag is a review convention, not a privacy detector. Bert must explicitly approve the final wording and its public distribution before setting it. Do not commit drafts, sensitive material, private photos, or personal notes, even on a PR branch in this public repository.
 - The page and exports publish only the approved text. No fictional memories, letters or placeholders are treated as real experiences. Empty editorial sections state that nothing has been published.
