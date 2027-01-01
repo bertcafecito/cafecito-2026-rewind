@@ -1,12 +1,12 @@
 {
   "language_bytes": {
-    "CSS": 30126,
+    "CSS": 60475,
     "Dockerfile": 1058,
     "Go Template": 2344,
-    "HTML": 62619,
-    "JavaScript": 73919,
+    "HTML": 109370,
+    "JavaScript": 156719,
     "Jupyter Notebook": 57812,
-    "Python": 194626,
+    "Python": 282042,
     "SCSS": 12867,
     "Shell": 7643,
     "Vue": 67306
@@ -79,16 +79,16 @@
       "releases": 0
     },
     {
-      "commits": 100,
+      "commits": 114,
       "month": "2026-12",
-      "pull_requests": 91,
-      "releases": 1
+      "pull_requests": 105,
+      "releases": 12
     }
   ],
   "totals": {
-    "commits": 138,
-    "pull_requests": 97,
-    "releases": 1,
+    "commits": 152,
+    "pull_requests": 111,
+    "releases": 12,
     "repositories": 8
   },
   "username": "bertcafecito",

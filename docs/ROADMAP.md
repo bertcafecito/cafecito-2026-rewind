@@ -14,7 +14,7 @@
 | v0.7.2 | Deployment credential durability and verified Worker readiness |
 | v0.7.3 | Barista storefront redesign and launch polish |
 | v0.8.0 | Optional Snowflake — deferred; not a launch requirement |
-| v1.0.0 | Final DEV submission |
+| v1.0.0 | Final annual data snapshot, complete-year CI validation and stable archive release |
 
 Challenge deadline: January 17, 2027 at 11:59 PM Pacific. Prioritize core archive; integrations must not block submission. Target public launch December 31, 2026–January 1, 2027 (Eastern time), subject to Bert’s review. Solana integration is out of scope; do not implement it. Snowflake may be revisited separately without delaying the launch.
 
@@ -35,7 +35,7 @@ This is an editorial/content-only release between the time capsule and productio
 - Ship a standalone static archive with keyboard and mobile browser coverage, accessible navigation, social metadata, structured data, a missing-page fallback and internal link/asset validation.
 - Run browser interaction tests and axe WCAG-tagged audits as part of CI. Record mobile Lighthouse scores for representative pages; scores are review targets rather than unstable build gates.
 - Preserve approved personal prose and avoid runtime dependencies, third-party requests and stored workflow credentials.
-- Review [production checks and limitations](PRODUCTION_READINESS.md). The current snapshot is partial; collect again after the UTC year closes. The final submission must pass the explicit complete-year data check.
+- Review [production checks and limitations](PRODUCTION_READINESS.md). The initial snapshot was partial; v1.0.0 requires the explicit complete-year data check.
 
 ## v0.7.0 — Meet the 2026 Barista
 
@@ -65,3 +65,10 @@ See [architecture, security and manual deployment](BARISTA.md). The phase is com
 Keep the failure response generic and privacy-safe; add synthetic regression tests rather than logging questions or provider payloads. Expand reviewed aliases only when verified visitor feedback warrants them; the existing catalog remains unchanged for launch.
 
 **Not in scope:** Solana, mandatory Snowflake, new paid services or additional features that delay publication.
+
+## v1.0.0 — The Complete Year
+
+- Collect the final snapshot after the UTC year closes and validate the exact exclusive cutoff of January 1, 2027 at 00:00 UTC.
+- Preserve all Bert-approved editorial data and the Barista policy; update version metadata and enforce complete-year validation in CI.
+- After Bert reviews and merges, verify the Pages build, then manually redeploy the existing Worker with the same intended live mode to refresh its generated public fact catalog. No change to credentials or usage limits.
+- Verify the website and Barista status; tag and publish the stable release after review. The DEV submission is already published. Snowflake remains optional and deferred; Solana remains out of scope.

@@ -1,9 +1,9 @@
 {
-  "collected_at": "2026-12-31T00:38:10Z",
-  "complete_year": false,
+  "collected_at": "2027-01-01T01:35:10Z",
+  "complete_year": true,
   "scope": "Public non-fork repositories owned by the profile and explicitly configured organization repositories; default-branch linked-author commits, authored PRs, and all published releases in scope. Language bytes are a current snapshot, not yearly activity.",
   "source": "https://api.github.com",
-  "window_end_exclusive": "2026-12-31T00:38:10Z",
+  "window_end_exclusive": "2027-01-01T00:00:00Z",
   "window_start": "2026-01-01T00:00:00Z",
   "year": 2026
 }

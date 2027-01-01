@@ -1,4 +1,11 @@
 # Changelog
+## 1.0.0
+- Freeze the verified complete 2026 UTC snapshot: 152 unique linked-author commits, 111 authored pull requests, 12 published releases and eight included public repositories.
+- Render the final totals throughout the archive, interactive visualizations and downloadable recap cards; preserve approved personal writing and curated milestones.
+- Require complete-year data validation in CI and document the collection provenance and deployment checklist.
+- Include the launch-ready README, DEV Challenge submission link, architecture diagram and Barista storefront screenshots.
+- Rebuild the optional Barista fact catalog from the final snapshot when deploying the Worker separately; keep existing privacy, scope, availability and quota controls unchanged.
+
 ## 0.7.3
 - Redesign the Barista as a responsive storefront with a readable status sign, coffee counter, hours and static self-service menu.
 - Improve chat, keyboard focus and countdown resilience while preserving archive-only scope and server-authoritative limits.

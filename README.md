@@ -101,7 +101,7 @@ The architecture deliberately keeps the website independent of live Gemini and C
 
 - Public, in-scope repository activity, collected into versioned JSON and validated before building.
 - Commits deduplicated by SHA; language breakdown based on repository language bytes rather than annual lines written.
-- Published collection cutoff and coverage; a partial-year snapshot is labeled until the full-year refresh is completed.
+- Complete 2026 UTC activity window with a published collection cutoff and coverage. Language-byte figures reflect the collection-time snapshot.
 - Curated, approved personal stories kept distinct from collected statistics and the Barista's technical fact catalog.
 
 See [data sources and refresh instructions](docs/DATA_SOURCES.md), [snapshot details](docs/DATA_SNAPSHOT.md), and the [year-end release procedure](docs/PRODUCTION_READINESS.md).
@@ -129,7 +129,7 @@ Open [http://localhost:1313/cafecito-2026-rewind/](http://localhost:1313/cafecit
 
 ```sh
 npm ci --ignore-scripts
-python scripts/validate_data.py
+python scripts/validate_data.py --require-complete-year
 hugo --gc --minify --panicOnWarning
 python -m unittest discover -s tests -v
 npm test
