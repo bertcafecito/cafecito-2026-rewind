@@ -33,7 +33,7 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -r requirements.txt -r requirements-browser.txt
       - name: Validate archive data
-        run: python scripts/validate_data.py
+        run: python scripts/validate_data.py --require-complete-year
       - name: Install Hugo
         run: bash scripts/install-hugo.sh "$RUNNER_TEMP/hugo-bin" && echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
       - name: Build archive

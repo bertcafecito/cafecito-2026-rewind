@@ -1,6 +1,6 @@
 # Production readiness
 
-The published archive is a static Hugo build and needs no runtime services. Audit libraries are development-only; no npm or Python audit packages are deployed. The current partial-year GitHub snapshot stays explicitly labeled and the approved writing is unchanged.
+The published archive is a static Hugo build and needs no runtime services. Audit libraries are development-only; no npm or Python audit packages are deployed. The final-year GitHub snapshot covers the full 2026 UTC window; the approved writing is unchanged.
 
 ## Review checklist
 
@@ -50,5 +50,7 @@ The resource budgets and automated accessibility violations are deterministic te
 3. Review the scope, release dates and counts before copying only `github.json`, `repositories.json` and `metadata.json` into a dedicated refresh branch. Do not overwrite editorial stories.
 4. Run `python scripts/validate_data.py --require-complete-year`, then the production checks above. Confirm the rendered snapshot no longer says partial-year.
 5. Submit a PR for Bert's review. After the merge and successful deployment, verify the website and downloadable archive.
+6. Manually run **Deploy Barista Worker** on main with the same intended live mode to rebuild its generated public fact catalog from the final data. Verify health and one supported activity question when open. Never change quota limits or expose credentials.
+7. Verify the stable release and tag; release only once the deployed surfaces agree with the final snapshot.
 
 The source snapshot is intentionally not fabricated or advanced before the end of the year. The final snapshot remains a scoped public GitHub history, not a complete record of all work.
